@@ -12,6 +12,10 @@ __pycache__/
 # Local secrets
 .env*
 
+# Generated analysis artefacts
+results/*.npy
+results/viz_data.json
+
 # LaTeX build intermediates
 *.aux
 *.log
