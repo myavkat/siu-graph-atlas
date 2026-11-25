@@ -1,0 +1,515 @@
+{
+  "layers": {
+    "keyword": {
+      "top_communities": [
+        {
+          "community": 1,
+          "size": 383,
+          "top_keywords": [
+            {
+              "keyword": "support vector machine",
+              "papers": 64
+            },
+            {
+              "keyword": "random forest",
+              "papers": 51
+            },
+            {
+              "keyword": "artificial neural networks",
+              "papers": 50
+            },
+            {
+              "keyword": "feature selection",
+              "papers": 43
+            },
+            {
+              "keyword": "k-nearest neighbors",
+              "papers": 39
+            }
+          ]
+        },
+        {
+          "community": 2,
+          "size": 363,
+          "top_keywords": [
+            {
+              "keyword": "transfer learning",
+              "papers": 51
+            },
+            {
+              "keyword": "u-net",
+              "papers": 30
+            },
+            {
+              "keyword": "class imbalance",
+              "papers": 29
+            },
+            {
+              "keyword": "generative adversarial networks",
+              "papers": 28
+            },
+            {
+              "keyword": "data augmentation",
+              "papers": 24
+            }
+          ]
+        },
+        {
+          "community": 3,
+          "size": 273,
+          "top_keywords": [
+            {
+              "keyword": "turkish language",
+              "papers": 70
+            },
+            {
+              "keyword": "large language models",
+              "papers": 57
+            },
+            {
+              "keyword": "bert",
+              "papers": 35
+            },
+            {
+              "keyword": "fine-tuning",
+              "papers": 19
+            },
+            {
+              "keyword": "transformer models",
+              "papers": 18
+            }
+          ]
+        },
+        {
+          "community": 4,
+          "size": 268,
+          "top_keywords": [
+            {
+              "keyword": "anomaly detection",
+              "papers": 33
+            },
+            {
+              "keyword": "fpga implementation",
+              "papers": 26
+            },
+            {
+              "keyword": "internet of things",
+              "papers": 21
+            },
+            {
+              "keyword": "energy efficiency",
+              "papers": 19
+            },
+            {
+              "keyword": "federated learning",
+              "papers": 17
+            }
+          ]
+        },
+        {
+          "community": 5,
+          "size": 256,
+          "top_keywords": [
+            {
+              "keyword": "bit error rate",
+              "papers": 69
+            },
+            {
+              "keyword": "visible light communication",
+              "papers": 33
+            },
+            {
+              "keyword": "reconfigurable intelligent surface",
+              "papers": 29
+            },
+            {
+              "keyword": "non-orthogonal multiple access",
+              "papers": 27
+            },
+            {
+              "keyword": "rayleigh fading",
+              "papers": 24
+            }
+          ]
+        },
+        {
+          "community": 6,
+          "size": 224,
+          "top_keywords": [
+            {
+              "keyword": "deep reinforcement learning",
+              "papers": 16
+            },
+            {
+              "keyword": "reinforcement learning",
+              "papers": 14
+            },
+            {
+              "keyword": "vision-language models",
+              "papers": 12
+            },
+            {
+              "keyword": "k-means clustering",
+              "papers": 11
+            },
+            {
+              "keyword": "clustering",
+              "papers": 8
+            }
+          ]
+        },
+        {
+          "community": 7,
+          "size": 201,
+          "top_keywords": [
+            {
+              "keyword": "5g",
+              "papers": 39
+            },
+            {
+              "keyword": "microstrip patch antenna",
+              "papers": 14
+            },
+            {
+              "keyword": "turkey",
+              "papers": 14
+            },
+            {
+              "keyword": "antenna gain",
+              "papers": 13
+            },
+            {
+              "keyword": "x-band",
+              "papers": 11
+            }
+          ]
+        },
+        {
+          "community": 8,
+          "size": 191,
+          "top_keywords": [
+            {
+              "keyword": "object detection",
+              "papers": 58
+            },
+            {
+              "keyword": "deep learning",
+              "papers": 41
+            },
+            {
+              "keyword": "unmanned aerial vehicles",
+              "papers": 30
+            },
+            {
+              "keyword": "kalman filter",
+              "papers": 10
+            },
+            {
+              "keyword": "faster r-cnn",
+              "papers": 9
+            }
+          ]
+        }
+      ],
+      "unweighted": {
+        "q_seed42": 0.553569
+      },
+      "weighted": {
+        "mean_pairwise_nmi": 0.745019,
+        "n_communities_mean": 64.9,
+        "n_communities_seed42": 65,
+        "n_communities_std": 0.875595,
+        "n_communities_values": [
+          67,
+          64,
+          65,
+          65,
+          64,
+          65,
+          64,
+          65,
+          65,
+          65
+        ],
+        "q_mean": 0.576553,
+        "q_seed42": 0.57497,
+        "q_std": 0.001979,
+        "q_values": [
+          0.575181,
+          0.57639,
+          0.577627,
+          0.573041,
+          0.576726,
+          0.574455,
+          0.578626,
+          0.57912,
+          0.578547,
+          0.575817
+        ]
+      }
+    },
+    "semantic": {
+      "top_communities": [
+        {
+          "community": 1,
+          "size": 350,
+          "top_keywords": [
+            {
+              "keyword": "object detection",
+              "papers": 42
+            },
+            {
+              "keyword": "convolutional neural networks",
+              "papers": 33
+            },
+            {
+              "keyword": "transfer learning",
+              "papers": 17
+            },
+            {
+              "keyword": "semantic segmentation",
+              "papers": 14
+            },
+            {
+              "keyword": "image classification",
+              "papers": 13
+            }
+          ]
+        },
+        {
+          "community": 2,
+          "size": 282,
+          "top_keywords": [
+            {
+              "keyword": "reconfigurable intelligent surface",
+              "papers": 21
+            },
+            {
+              "keyword": "electronic warfare",
+              "papers": 19
+            },
+            {
+              "keyword": "software-defined radio",
+              "papers": 17
+            },
+            {
+              "keyword": "convolutional neural networks",
+              "papers": 16
+            },
+            {
+              "keyword": "direction of arrival estimation",
+              "papers": 12
+            }
+          ]
+        },
+        {
+          "community": 3,
+          "size": 239,
+          "top_keywords": [
+            {
+              "keyword": "turkish language",
+              "papers": 69
+            },
+            {
+              "keyword": "large language models",
+              "papers": 45
+            },
+            {
+              "keyword": "bert",
+              "papers": 32
+            },
+            {
+              "keyword": "text classification",
+              "papers": 19
+            },
+            {
+              "keyword": "sentiment analysis",
+              "papers": 18
+            }
+          ]
+        },
+        {
+          "community": 4,
+          "size": 221,
+          "top_keywords": [
+            {
+              "keyword": "convolutional neural networks",
+              "papers": 36
+            },
+            {
+              "keyword": "u-net",
+              "papers": 28
+            },
+            {
+              "keyword": "transfer learning",
+              "papers": 21
+            },
+            {
+              "keyword": "vision transformer",
+              "papers": 19
+            },
+            {
+              "keyword": "computer-aided diagnosis",
+              "papers": 15
+            }
+          ]
+        },
+        {
+          "community": 5,
+          "size": 211,
+          "top_keywords": [
+            {
+              "keyword": "xgboost",
+              "papers": 17
+            },
+            {
+              "keyword": "lstm",
+              "papers": 16
+            },
+            {
+              "keyword": "random forest",
+              "papers": 14
+            },
+            {
+              "keyword": "time series forecasting",
+              "papers": 11
+            },
+            {
+              "keyword": "predictive maintenance",
+              "papers": 10
+            }
+          ]
+        },
+        {
+          "community": 6,
+          "size": 200,
+          "top_keywords": [
+            {
+              "keyword": "bit error rate",
+              "papers": 58
+            },
+            {
+              "keyword": "visible light communication",
+              "papers": 31
+            },
+            {
+              "keyword": "non-orthogonal multiple access",
+              "papers": 27
+            },
+            {
+              "keyword": "rayleigh fading",
+              "papers": 18
+            },
+            {
+              "keyword": "outage probability",
+              "papers": 17
+            }
+          ]
+        },
+        {
+          "community": 7,
+          "size": 183,
+          "top_keywords": [
+            {
+              "keyword": "5g",
+              "papers": 26
+            },
+            {
+              "keyword": "wireless sensor networks",
+              "papers": 16
+            },
+            {
+              "keyword": "6g",
+              "papers": 15
+            },
+            {
+              "keyword": "unmanned aerial vehicles",
+              "papers": 11
+            },
+            {
+              "keyword": "energy efficiency",
+              "papers": 10
+            }
+          ]
+        },
+        {
+          "community": 8,
+          "size": 150,
+          "top_keywords": [
+            {
+              "keyword": "deep reinforcement learning",
+              "papers": 15
+            },
+            {
+              "keyword": "autonomous vehicles",
+              "papers": 8
+            },
+            {
+              "keyword": "robotic manipulation",
+              "papers": 8
+            },
+            {
+              "keyword": "mobile robots",
+              "papers": 7
+            },
+            {
+              "keyword": "reinforcement learning",
+              "papers": 7
+            }
+          ]
+        }
+      ],
+      "unweighted": {
+        "q_seed42": 0.753201
+      },
+      "weighted": {
+        "mean_pairwise_nmi": 0.846761,
+        "n_communities_mean": 15.2,
+        "n_communities_seed42": 15,
+        "n_communities_std": 0.788811,
+        "n_communities_values": [
+          15,
+          14,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          17,
+          16
+        ],
+        "q_mean": 0.754572,
+        "q_seed42": 0.753024,
+        "q_std": 0.002407,
+        "q_values": [
+          0.756042,
+          0.753291,
+          0.759735,
+          0.756387,
+          0.751943,
+          0.75286,
+          0.753383,
+          0.754705,
+          0.75535,
+          0.752022
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "report_seed": 42,
+    "stability_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  }
+}

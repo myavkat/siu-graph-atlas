@@ -1,0 +1,36 @@
+{
+  "duplicates_dropped": [
+    {
+      "kept_paper_id": "W3193849115",
+      "normalized_title": "turkish named entity recognition for search engine queries",
+      "paper_id": "W4237384303",
+      "reason": "duplicate_normalized_title",
+      "year": 2021
+    },
+    {
+      "kept_paper_id": "W4245789326",
+      "normalized_title": "neural correlates of identity judgments in the prefrontal cortex an optical brain imaging fnirs study",
+      "paper_id": "W4386214818",
+      "reason": "duplicate_normalized_title",
+      "year": 2023
+    }
+  ],
+  "empty_abstracts": 13,
+  "keyword_vocabulary": 10105,
+  "mean_keywords_per_paper": 7.0552,
+  "mean_text_chars": 985.9,
+  "n_duplicates_dropped": 2,
+  "n_papers": 2628,
+  "papers_without_keywords": 0,
+  "raw_records": 2630,
+  "source": "project/data/siu_papers_2020_2026.csv",
+  "year_counts": {
+    "2020": 492,
+    "2021": 296,
+    "2022": 333,
+    "2023": 259,
+    "2024": 344,
+    "2025": 364,
+    "2026": 540
+  }
+}

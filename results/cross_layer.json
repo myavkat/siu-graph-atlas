@@ -1,0 +1,31 @@
+{
+  "community_ari": 0.189363,
+  "community_nmi": 0.303044,
+  "edge_jaccard": 0.082997,
+  "n_common_edges": 6228,
+  "n_edges_keyword": 61575,
+  "n_edges_semantic": 19692,
+  "n_shared_nodes": 2628,
+  "overlap_coefficient": 0.316271,
+  "parameters": {
+    "labels": "weighted, seed 42",
+    "layers": [
+      "keyword",
+      "semantic"
+    ]
+  },
+  "spearman": {
+    "betweenness": {
+      "p_value": 0.0,
+      "rho": 0.111205
+    },
+    "degree": {
+      "p_value": 0.0,
+      "rho": 0.279843
+    },
+    "pagerank": {
+      "p_value": 0.0,
+      "rho": 0.248045
+    }
+  }
+}

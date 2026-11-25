@@ -1,0 +1,56 @@
+{
+  "parameters": {
+    "semantic_embedding": {
+      "batch_size": 32,
+      "dimension": 768,
+      "file": "results/embeddinggemma2.npy",
+      "k": 10,
+      "max_seq_length": 512,
+      "model": "google/embeddinggemma-2",
+      "normalize_embeddings": true,
+      "similarity": "cosine"
+    }
+  },
+  "rows": [
+    {
+      "avg_degree": 7.620244,
+      "avg_local_clustering": 0.330342,
+      "k": 5,
+      "lcc_fraction": 1.0,
+      "lcc_size": 2628,
+      "louvain_q": 0.801148,
+      "n_edges": 10013,
+      "n_nodes": 2628
+    },
+    {
+      "avg_degree": 14.986301,
+      "avg_local_clustering": 0.3507,
+      "k": 10,
+      "lcc_fraction": 1.0,
+      "lcc_size": 2628,
+      "louvain_q": 0.753024,
+      "n_edges": 19692,
+      "n_nodes": 2628
+    },
+    {
+      "avg_degree": 22.328767,
+      "avg_local_clustering": 0.359209,
+      "k": 15,
+      "lcc_fraction": 1.0,
+      "lcc_size": 2628,
+      "louvain_q": 0.731091,
+      "n_edges": 29340,
+      "n_nodes": 2628
+    },
+    {
+      "avg_degree": 29.534247,
+      "avg_local_clustering": 0.367005,
+      "k": 20,
+      "lcc_fraction": 1.0,
+      "lcc_size": 2628,
+      "louvain_q": 0.709299,
+      "n_edges": 38808,
+      "n_nodes": 2628
+    }
+  ]
+}

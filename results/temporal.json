@@ -1,0 +1,327 @@
+{
+  "keyword_shift": {
+    "declining": [
+      {
+        "delta": -0.026296,
+        "early_count": 69,
+        "early_share": 0.061552,
+        "keyword": "convolutional neural networks",
+        "late_count": 44,
+        "late_share": 0.035256
+      },
+      {
+        "delta": -0.01447,
+        "early_count": 27,
+        "early_share": 0.024086,
+        "keyword": "5g",
+        "late_count": 12,
+        "late_share": 0.009615
+      },
+      {
+        "delta": -0.013775,
+        "early_count": 37,
+        "early_share": 0.033006,
+        "keyword": "transfer learning",
+        "late_count": 24,
+        "late_share": 0.019231
+      },
+      {
+        "delta": -0.013744,
+        "early_count": 19,
+        "early_share": 0.016949,
+        "keyword": "non-orthogonal multiple access",
+        "late_count": 4,
+        "late_share": 0.003205
+      },
+      {
+        "delta": -0.013594,
+        "early_count": 35,
+        "early_share": 0.031222,
+        "keyword": "bit error rate",
+        "late_count": 22,
+        "late_share": 0.017628
+      },
+      {
+        "delta": -0.012232,
+        "early_count": 20,
+        "early_share": 0.017841,
+        "keyword": "fpga implementation",
+        "late_count": 7,
+        "late_share": 0.005609
+      },
+      {
+        "delta": -0.011885,
+        "early_count": 25,
+        "early_share": 0.022302,
+        "keyword": "k-nearest neighbors",
+        "late_count": 13,
+        "late_share": 0.010417
+      },
+      {
+        "delta": -0.011869,
+        "early_count": 16,
+        "early_share": 0.014273,
+        "keyword": "recurrent neural networks",
+        "late_count": 3,
+        "late_share": 0.002404
+      },
+      {
+        "delta": -0.011735,
+        "early_count": 41,
+        "early_share": 0.036574,
+        "keyword": "support vector machine",
+        "late_count": 31,
+        "late_share": 0.02484
+      },
+      {
+        "delta": -0.010886,
+        "early_count": 14,
+        "early_share": 0.012489,
+        "keyword": "word embeddings",
+        "late_count": 2,
+        "late_share": 0.001603
+      }
+    ],
+    "early_papers": 1121,
+    "early_years": [
+      2020,
+      2021,
+      2022
+    ],
+    "emerging": [
+      {
+        "delta": 0.047276,
+        "early_count": 0,
+        "early_share": 0.0,
+        "keyword": "large language models",
+        "late_count": 59,
+        "late_share": 0.047276
+      },
+      {
+        "delta": 0.020364,
+        "early_count": 14,
+        "early_share": 0.012489,
+        "keyword": "class imbalance",
+        "late_count": 41,
+        "late_share": 0.032853
+      },
+      {
+        "delta": 0.019231,
+        "early_count": 0,
+        "early_share": 0.0,
+        "keyword": "vision transformer",
+        "late_count": 24,
+        "late_share": 0.019231
+      },
+      {
+        "delta": 0.016101,
+        "early_count": 8,
+        "early_share": 0.007136,
+        "keyword": "xgboost",
+        "late_count": 29,
+        "late_share": 0.023237
+      },
+      {
+        "delta": 0.015134,
+        "early_count": 1,
+        "early_share": 0.000892,
+        "keyword": "6g",
+        "late_count": 20,
+        "late_share": 0.016026
+      },
+      {
+        "delta": 0.014423,
+        "early_count": 0,
+        "early_share": 0.0,
+        "keyword": "retrieval-augmented generation",
+        "late_count": 18,
+        "late_share": 0.014423
+      },
+      {
+        "delta": 0.01344,
+        "early_count": 2,
+        "early_share": 0.001784,
+        "keyword": "shap",
+        "late_count": 19,
+        "late_share": 0.015224
+      },
+      {
+        "delta": 0.013349,
+        "early_count": 3,
+        "early_share": 0.002676,
+        "keyword": "explainable ai",
+        "late_count": 20,
+        "late_share": 0.016026
+      },
+      {
+        "delta": 0.013168,
+        "early_count": 5,
+        "early_share": 0.00446,
+        "keyword": "ensemble learning",
+        "late_count": 22,
+        "late_share": 0.017628
+      },
+      {
+        "delta": 0.011897,
+        "early_count": 19,
+        "early_share": 0.016949,
+        "keyword": "random forest",
+        "late_count": 36,
+        "late_share": 0.028846
+      }
+    ],
+    "late_papers": 1248,
+    "late_years": [
+      2024,
+      2025,
+      2026
+    ],
+    "min_count": 5
+  },
+  "parameters": {
+    "layer_weight": "weight",
+    "louvain_seed": 42
+  },
+  "years": {
+    "2020": {
+      "keyword": {
+        "avg_degree": 9.089431,
+        "avg_local_clustering": 0.4287,
+        "lcc_fraction": 0.827236,
+        "louvain_q": 0.634002,
+        "n_edges": 2236,
+        "n_nodes": 492,
+        "transitivity": 0.610796
+      },
+      "semantic": {
+        "avg_degree": 3.378049,
+        "avg_local_clustering": 0.28551,
+        "lcc_fraction": 0.857724,
+        "louvain_q": 0.846349,
+        "n_edges": 831,
+        "n_nodes": 492,
+        "transitivity": 0.314431
+      }
+    },
+    "2021": {
+      "keyword": {
+        "avg_degree": 7.885135,
+        "avg_local_clustering": 0.377867,
+        "lcc_fraction": 0.787162,
+        "louvain_q": 0.606832,
+        "n_edges": 1167,
+        "n_nodes": 296,
+        "transitivity": 0.577869
+      },
+      "semantic": {
+        "avg_degree": 2.182432,
+        "avg_local_clustering": 0.207765,
+        "lcc_fraction": 0.432432,
+        "louvain_q": 0.873964,
+        "n_edges": 323,
+        "n_nodes": 296,
+        "transitivity": 0.348451
+      }
+    },
+    "2022": {
+      "keyword": {
+        "avg_degree": 5.465465,
+        "avg_local_clustering": 0.361394,
+        "lcc_fraction": 0.732733,
+        "louvain_q": 0.695973,
+        "n_edges": 910,
+        "n_nodes": 333,
+        "transitivity": 0.587263
+      },
+      "semantic": {
+        "avg_degree": 2.252252,
+        "avg_local_clustering": 0.205003,
+        "lcc_fraction": 0.585586,
+        "louvain_q": 0.890068,
+        "n_edges": 375,
+        "n_nodes": 333,
+        "transitivity": 0.378261
+      }
+    },
+    "2023": {
+      "keyword": {
+        "avg_degree": 5.150579,
+        "avg_local_clustering": 0.429306,
+        "lcc_fraction": 0.706564,
+        "louvain_q": 0.725861,
+        "n_edges": 667,
+        "n_nodes": 259,
+        "transitivity": 0.556701
+      },
+      "semantic": {
+        "avg_degree": 1.621622,
+        "avg_local_clustering": 0.199356,
+        "lcc_fraction": 0.135135,
+        "louvain_q": 0.936702,
+        "n_edges": 210,
+        "n_nodes": 259,
+        "transitivity": 0.376147
+      }
+    },
+    "2024": {
+      "keyword": {
+        "avg_degree": 6.901163,
+        "avg_local_clustering": 0.423068,
+        "lcc_fraction": 0.831395,
+        "louvain_q": 0.629007,
+        "n_edges": 1187,
+        "n_nodes": 344,
+        "transitivity": 0.502185
+      },
+      "semantic": {
+        "avg_degree": 2.098837,
+        "avg_local_clustering": 0.236282,
+        "lcc_fraction": 0.453488,
+        "louvain_q": 0.910196,
+        "n_edges": 361,
+        "n_nodes": 344,
+        "transitivity": 0.376794
+      }
+    },
+    "2025": {
+      "keyword": {
+        "avg_degree": 10.032967,
+        "avg_local_clustering": 0.432927,
+        "lcc_fraction": 0.892857,
+        "louvain_q": 0.581304,
+        "n_edges": 1826,
+        "n_nodes": 364,
+        "transitivity": 0.511989
+      },
+      "semantic": {
+        "avg_degree": 2.675824,
+        "avg_local_clustering": 0.276091,
+        "lcc_fraction": 0.576923,
+        "louvain_q": 0.885385,
+        "n_edges": 487,
+        "n_nodes": 364,
+        "transitivity": 0.385685
+      }
+    },
+    "2026": {
+      "keyword": {
+        "avg_degree": 10.688889,
+        "avg_local_clustering": 0.440549,
+        "lcc_fraction": 0.918519,
+        "louvain_q": 0.609349,
+        "n_edges": 2886,
+        "n_nodes": 540,
+        "transitivity": 0.516557
+      },
+      "semantic": {
+        "avg_degree": 4.055556,
+        "avg_local_clustering": 0.304699,
+        "lcc_fraction": 0.916667,
+        "louvain_q": 0.823486,
+        "n_edges": 1095,
+        "n_nodes": 540,
+        "transitivity": 0.32848
+      }
+    }
+  }
+}
