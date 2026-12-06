@@ -344,6 +344,22 @@ def _render_summary(
     out.extend(
         [
             "",
+            "### Small-world quotient (vs. ER null means)",
+            "",
+            "| Layer | gamma = C/C_ER | lambda = L/L_ER | sigma = gamma/lambda |",
+            "|---|---:|---:|---:|",
+        ]
+    )
+    for label, report in (("Keyword", keyword_report), ("Semantic", semantic_report)):
+        small_world = report["null_models"]["small_world"]
+        out.append(
+            f"| {label} | {small_world['gamma']:.2f} | {small_world['lambda']:.3f} | "
+            f"{small_world['sigma']:.1f} |"
+        )
+
+    out.extend(
+        [
+            "",
             "Note: null-model z-scores for `louvain_q` use the unweighted observed Q; "
             "topological metrics are unweighted. Weighted Q is reported above. "
             "Configuration nulls use `nswap=M`, `max_tries=20*M`. Null LCC path "

@@ -108,6 +108,13 @@ Weighted Louvain is the primary partition. Unweighted Q at seed 42: keyword 0.55
 | Semantic | configuration | degree_assortativity | 0.0117 | -0.0016 ± 0.0068 | 1.9 |
 | Semantic | configuration | louvain_q | 0.7532 | 0.2183 ± 0.0076 | 70.1 |
 
+### Small-world quotient (vs. ER null means)
+
+| Layer | gamma = C/C_ER | lambda = L/L_ER | sigma = gamma/lambda |
+|---|---:|---:|---:|
+| Keyword | 28.90 | 1.223 | 23.6 |
+| Semantic | 62.67 | 1.421 | 44.1 |
+
 Note: null-model z-scores for `louvain_q` use the unweighted observed Q; topological metrics are unweighted. Weighted Q is reported above. Configuration nulls use `nswap=M`, `max_tries=20*M`. Null LCC path lengths use exact BFS from 256 evenly spaced sources; the observed graphs use all sources.
 
 ## Cross-layer comparison

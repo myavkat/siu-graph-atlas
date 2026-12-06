@@ -165,6 +165,12 @@
             }
           },
           "runs": 20
+        },
+        "small_world": {
+          "reference": "er",
+          "gamma": 28.898758,
+          "lambda": 1.223366,
+          "sigma": 23.622338
         }
       },
       "structure": {
@@ -371,6 +377,12 @@
             }
           },
           "runs": 20
+        },
+        "small_world": {
+          "reference": "er",
+          "gamma": 62.669764,
+          "lambda": 1.421129,
+          "sigma": 44.098565
         }
       },
       "structure": {

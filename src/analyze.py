@@ -375,6 +375,18 @@ def summarize_null_models(results: dict, observed: dict, n_edges: int) -> dict:
                 "std": _r(std),
                 "z": _r(z_score),
             }
+    er = summary.get("er", {}).get("metrics", {})
+    if "avg_local_clustering" in er and "lcc_avg_path_length" in er:
+        clustering = er["avg_local_clustering"]
+        path = er["lcc_avg_path_length"]
+        gamma = clustering["observed"] / clustering["mean"]
+        lam = path["observed"] / path["mean"]
+        summary["small_world"] = {
+            "reference": "er",
+            "gamma": _r(gamma),
+            "lambda": _r(lam),
+            "sigma": _r(gamma / lam),
+        }
     return summary
 
 
