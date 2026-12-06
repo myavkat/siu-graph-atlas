@@ -119,6 +119,29 @@ Semantic & Degree assortativity ($r_{\text{deg}}$) & -- & 1.9 \\
 \end{tabular}
 \end{table}
 
+\subsection{Central Papers}
+We report degree, weighted PageRank, and sampled betweenness ($k = 400$ sources, seed 42). Because $G_{\text{kw}}$ is disconnected (54 components) and clique-dominated, we use PageRank instead of eigenvector centrality; its damping term keeps scores defined outside the giant component. In $G_{\text{sem}}$ a single object-tracking paper leads all three metrics, while $G_{\text{kw}}$ leaders differ by metric (Table~\ref{tab:central}). The two layers share no paper among their top-5 betweenness bridges.
+
+\begin{table}[t]
+\centering
+\caption{Top Paper per Centrality Metric. Scores: neighbor count (degree), stationary probability, mean $1/N \approx 0.00038$ (PageRank), normalized fraction of shortest paths (betweenness).}
+\label{tab:central}
+\footnotesize
+\begin{tabular}{@{}llp{3.9cm}r@{}}
+\toprule
+Layer & Metric & Paper (shortened title) & Score \\
+\midrule
+Keyword  & Degree      & Sentiment Analysis with Five Emotion Categories on YouTube & 305 \\
+Keyword  & PageRank    & Hand-Gun Detection with Transfer Learning-Based CNNs & 0.00165 \\
+Keyword  & Betweenness & Handover Method Based on Time Series Analysis & 0.0135 \\
+\midrule
+Semantic & Degree      & Comparison of Object Tracking Methods & 82 \\
+Semantic & PageRank    & Comparison of Object Tracking Methods & 0.00181 \\
+Semantic & Betweenness & Comparison of Object Tracking Methods & 0.0233 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Communities and Cross-Layer Agreement}
 Across 10 Louvain seeds (0--9), weighted modularity is high and stable in both layers. Seven of the eight largest tracks align directly between $G_{\text{kw}}$ and $G_{\text{sem}}$:
 \begin{itemize}
@@ -131,7 +154,7 @@ Across 10 Louvain seeds (0--9), weighted modularity is high and stable in both l
 \item \textbf{RL and Autonomous Systems:} 224 ($G_{\text{kw}}$), 150 ($G_{\text{sem}}$).
 \end{itemize}
 
-Cross-layer comparison shows 6,229 shared edges (Jaccard $= 0.0830$, overlap coefficient $= 0.3163$), moderate centrality correlation (Spearman degree $\rho = +0.2798$, PageRank $+0.2480$), and partial community agreement (NMI $= 0.3030$, ARI $= 0.1894$). $G_{\text{kw}}$ pulls papers sharing generic method tags (e.g., SVM, random forest) into broad methodological cliques, whereas EmbeddingGemma~2 separates coherent application tracks such as Radar/EW/RIS (282 papers) and autonomous robotics (150 papers).
+Cross-layer comparison shows 6,229 shared edges (Jaccard $= 0.0830$, overlap coefficient $= 0.3163$), moderate centrality correlation (Spearman degree $\rho = +0.2798$, PageRank $+0.2480$, betweenness $+0.1112$), and partial community agreement (NMI $= 0.3030$, ARI $= 0.1894$). $G_{\text{kw}}$ pulls papers sharing generic method tags (e.g., SVM, random forest) into broad methodological cliques, whereas EmbeddingGemma~2 separates coherent application tracks such as Radar/EW/RIS (282 papers) and autonomous robotics (150 papers).
 
 \section{Temporal Evolution (2020--2026)}
 Yearly induced subgraphs show connectivity tracking conference volume, with $G_{\text{kw}}$ LCC rising from 70.66\% in 2023 ($N=259$) to 91.85\% in 2026 ($N=540$). Fig.~\ref{fig:shift} plots the largest keyword share shifts between 2020--2022 ($N=1{,}121$) and 2024--2026 ($N=1{,}248$). Generative AI (\textit{large language models}, \textit{retrieval-augmented generation}), \textit{vision transformer}, \textit{explainable ai}/\textit{shap}, and \textit{6g} expand sharply, while \textit{convolutional neural networks}, \textit{5g}, \textit{transfer learning}, and \textit{non-orthogonal multiple access} contract.
