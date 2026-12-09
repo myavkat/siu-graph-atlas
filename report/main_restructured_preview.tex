@@ -58,14 +58,16 @@ complex networks, bibliometric networks, community detection, null models, dense
 \nw{To systematically investigate how these two representations capture the organizational structure of the SIU research landscape, we employ a comparative analytical framework consisting of two main components. First, we examine the global topological properties of both networks, including degree statistics, clustering coefficients, average shortest path lengths, degree assortativity, and centrality measures. We further evaluate their structural characteristics against Erdős–Rényi random graphs and degree-preserving configuration models to determine the extent to which the observed properties deviate from random network structures. Second, we apply weighted Louvain community detection to identify groups of structurally related publications and investigate the similarities and differences between the two network representations. This cross-layer comparison incorporates edge overlap metrics, Spearman rank correlations of centrality measures, and community partition agreement scores, namely Normalized Mutual Information (NMI) and Adjusted Rand Index (ARI). Together, these analyses provide a comparative perspective on how explicit keyword relationships and contextual semantic similarities reveal different aspects of the structural organization of scientific publications.}
 
 \subsection{\nw{Motivation}}
-Conference proceedings encode the topical organization and evolution of a research community. Standard bibliometric counts track keyword frequencies, but they omit how papers link into subfields, bridge domains, and reorganize over time. Representing papers as nodes in complementary networks exposes mesoscale communities, hub structure, and structural shifts that frequency tables miss.
+\del{Conference proceedings encode the topical organization and evolution of a research community. Standard bibliometric counts track keyword frequencies, but they omit how papers link into subfields, bridge domains, and reorganize over time. Representing papers as nodes in complementary networks exposes mesoscale communities, hub structure, and structural shifts that frequency tables miss.}
+
+\nw{The IEEE Signal Processing and Communications Applications Conference (SIU) brings together thousands of publications across diverse research areas, ranging from communications and signal processing to computer vision and machine learning. However, examining individual metadata records or flat lists of titles and keywords does not reveal how these 2,628 publications relate to one another at a structural level: specifically, how research topics form cohesive subfields, which studies serve as central hubs, or which papers bridge distinct domains. Modeling the proceedings as a complex network makes these relational patterns explicit, yet relying on a single network definition can bias the resulting structure: keyword-overlap graphs depend heavily on explicit terminology choices, whereas dense text embeddings may emphasize broader contextual similarity over shared core methods. Moreover, observed clustering and community patterns require statistical validation against randomized baselines to ensure they reflect genuine structural organization rather than construction artifacts. Comparing both perspectives under statistical validation is therefore essential for accurately mapping how subfields form, interact, and organize within a multidisciplinary scientific venue.}
 
 \subsection{\nw{Research Questions}}
-\del{We analyze seven editions of the IEEE Signal Processing and Communications Applications Conference (SIU, 2020--2026) using a reproducible, from-scratch network pipeline.} We test three questions:
+\del{We analyze seven editions of the IEEE Signal Processing and Communications Applications Conference (SIU, 2020--2026) using a reproducible, from-scratch network pipeline.} \del{We test three questions:} \nw{A network view of the proceedings is only informative if its structure differs from what random connections would produce, and if its conclusions do not hinge on a single construction choice. We therefore formulate two research questions:}
 \begin{enumerate}
 \item[\nw{RQ1}] Do SIU paper networks exhibit small-world clustering, assortativity, and community structure beyond Erd\H{o}s--R\'enyi and degree-preserving null models?
 \item[\nw{RQ2}] How closely do keyword-overlap and dense semantic-embedding layers agree on edges, communities, and central papers?
-\item[\nw{RQ3}] How do network connectivity and dominant research topics evolve from 2020 to 2026?
+\item[\del{RQ3}] \del{How do network connectivity and dominant research topics evolve from 2020 to 2026?}
 \end{enumerate}
 
 \subsection{\nw{Contributions}}
@@ -74,7 +76,7 @@ Conference proceedings encode the topical organization and evolution of a resear
 \item \nw{A symmetric $k$-NN semantic layer (EmbeddingGemma~2, $k=10$) that avoids the anisotropy collapse of a fixed cosine threshold and leaves no node isolated.}
 \item \nw{Null-model validation of both layers against Erd\H{o}s--R\'enyi and configuration graphs.}
 \item \nw{A cross-layer comparison showing that keyword and semantic layers capture complementary structure.}
-\item \nw{A 2020--2026 view of connectivity and topic shares.}
+\item \del{A 2020--2026 view of connectivity and topic shares.}
 \end{itemize}
 
 \section{\nw{Method}}
@@ -91,7 +93,7 @@ The raw OpenAlex corpus contains 2,630 SIU records from 2020 to 2026\del{ with f
 \begin{itemize}
 \item \nw{\texttt{paper\_id}: OpenAlex work ID; node identifier.}
 \item \nw{\texttt{doi}: reference only.}
-\item \nw{\texttt{year}: yearly subgraphs and period comparison (RQ3).}
+\item \nw{\texttt{year}:} \del{yearly subgraphs and period comparison (RQ3).} \nw{publication year; used for corpus statistics only.}
 \item \nw{\texttt{title}, \texttt{abstract}: embedded text; cosine similarity weights $G_{\text{sem}}$ edges.}
 \item \nw{\texttt{keywords}: normalized keyword set; Jaccard index weights $G_{\text{kw}}$ edges.}
 \end{itemize}
@@ -114,8 +116,8 @@ To select $k$ without arbitrary tuning, we sweep $k \in \{5, 10, 15, 20\}$ (Tabl
 \subsubsection{\nw{RQ2: Communities and Cross-Layer Agreement}}
 \nw{We detect communities with weighted Louvain across 10 seeds (0--9).} \mv{We report degree, weighted PageRank, and sampled betweenness ($k = 400$ sources, seed 42). Because $G_{\text{kw}}$ is disconnected (54 components) and clique-dominated, we use PageRank instead of eigenvector centrality; its damping term keeps scores defined outside the giant component.} \from{III.C} \nw{We compare the layers by edge Jaccard and overlap coefficient, Spearman $\rho$ of the three centralities, and NMI and ARI between partitions.}
 
-\subsubsection{\nw{RQ3: Temporal Change}}
-\nw{We track the LCC share of yearly induced subgraphs and compare keyword paper shares between 2020--2022 and 2024--2026.}
+\par\noindent\del{\textit{RQ3: Temporal Change.}}
+\del{We track the LCC share of yearly induced subgraphs and compare keyword paper shares between 2020--2022 and 2024--2026.}
 
 \section{\nw{Results}}\label{sec:results}
 
@@ -225,9 +227,9 @@ Semantic & Betweenness & Comparison of Object Tracking Methods & 0.0233 \\
 \end{tabular}
 \end{table}
 
-\subsubsection{\nw{RQ3: Temporal Change}}
+\par\noindent\del{\textit{RQ3: Temporal Change.}}
 \renamed{V. Temporal Evolution (2020--2026)}
-\mv{Yearly induced subgraphs show connectivity tracking conference volume, with $G_{\text{kw}}$ LCC rising from 70.66\% in 2023 ($N=259$) to 91.85\% in 2026 ($N=540$). Fig.~\ref{fig:shift} plots the largest keyword share shifts between 2020--2022 ($N=1{,}121$) and 2024--2026 ($N=1{,}248$). Generative AI (\textit{large language models}, \textit{retrieval-augmented generation}), \textit{vision transformer}, \textit{explainable ai}/\textit{shap}, and \textit{6g} expand sharply, while \textit{convolutional neural networks}, \textit{5g}, \textit{transfer learning}, and \textit{non-orthogonal multiple access} contract.} \from{V}
+\del{Yearly induced subgraphs show connectivity tracking conference volume, with $G_{\text{kw}}$ LCC rising from 70.66\% in 2023 ($N=259$) to 91.85\% in 2026 ($N=540$). Fig.~\ref{fig:shift} plots the largest keyword share shifts between 2020--2022 ($N=1{,}121$) and 2024--2026 ($N=1{,}248$). Generative AI (\textit{large language models}, \textit{retrieval-augmented generation}), \textit{vision transformer}, \textit{explainable ai}/\textit{shap}, and \textit{6g} expand sharply, while \textit{convolutional neural networks}, \textit{5g}, \textit{transfer learning}, and \textit{non-orthogonal multiple access} contract.}
 
 \begin{figure}[t]
 \centering
@@ -259,7 +261,7 @@ Semantic & Betweenness & Comparison of Object Tracking Methods & 0.0233 \\
 };
 \end{axis}
 \end{tikzpicture}
-\caption{Top declining and emerging SIU keywords (2020--2022 vs.\ 2024--2026).}
+\caption[Removed figure]{\del{Top declining and emerging SIU keywords (2020--2022 vs.\ 2024--2026).} \nw{(Figure removed together with RQ3.)}}
 \label{fig:shift}
 \end{figure}
 
@@ -267,9 +269,9 @@ Semantic & Betweenness & Comparison of Object Tracking Methods & 0.0233 \\
 \renamed{VI. Limitations and Conclusion}
 
 \subsection{\nw{Summary}}
-\mv{Overall, SIU 2020--2026 papers form strongly clustered, modular small-world networks in both keyword and EmbeddingGemma~2 semantic layers ($z > 70$ against degree-preserving nulls), with a clear seven-year transition from CNNs and 5G toward LLMs, vision transformers, explainable AI, and 6G.} \from{VI}
+\mv{Overall, SIU 2020--2026 papers form strongly clustered, modular small-world networks in both keyword and EmbeddingGemma~2 semantic layers ($z > 70$ against degree-preserving nulls)}\del{, with a clear seven-year transition from CNNs and 5G toward LLMs, vision transformers, explainable AI, and 6G}\mv{.} \from{VI}
 
 \subsection{\nw{Limitations and Future Work}}
-Three constraints bound these findings: OpenAlex keyphrases act as a proxy for IEEE author keywords, 13 papers lack abstracts and rely on titles alone, and dense embeddings were computed on CPU using a 512-token window. \nw{Future work will extend the temporal analysis beyond connectivity and topic shares: yearly density, modularity, and community counts; shifts in paper centrality; and community merges, splits, and disappearances across years.}
+Three constraints bound these findings: OpenAlex keyphrases act as a proxy for IEEE author keywords, 13 papers lack abstracts and rely on titles alone, and dense embeddings were computed on CPU using a 512-token window. \nw{Future work will} \del{extend the temporal analysis beyond connectivity and topic shares:} \nw{add a temporal analysis of yearly subgraphs: yearly density, modularity, and community counts; shifts in paper centrality; and community merges, splits, and disappearances across years.}
 
 \end{document}
