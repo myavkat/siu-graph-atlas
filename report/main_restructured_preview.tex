@@ -145,10 +145,30 @@ T = \frac{3 \times \text{number of triangles}}{\text{number of connected triples
 \nw{where $\bar{C}_{\text{ER}}$ and $L_{\text{ER}}$ are means over the Erdős–Rényi null graphs. A network is small-world when $\sigma > 1$, that is, when it is far more clustered than a random graph ($\gamma \gg 1$) while keeping comparable path lengths ($\lambda \approx 1$). Finally, degree assortativity $r_{\text{deg}}$, defined as the Pearson correlation between the degrees of nodes at either end of an edge, measures degree-based mixing patterns. Positive values ($r_{\text{deg}} > 0$) indicate a tendency for high-degree papers to connect with other high-degree papers. We examine this measure to investigate whether either layer, in particular the keyword layer, exhibits hub-to-hub connectivity, and use the degree-preserving configuration model to assess whether the observed pattern can be explained by the network's degree sequence alone.}
 
 \subsubsection{\nw{RQ1: Null Models}}
-\mv{We compare each unweighted layer against 20 Erd\H{o}s--R\'enyi $G(N, M)$ graphs and 20 degree-preserving configuration graphs (double-edge swaps with $M$ swaps, seed 42).} \from{III.B} \nw{We report $z = (x_{\text{obs}} - \mu_{\text{null}})/s_{\text{null}}$ and the small-world quotient} \del{$\sigma = (\bar{C}/\bar{C}_{\text{ER}})/(L/L_{\text{ER}})$.} \nw{$\sigma$ (Eq.~\eqref{eq:sigma}).}
+\del{We compare each unweighted layer against 20 Erd\H{o}s--R\'enyi $G(N, M)$ graphs and 20 degree-preserving configuration graphs (double-edge swaps with $M$ swaps, seed 42). We report $z = (x_{\text{obs}} - \mu_{\text{null}})/s_{\text{null}}$ and the small-world quotient $\sigma = (\bar{C}/\bar{C}_{\text{ER}})/(L/L_{\text{ER}})$.}
+
+\nw{To test whether the observed structure exceeds what simpler mechanisms produce, we compare each layer with two null models. Both are built on the unweighted graph and generated 20 times per layer (seeds 42--61).}
+
+\nw{\textit{Erd\H{o}s--R\'enyi null.} Each null graph is drawn uniformly at random from all simple graphs with the same number of nodes $N$ and edges $M$ as the observed layer, $G(N, M)$. It preserves only the density and randomizes everything else, including the degree distribution.}
+
+\nw{\textit{Configuration null.} Each null graph starts from the observed layer and is randomized by $M$ double-edge swaps: two edges $(u, v)$ and $(x, y)$ are replaced by $(u, x)$ and $(v, y)$ whenever the swap creates no self-loop or duplicate edge (at most $20M$ attempts). Every node keeps its exact degree, so this null controls for the degree sequence, including hubs, and randomizes only who connects to whom.}
+
+\nw{On every null graph we compute $T$, $\bar{C}$, $L$, and the unweighted Louvain modularity $Q$ (seed 42); we compare $r_{\text{deg}}$ only against the configuration null, which separates degree correlations from the degree sequence itself. Null path lengths are averaged over breadth-first searches from 256 evenly spaced source nodes in the LCC, whereas observed path lengths use all nodes as sources. For each metric we report $z = (x_{\text{obs}} - \mu_{\text{null}})/s_{\text{null}}$, where $\mu_{\text{null}}$ and $s_{\text{null}}$ are the mean and sample standard deviation over the 20 null graphs; because null $Q$ is unweighted, it is compared with the unweighted $Q$ of the observed layer. A metric that deviates from both nulls cannot be explained by density or degree sequence alone. We compute the small-world quotient $\sigma$ (Eq.~\eqref{eq:sigma}) against the Erd\H{o}s--R\'enyi means.}
 
 \subsubsection{\nw{RQ2: Communities and Cross-Layer Agreement}}
-\nw{We detect communities with weighted Louvain across 10 seeds (0--9).} \mv{We report degree, weighted PageRank, and sampled betweenness ($k = 400$ sources, seed 42). Because $G_{\text{kw}}$ is disconnected (54 components) and clique-dominated, we use PageRank instead of eigenvector centrality; its damping term keeps scores defined outside the giant component.} \from{III.C} \nw{We compare the layers by edge Jaccard and overlap coefficient, Spearman $\rho$ of the three centralities, and NMI and ARI between partitions.}
+\del{We detect communities with weighted Louvain across 10 seeds (0--9). We report degree, weighted PageRank, and sampled betweenness ($k = 400$ sources, seed 42).} \del{We compare the layers by edge Jaccard and overlap coefficient, Spearman $\rho$ of the three centralities, and NMI and ARI between partitions.}
+
+\nw{\textit{Communities.} We detect communities with the Louvain algorithm on the weighted graphs, which maximizes the modularity}
+{\color{new}
+\begin{equation}
+Q = \frac{1}{2W} \sum_{i,j} \left( w_{ij} - \frac{s_i s_j}{2W} \right) \delta(c_i, c_j),
+\label{eq:modularity}
+\end{equation}}
+\nw{where $w_{ij}$ is the edge weight, $s_i$ the weighted degree of node $i$, $W$ the total edge weight, and $\delta(c_i, c_j) = 1$ when $i$ and $j$ share a community. Because Louvain is stochastic, we run it with seeds 0--9 and report the mean and standard deviation of $Q$ and of the community count, and the mean pairwise NMI between the ten partitions as a stability measure. All other community results, including the track sizes and the cross-layer scores below, use the partition from seed 42. We label each community by its five most frequent keywords.}
+
+\nw{\textit{Centrality.} We compute three centralities on each layer: degree, the number of neighbors; weighted PageRank with damping factor 0.85; and normalized betweenness on the unweighted graph, estimated from $k = 400$ sampled sources (seed 42).} \mv{Because $G_{\text{kw}}$ is disconnected (54 components) and clique-dominated, we use PageRank instead of eigenvector centrality; its damping term keeps scores defined outside the giant component.} \from{III.C}
+
+\nw{\textit{Cross-layer comparison.} With $E_{\text{kw}}$ and $E_{\text{sem}}$ the edge sets of the two layers, we measure edge agreement by the Jaccard index $|E_{\text{kw}} \cap E_{\text{sem}}| / |E_{\text{kw}} \cup E_{\text{sem}}|$ and the overlap coefficient $|E_{\text{kw}} \cap E_{\text{sem}}| / \min(|E_{\text{kw}}|, |E_{\text{sem}}|)$, which is not penalized by the size difference between the layers. We compare node rankings by the Spearman correlation $\rho$ of each centrality over all 2,628 papers, and community structure by NMI and ARI between the seed-42 partitions of the two layers.}
 
 \par\noindent\del{\textit{RQ3: Temporal Change.}}
 \del{We track the LCC share of yearly induced subgraphs and compare keyword paper shares between 2020--2022 and 2024--2026.}
