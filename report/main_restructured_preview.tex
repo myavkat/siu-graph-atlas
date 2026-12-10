@@ -86,7 +86,11 @@ complex networks, bibliometric networks, community detection, null models, dense
 
 \subsubsection{\nw{Story/Overview}}
 \renamed{II.A Corpus Hygiene}
-The raw OpenAlex corpus contains 2,630 SIU records from 2020 to 2026\del{ with fields \texttt{paper\_id}, \texttt{doi}, \texttt{year}, \texttt{title}, \texttt{abstract}, and \texttt{keywords}}. Deduplicating exact normalized titles removes two duplicate records (\texttt{W4237384303} and \texttt{W4386214818}), leaving $N = 2{,}628$ unique papers: 492 (2020), 296 (2021), 333 (2022), 259 (2023), 344 (2024), 364 (2025), and 540 (2026). Thirteen papers lack abstracts and use title text only. Lowercasing and deduplicating per-paper keyword lists yields 10,105 unique keywords and a mean of 7.06 keywords per paper.
+\del{The raw OpenAlex corpus contains 2,630 SIU records from 2020 to 2026}\del{ with fields \texttt{paper\_id}, \texttt{doi}, \texttt{year}, \texttt{title}, \texttt{abstract}, and \texttt{keywords}}\del{. Deduplicating exact normalized titles removes two duplicate records (\texttt{W4237384303} and \texttt{W4386214818}), leaving $N = 2{,}628$ unique papers: 492 (2020), 296 (2021), 333 (2022), 259 (2023), 344 (2024), 364 (2025), and 540 (2026). Thirteen papers lack abstracts and use title text only. Lowercasing and deduplicating per-paper keyword lists yields 10,105 unique keywords and a mean of 7.06 keywords per paper.}
+
+\nw{To investigate the structural organization of research presented at the IEEE Signal Processing and Communications Applications Conference (SIU), we compiled a bibliographic dataset of papers published between 2020 and 2026. The raw metadata records were retrieved from OpenAlex, initially comprising 2,630 entries across seven consecutive annual editions.}
+
+\nw{Before constructing the networks, we applied three preprocessing steps to ensure corpus consistency. First, we removed duplicate records based on exact matches of normalized titles (casefolded, with punctuation removed and whitespace collapsed), keeping the record with a non-empty abstract where available. This process eliminated two entries (\texttt{W4237384303} and \texttt{W4386214818}), resulting in a final corpus of $N = 2{,}628$ unique publications, distributed across the seven editions as follows: 492 (2020), 296 (2021), 333 (2022), 259 (2023), 344 (2024), 364 (2025), and 540 (2026). Second, papers with missing abstracts were retained rather than discarded. For the 13 papers without abstracts, only the title text was used during semantic encoding. Finally, keyword lists were standardized by converting all terms to lowercase and removing duplicate keywords within each paper. This process resulted in a vocabulary of 10,105 unique keywords, with an average of 7.06 keywords per paper.}
 
 \subsubsection{\nw{Attributes}}
 \nw{Each record has six fields. Papers become nodes; two fields define the edges.}
@@ -104,14 +108,44 @@ The raw OpenAlex corpus contains 2,630 SIU records from 2020 to 2026\del{ with f
 \renamed{II.B Two Aligned Network Layers}
 Both networks share the exact same $N = 2{,}628$ nodes and contain no self-loops:
 \begin{itemize}
-\item \textbf{Keyword layer ($G_{\text{kw}}$):} An edge connects papers $u$ and $v$ if they share at least one normalized keyword. Edge weight is the Jaccard index $w_{uv} = |K_u \cap K_v| / |K_u \cup K_v|$, normalizing for keyword list length.
+\item \textbf{Keyword layer ($G_{\text{kw}}$):} An edge connects papers $u$ and $v$ if they share at least one normalized keyword. \del{Edge weight is the Jaccard index $w_{uv} = |K_u \cap K_v| / |K_u \cup K_v|$, normalizing for keyword list length.} \nw{Rather than treating all connections as binary or using raw intersection counts ($|K_u \cap K_v|$), we weight each edge by the Jaccard index,}
+{\color{new}
+\begin{equation}
+w_{uv} = \frac{|K_u \cap K_v|}{|K_u \cup K_v|} \in (0, 1].
+\label{eq:jaccard}
+\end{equation}}
+\nw{Jaccard weighting serves two purposes. First, it removes keyword-list length bias, so papers with unusually long keyword lists do not receive high tie strengths from incidental matches. Second, it separates weak single-term overlaps caused by broad method keywords (such as \textit{deep learning} or \textit{convolutional neural networks}) from strong multi-term alignment, which is intended to let weighted community detection resolve cohesive subfields instead of merging unrelated domains into generic cliques.}
 \item \textbf{Semantic layer ($G_{\text{sem}}$):} Each paper's title and abstract are encoded into 768-dimensional L2-normalized vectors using \texttt{google/embeddinggemma-2} (\texttt{max\_seq\_length}=512). We build a symmetric $k$-nearest-neighbor graph ($v \in \text{top-}k(u)$ or $u \in \text{top-}k(v)$, positive cosine weight). Unlike a fixed cosine threshold, symmetric $k$-NN avoids dense-embedding anisotropy collapse and prevents isolated nodes.
 \end{itemize}
 
-To select $k$ without arbitrary tuning, we sweep $k \in \{5, 10, 15, 20\}$ (Table~\ref{tab:knn}\nw{, Section~\ref{sec:results}}). All values maintain a 100\% giant component (LCC) and high clustering (0.3303 to 0.3670), while Louvain modularity decreases smoothly from 0.8011 to 0.7093. We select $k=10$ ($M = 19{,}692$, $\langle k \rangle = 14.99$) as a balanced operating point.
+\del{To select $k$ without arbitrary tuning, we sweep $k \in \{5, 10, 15, 20\}$ (Table~\ref{tab:knn}, Section~\ref{sec:results}). All values maintain a 100\% giant component (LCC) and high clustering (0.3303 to 0.3670), while Louvain modularity decreases smoothly from 0.8011 to 0.7093. We select $k=10$ ($M = 19{,}692$, $\langle k \rangle = 14.99$) as a balanced operating point.}
+
+\nw{As shown in Table~\ref{tab:knn}, sweeping $k \in \{5, 10, 15, 20\}$ reveals a structural trade-off. All four values keep a single component (100\% LCC). Moving from $k = 5$ to $k = 10$ yields the largest gain in local clustering ($\bar{C}$ rises from 0.3303 to 0.3507), with smaller gains thereafter (0.3592 at $k = 15$, 0.3670 at $k = 20$). Louvain modularity decreases steadily as neighbors are added, from 0.8011 at $k = 5$ to 0.7093 at $k = 20$, while $k = 10$ still retains strong community separation ($Q = 0.7530$). We therefore select $k = 10$ ($M = 19{,}692$, $\langle k \rangle = 14.99$) as a balanced operating point for cross-layer comparison with $G_{\text{kw}}$.}
+
+\subsubsection{\nw{Structural Metrics}}
+\nw{We compute all topological metrics on the unweighted versions of the graphs. For a layer with $N$ nodes and $M$ edges, the number of edges and the average degree, $\langle k \rangle = 2M/N$, characterize the connectivity and sparsity of the two layers. These quantities also determine the size parameters of the Erdős–Rényi null models. The number of isolated nodes and the proportion of nodes belonging to the largest connected component (LCC) indicate whether a network construction leaves publications disconnected. In particular, the symmetric $k$-NN construction by design produces no isolated nodes in the semantic layer, since every node has at least $k$ neighbors.}
+
+\nw{We use global transitivity and the average local clustering coefficient to characterize local cohesion:}
+{\color{new}
+\begin{equation}
+T = \frac{3 \times \text{number of triangles}}{\text{number of connected triples}}, \qquad
+\bar{C} = \frac{1}{N} \sum_i \frac{2t_i}{k_i(k_i-1)},
+\label{eq:clustering}
+\end{equation}}
+\nw{where $t_i$ denotes the number of triangles containing node $i$, and nodes with $k_i < 2$ contribute zero to the average local clustering coefficient. Although both metrics capture the prevalence of interconnected neighborhoods, they differ in how they weight nodes: global transitivity gives greater influence to high-degree nodes, whereas $\bar{C}$ assigns equal weight to each node. We compare these measures against the null models to assess whether the observed local cohesion exceeds random expectations, which is relevant to evaluating small-world characteristics in RQ1.}
+
+\nw{The average shortest path length $L$, calculated as the mean shortest-path distance between node pairs within the LCC, characterizes global reachability and provides the complementary measure required for small-world analysis. Together, $\bar{C}$ and $L$ give the small-world quotient relative to the Erdős–Rényi baseline,}
+{\color{new}
+\begin{equation}
+\sigma = \frac{\gamma}{\lambda}, \qquad
+\gamma = \frac{\bar{C}}{\bar{C}_{\text{ER}}}, \qquad
+\lambda = \frac{L}{L_{\text{ER}}},
+\label{eq:sigma}
+\end{equation}}
+\nw{where $\bar{C}_{\text{ER}}$ and $L_{\text{ER}}$ are means over the Erdős–Rényi null graphs. A network is small-world when $\sigma > 1$, that is, when it is far more clustered than a random graph ($\gamma \gg 1$) while keeping comparable path lengths ($\lambda \approx 1$). Finally, degree assortativity $r_{\text{deg}}$, defined as the Pearson correlation between the degrees of nodes at either end of an edge, measures degree-based mixing patterns. Positive values ($r_{\text{deg}} > 0$) indicate a tendency for high-degree papers to connect with other high-degree papers. We examine this measure to investigate whether either layer, in particular the keyword layer, exhibits hub-to-hub connectivity, and use the degree-preserving configuration model to assess whether the observed pattern can be explained by the network's degree sequence alone.}
 
 \subsubsection{\nw{RQ1: Null Models}}
-\mv{We compare each unweighted layer against 20 Erd\H{o}s--R\'enyi $G(N, M)$ graphs and 20 degree-preserving configuration graphs (double-edge swaps with $M$ swaps, seed 42).} \from{III.B} \nw{We report $z = (x_{\text{obs}} - \mu_{\text{null}})/s_{\text{null}}$ and the small-world quotient $\sigma = (\bar{C}/\bar{C}_{\text{ER}})/(L/L_{\text{ER}})$.}
+\mv{We compare each unweighted layer against 20 Erd\H{o}s--R\'enyi $G(N, M)$ graphs and 20 degree-preserving configuration graphs (double-edge swaps with $M$ swaps, seed 42).} \from{III.B} \nw{We report $z = (x_{\text{obs}} - \mu_{\text{null}})/s_{\text{null}}$ and the small-world quotient} \del{$\sigma = (\bar{C}/\bar{C}_{\text{ER}})/(L/L_{\text{ER}})$.} \nw{$\sigma$ (Eq.~\eqref{eq:sigma}).}
 
 \subsubsection{\nw{RQ2: Communities and Cross-Layer Agreement}}
 \nw{We detect communities with weighted Louvain across 10 seeds (0--9).} \mv{We report degree, weighted PageRank, and sampled betweenness ($k = 400$ sources, seed 42). Because $G_{\text{kw}}$ is disconnected (54 components) and clique-dominated, we use PageRank instead of eigenvector centrality; its damping term keeps scores defined outside the giant component.} \from{III.C} \nw{We compare the layers by edge Jaccard and overlap coefficient, Spearman $\rho$ of the three centralities, and NMI and ARI between partitions.}
@@ -176,11 +210,13 @@ Weighted Louvain $Q$ (10 seeds) & $0.5766 \pm 0.0020$ & $0.7546 \pm 0.0024$ \\
 \toprule
 Layer & Metric & ER Random $z$ & Configuration $z$ \\
 \midrule
+\nw{Keyword}  & \nw{Transitivity ($T$)} & \nw{3,712.5} & \nw{1,279.4} \\
 Keyword  & Avg.\ clustering ($\bar{C}$) & 3,581.7 & 482.0 \\
 Keyword  & LCC path length ($L$)        &   144.0 &  92.6 \\
 Keyword  & Louvain $Q$ (unweighted)     &   182.4 & 346.3 \\
 Keyword  & Degree assortativity ($r_{\text{deg}}$) & -- & 147.3 \\
 \midrule
+\nw{Semantic} & \nw{Transitivity ($T$)} & \nw{1,482.6} & \nw{1,125.5} \\
 Semantic & Avg.\ clustering ($\bar{C}$) & 1,875.1 & 1,097.9 \\
 Semantic & LCC path length ($L$)        &   242.5 &   471.8 \\
 Semantic & Louvain $Q$ (unweighted)     &   231.5 &    70.1 \\
