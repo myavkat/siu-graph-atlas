@@ -177,7 +177,17 @@ Q = \frac{1}{2W} \sum_{i,j} \left( w_{ij} - \frac{s_i s_j}{2W} \right) \delta(c_
 
 \subsection{\nw{Descriptive Topological Analysis}}
 \renamed{III.A Global Topology}
-Table~\ref{tab:topology} compares both layers. $G_{\text{kw}}$ is 3.1 times denser than $G_{\text{sem}}$ ($\langle k \rangle = 46.86$ vs.\ $14.99$), driven by broad keywords such as \textit{convolutional neural networks} (126 papers) that induce dense cliques. Consequently, $G_{\text{kw}}$ has higher clustering ($\bar{C} = 0.5144$ vs.\ $0.3507$) and strong positive degree assortativity ($r_{\text{deg}} = +0.4113$), but leaves 52 papers isolated (LCC $= 97.95\%$). By construction, $G_{\text{sem}}$ connects all 2,628 papers in one component with near-neutral degree assortativity ($r_{\text{deg}} = +0.0117$) and substantially higher weighted modularity ($Q = 0.7546 \pm 0.0024$ vs.\ $0.5766 \pm 0.0020$).
+\del{Table~\ref{tab:topology} compares both layers. $G_{\text{kw}}$ is 3.1 times denser than $G_{\text{sem}}$ ($\langle k \rangle = 46.86$ vs.\ $14.99$), driven by broad keywords such as \textit{convolutional neural networks} (126 papers) that induce dense cliques. Consequently, $G_{\text{kw}}$ has higher clustering ($\bar{C} = 0.5144$ vs.\ $0.3507$) and strong positive degree assortativity ($r_{\text{deg}} = +0.4113$), but leaves 52 papers isolated (LCC $= 97.95\%$). By construction, $G_{\text{sem}}$ connects all 2,628 papers in one component with near-neutral degree assortativity ($r_{\text{deg}} = +0.0117$) and substantially higher weighted modularity ($Q = 0.7546 \pm 0.0024$ vs.\ $0.5766 \pm 0.0020$).}
+
+\nw{Table~\ref{tab:topology} summarizes both layers. $G_{\text{kw}}$ is 3.1 times denser than $G_{\text{sem}}$ ($\langle k \rangle = 46.86$ vs.\ $14.99$), as broad keywords such as \textit{convolutional neural networks} (126 papers) join large groups of papers into dense cliques.}
+
+\nw{\textit{Clustering.} $G_{\text{kw}}$ is more clustered than $G_{\text{sem}}$ ($T = 0.5189$, $\bar{C} = 0.5144$ vs.\ $0.3081$ and $0.3507$). The two measures weight nodes differently: $\bar{C}$ gives every paper the same weight, whereas $T$ counts connected triples, so high-degree papers dominate it. In $G_{\text{kw}}$, $T$ and $\bar{C}$ nearly coincide, so hubs are about as clustered as typical papers: the neighbors of a hub mostly share its keywords and are linked to each other as well. In $G_{\text{sem}}$, $T$ is lower than $\bar{C}$, so high-degree papers have sparser neighborhoods than typical papers: they sit between several topics and connect papers that are not similar to each other.}
+
+\nw{\textit{Path length.} In the LCC, two papers are on average 2.95 steps apart in $G_{\text{kw}}$ and 4.54 steps apart in $G_{\text{sem}}$. In $G_{\text{kw}}$, a shared broad keyword links distant topics directly and acts as a shortcut. In $G_{\text{sem}}$, each paper links only to its closest neighbors in embedding space, so moving between unrelated topics requires passing through a chain of intermediate papers.}
+
+\nw{\textit{Degree assortativity.} $G_{\text{kw}}$ is strongly assortative ($r_{\text{deg}} = +0.4113$): high-degree papers tend to link to other high-degree papers, forming a dense core around broad keywords. $G_{\text{sem}}$ is near-neutral ($r_{\text{deg}} = +0.0117$): a paper's degree says almost nothing about its neighbors' degrees, so the layer has no core of hubs connected to each other. The $k$-NN construction contributes to this, since every paper has at least $k = 10$ neighbors and degrees vary over a narrow range.}
+
+\nw{\textit{Connectivity.} $G_{\text{kw}}$ leaves 52 papers isolated (LCC $= 97.95\%$), papers that share no normalized keyword with any other paper. $G_{\text{sem}}$ has no isolated node by construction and forms a single component at $k = 10$. Table~\ref{tab:topology} also reports weighted modularity $Q$, which Section~\ref{sec:results}-B interprets together with the communities.}
 
 \begin{table}[t]
 \centering
@@ -185,7 +195,7 @@ Table~\ref{tab:topology} compares both layers. $G_{\text{kw}}$ is 3.1 times dens
 \label{tab:knn}
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
-$k$ & Edges ($M$) & Avg.\ $k$ & LCC (\%) & Avg.\ $C$ & Louvain $Q$ \\
+$k$ & Edges ($M$) & \fx{Avg.\ $k$}{$\langle k \rangle$} & LCC (\%) & \fx{Avg.\ $C$}{$\bar{C}$} & Louvain $Q$ \\
 \midrule
 5  & 10,013 &  7.62 & 100.00 & 0.3303 & 0.8011 \\
 10 & 19,692 & 14.99 & 100.00 & 0.3507 & 0.7530 \\
@@ -220,7 +230,17 @@ Weighted Louvain $Q$ (10 seeds) & $0.5766 \pm 0.0020$ & $0.7546 \pm 0.0024$ \\
 
 \subsubsection{\nw{RQ1: Deviation from Null Models}}
 \renamed{III.B Null-Model Validation}
-\del{We compare each unweighted layer against 20 Erd\H{o}s--R\'enyi $G(N, M)$ graphs and 20 degree-preserving configuration graphs (double-edge swaps with $M$ swaps, seed 42).} Table~\ref{tab:nulls} confirms that observed clustering, path length, and modularity cannot be explained by density or degree sequence alone. Against Erd\H{o}s--R\'enyi random graphs, clustering exceeds random by $z = 3{,}581.7$ ($G_{\text{kw}}$) and $z = 1{,}875.1$ ($G_{\text{sem}}$) (e.g., observed $\bar{C} = 0.5144$ vs.\ ER $0.0178 \pm 0.0001$), yielding small-world quotients $\sigma = 23.6$ and $\sigma = 44.1$ ($\sigma \gg 1$). Semantic degree assortativity is the only metric indistinguishable from its configuration null ($r_{\text{deg}} = +0.0117$, $z = 1.9$); keyword-layer assortativity remains strongly positive ($z = 147.3$).
+\del{We compare each unweighted layer against 20 Erd\H{o}s--R\'enyi $G(N, M)$ graphs and 20 degree-preserving configuration graphs (double-edge swaps with $M$ swaps, seed 42).} \del{Table~\ref{tab:nulls} confirms that observed clustering, path length, and modularity cannot be explained by density or degree sequence alone. Against Erd\H{o}s--R\'enyi random graphs, clustering exceeds random by $z = 3{,}581.7$ ($G_{\text{kw}}$) and $z = 1{,}875.1$ ($G_{\text{sem}}$) (e.g., observed $\bar{C} = 0.5144$ vs.\ ER $0.0178 \pm 0.0001$), yielding small-world quotients $\sigma = 23.6$ and $\sigma = 44.1$ ($\sigma \gg 1$). Semantic degree assortativity is the only metric indistinguishable from its configuration null ($r_{\text{deg}} = +0.0117$, $z = 1.9$); keyword-layer assortativity remains strongly positive ($z = 147.3$).}
+
+\nw{Table~\ref{tab:nulls} shows that every metric except semantic degree assortativity deviates strongly from both nulls. A $z$-score measures how unlikely the observed value is under the null, not how large the difference is: null graphs of this size vary very little, so even modest differences give very large $z$. We therefore report the null means next to the observed values below.}
+
+\nw{\textit{Clustering.} Both layers are far more clustered than random. In $G_{\text{kw}}$, $\bar{C} = 0.5144$ against 0.0178 in Erd\H{o}s--R\'enyi graphs and 0.0726 in configuration graphs; in $G_{\text{sem}}$, $\bar{C} = 0.3507$ against 0.0056 and 0.0076. $T$ follows the same pattern. In $G_{\text{kw}}$, preserving degrees raises null clustering from 0.0178 to 0.0726, so hubs explain part of it, but not most of it; in $G_{\text{sem}}$, the two nulls barely differ, since its degrees are nearly homogeneous. Clustering in both layers therefore comes from local topical structure, not from density or degree sequence.}
+
+\nw{\textit{Path length and small-worldness.} Observed paths are slightly longer than in Erd\H{o}s--R\'enyi graphs ($L = 2.95$ vs.\ 2.41 in $G_{\text{kw}}$; 4.54 vs.\ 3.19 in $G_{\text{sem}}$), giving $\lambda = 1.22$ and $1.42$, while clustering ratios are $\gamma = 28.90$ and $62.67$. Both layers thus combine much higher clustering with comparable path lengths, the small-world pattern, with $\sigma = 23.6$ and $44.1$.}
+
+\nw{\textit{Modularity.} Unweighted modularity is far above both nulls ($Q = 0.5536$ vs.\ 0.1281 and 0.1073 in $G_{\text{kw}}$; $0.7532$ vs.\ 0.2134 and 0.2183 in $G_{\text{sem}}$), so the communities are not an artifact of random partitioning.}
+
+\nw{\textit{Degree assortativity.} $G_{\text{kw}}$ remains strongly assortative against its configuration null ($r_{\text{deg}} = +0.4113$ vs.\ $+0.0160$, $z = 147.3$): hubs link to hubs more than their degrees alone predict. Semantic degree assortativity is the only metric indistinguishable from its null ($r_{\text{deg}} = +0.0117$ vs.\ $-0.0016$, $z = 1.9$).}
 
 \begin{table}[t]
 \centering
@@ -245,9 +265,13 @@ Semantic & Degree assortativity ($r_{\text{deg}}$) & -- & 1.9 \\
 \end{tabular}
 \end{table}
 
-\subsubsection{\nw{RQ2: Cross-Layer Agreement}}
+\subsubsection{\nw{RQ2: Communities and Cross-Layer Agreement}}
 \renamed{IV. Communities and Cross-Layer Agreement}
-\mv{Across 10 Louvain seeds (0--9), weighted modularity is high and stable in both layers. Seven of the eight largest tracks align directly between $G_{\text{kw}}$ and $G_{\text{sem}}$:} \from{IV}
+\del{Across 10 Louvain seeds (0--9), weighted modularity is high and stable in both layers. Seven of the eight largest tracks align directly between $G_{\text{kw}}$ and $G_{\text{sem}}$:}
+
+\nw{\textit{Community stability.} Weighted Louvain is stable across seeds 0--9 in both layers: $Q = 0.5766 \pm 0.0020$ in $G_{\text{kw}}$ and $0.7546 \pm 0.0024$ in $G_{\text{sem}}$, with mean pairwise NMI of 0.7450 and 0.8468 between the ten partitions. $G_{\text{kw}}$ yields more communities ($64.9 \pm 0.9$ vs.\ $15.2 \pm 0.8$), largely because each of its 52 isolated papers forms its own community.}
+
+\nw{\textit{Tracks.} We matched the eight largest communities of each layer (seed 42) by their top keywords. Seven of them align between the layers:} \from{IV}
 \begin{itemize}
 \item \textbf{Turkish NLP and LLMs:} 273 papers ($G_{\text{kw}}$), 239 ($G_{\text{sem}}$).
 \item \textbf{Wireless and Optical Comms:} 256 ($G_{\text{kw}}$), 200 ($G_{\text{sem}}$).
@@ -258,10 +282,16 @@ Semantic & Degree assortativity ($r_{\text{deg}}$) & -- & 1.9 \\
 \item \textbf{RL and Autonomous Systems:} 224 ($G_{\text{kw}}$), 150 ($G_{\text{sem}}$).
 \end{itemize}
 
-Cross-layer comparison shows \fx{6,229}{6,228} shared edges (Jaccard $= 0.0830$, overlap coefficient $= 0.3163$), moderate centrality correlation (Spearman degree $\rho = +0.2798$, PageRank $+0.2480$, betweenness $+0.1112$), and partial community agreement (NMI $= 0.3030$, ARI $= 0.1894$). $G_{\text{kw}}$ pulls papers sharing generic method tags (e.g., SVM, random forest) into broad methodological cliques, whereas EmbeddingGemma~2 separates coherent application tracks such as Radar/EW/RIS (282 papers) and autonomous robotics (150 papers).
+\del{Cross-layer comparison shows 6,229 shared edges (Jaccard $= 0.0830$, overlap coefficient $= 0.3163$), moderate centrality correlation (Spearman degree $\rho = +0.2798$, PageRank $+0.2480$, betweenness $+0.1112$), and partial community agreement (NMI $= 0.3030$, ARI $= 0.1894$). $G_{\text{kw}}$ pulls papers sharing generic method tags (e.g., SVM, random forest) into broad methodological cliques, whereas EmbeddingGemma~2 separates coherent application tracks such as Radar/EW/RIS (282 papers) and autonomous robotics (150 papers).}
+
+\nw{The eighth community differs: $G_{\text{kw}}$ groups anomaly detection, FPGA and IoT papers (268), whereas $G_{\text{sem}}$ forms a radar, electronic warfare and RIS track (282). Track sizes also differ: the largest $G_{\text{kw}}$ community (383 papers) is defined by generic methods such as support vector machines and random forests, while its semantic counterpart has 211 papers; conversely, object detection grows from 191 papers in $G_{\text{kw}}$ to 350 in $G_{\text{sem}}$. This suggests that keywords group papers more by shared method, and embeddings more by application.}
+
+\nw{\textit{Cross-layer agreement.} The layers share 6,228 edges. The edge Jaccard index is low (0.0830) because $G_{\text{kw}}$ has three times more edges, but the overlap coefficient shows that 31.6\% of semantic edges also appear in $G_{\text{kw}}$. Centrality rankings correlate only moderately (Spearman $\rho = +0.2798$ for degree, $+0.2480$ for PageRank) and weakly for betweenness ($+0.1112$), so the layers disagree most on which papers act as bridges. Partitions agree partially (NMI $= 0.3030$, ARI $= 0.1894$); since this is far below the within-layer seed agreement (0.7450 and 0.8468), the difference reflects the layers themselves rather than Louvain randomness.}
 
 \renamed{III.C Central Papers}
-\del{We report degree, weighted PageRank, and sampled betweenness ($k = 400$ sources, seed 42). Because $G_{\text{kw}}$ is disconnected (54 components) and clique-dominated, we use PageRank instead of eigenvector centrality; its damping term keeps scores defined outside the giant component.} \mv{In $G_{\text{sem}}$ a single object-tracking paper leads all three metrics, while $G_{\text{kw}}$ leaders differ by metric (Table~\ref{tab:central}). The two layers share no paper among their top-5 betweenness bridges.} \from{III.C}
+\del{We report degree, weighted PageRank, and sampled betweenness ($k = 400$ sources, seed 42). Because $G_{\text{kw}}$ is disconnected (54 components) and clique-dominated, we use PageRank instead of eigenvector centrality; its damping term keeps scores defined outside the giant component. In $G_{\text{sem}}$ a single object-tracking paper leads all three metrics, while $G_{\text{kw}}$ leaders differ by metric (Table~\ref{tab:central}). The two layers share no paper among their top-5 betweenness bridges.}
+
+\nw{\textit{Central papers.} The two layers share no paper in their top-5 lists for any of the three metrics (Table~\ref{tab:central}). In $G_{\text{kw}}$, the degree and PageRank leaders are applied papers built on generic method keywords, such as sentiment analysis, mammography classification, and handgun detection with transfer learning; they are central because many papers share these keywords. Its betweenness leaders differ: three of the top five apply machine learning to communications (handover prediction, a MISO demodulator, and 5G anomaly detection) and appear to bridge the machine learning and communications communities. In $G_{\text{sem}}$, a single object-tracking paper leads all three metrics, with betweenness nearly twice that of the next paper (0.0233 vs.\ 0.0120), while the other top-degree papers come from unrelated topics such as Turkish dialog systems, brain-computer interfaces, and place recognition. Keyword centrality thus rewards generic method terms, whereas semantic centrality is spread across topics, which explains the weak betweenness correlation between the layers.}
 
 \begin{table}[t]
 \centering
@@ -325,9 +355,19 @@ Semantic & Betweenness & Comparison of Object Tracking Methods & 0.0233 \\
 \renamed{VI. Limitations and Conclusion}
 
 \subsection{\nw{Summary}}
-\mv{Overall, SIU 2020--2026 papers form strongly clustered, modular small-world networks in both keyword and EmbeddingGemma~2 semantic layers ($z > 70$ against degree-preserving nulls)}\del{, with a clear seven-year transition from CNNs and 5G toward LLMs, vision transformers, explainable AI, and 6G}\mv{.} \from{VI}
+\del{Overall, SIU 2020--2026 papers form strongly clustered, modular small-world networks in both keyword and EmbeddingGemma~2 semantic layers ($z > 70$ against degree-preserving nulls), with a clear seven-year transition from CNNs and 5G toward LLMs, vision transformers, explainable AI, and 6G.}
+
+\nw{We analyzed 2,628 SIU 2020--2026 papers as two aligned networks, one built from shared keywords and one from EmbeddingGemma~2 semantic neighbors.}
+
+\nw{\textit{RQ1.} Both layers are small-world: they are far more clustered than Erd\H{o}s--R\'enyi graphs ($\gamma = 28.90$ and $62.67$) while keeping comparable path lengths ($\lambda = 1.22$ and $1.42$), giving $\sigma = 23.6$ and $44.1$. Keeping every paper's degree and randomizing only who connects to whom (configuration null) does not reproduce this structure either: clustering and modularity remain far above the null ($z > 70$), so they reflect topical similarity rather than a few highly connected papers. The keyword layer is also strongly degree-assortative, whereas the semantic layer is not.}
+
+\nw{\textit{RQ2.} The two layers recover largely the same research tracks, with seven of the eight largest communities aligned, but agree only partially on edges (overlap coefficient 0.3163), communities (NMI $= 0.3030$), and central papers, sharing no paper in any top-5 centrality list. Keywords group papers more by shared method and reward generic method terms in centrality, whereas embeddings group papers more by application and spread centrality across topics. The two representations therefore capture complementary views of the same research landscape.}
 
 \subsection{\nw{Limitations and Future Work}}
-Three constraints bound these findings: OpenAlex keyphrases act as a proxy for IEEE author keywords, 13 papers lack abstracts and rely on titles alone, and dense embeddings were computed on CPU using a 512-token window. \nw{Future work will} \del{extend the temporal analysis beyond connectivity and topic shares:} \nw{add a temporal analysis of yearly subgraphs: yearly density, modularity, and community counts; shifts in paper centrality; and community merges, splits, and disappearances across years.}
+\fx{Three constraints bound these findings:}{Several constraints bound these findings.} OpenAlex keyphrases act as a proxy for IEEE author keywords, 13 papers lack abstracts and rely on titles alone, and dense embeddings were computed on CPU using a 512-token window. \nw{The semantic layer depends on the choice of $k = 10$, although clustering and modularity change gradually across $k \in \{5, 10, 15, 20\}$ (Table~\ref{tab:knn}). Betweenness is estimated from 400 sampled sources, and $\sigma$ is computed against Erd\H{o}s--R\'enyi graphs only. Communities were matched across layers manually by their top keywords.}
+
+\del{Future work will extend the temporal analysis beyond connectivity and topic shares: add a temporal analysis of yearly subgraphs: yearly density, modularity, and community counts; shifts in paper centrality; and community merges, splits, and disappearances across years.}
+
+\nw{Future work will match communities across layers automatically by their shared papers, detect communities jointly on both layers with multiplex methods, and test whether the findings hold with author-provided IEEE keywords and other embedding models with longer context windows.}
 
 \end{document}
