@@ -14,6 +14,7 @@ __pycache__/
 
 # Generated analysis artefacts
 results/*.npy
+!results/embeddinggemma2.npy
 results/viz_data.json
 
 # LaTeX build intermediates
