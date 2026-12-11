@@ -1,0 +1,189 @@
+{
+  "parameters": {
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "semantic_k": 10,
+    "keyword_construction": "Jaccard edges among papers of the same year",
+    "semantic_construction": "symmetric k-NN rebuilt within each year",
+    "note": "Semantic density is fixed by k and is not interpreted."
+  },
+  "years": {
+    "2020": {
+      "keyword": {
+        "n_nodes": 492,
+        "n_edges": 2236,
+        "avg_degree": 9.089431,
+        "min_degree": 0,
+        "isolates": 64,
+        "n_components": 73,
+        "lcc_size": 407,
+        "lcc_fraction": 0.827236
+      },
+      "semantic": {
+        "n_nodes": 492,
+        "n_edges": 3552,
+        "avg_degree": 14.439024,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 492,
+        "lcc_fraction": 1.0
+      }
+    },
+    "2021": {
+      "keyword": {
+        "n_nodes": 296,
+        "n_edges": 1167,
+        "avg_degree": 7.885135,
+        "min_degree": 0,
+        "isolates": 46,
+        "n_components": 54,
+        "lcc_size": 233,
+        "lcc_fraction": 0.787162
+      },
+      "semantic": {
+        "n_nodes": 296,
+        "n_edges": 2197,
+        "avg_degree": 14.844595,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 296,
+        "lcc_fraction": 1.0
+      }
+    },
+    "2022": {
+      "keyword": {
+        "n_nodes": 333,
+        "n_edges": 910,
+        "avg_degree": 5.465465,
+        "min_degree": 0,
+        "isolates": 73,
+        "n_components": 81,
+        "lcc_size": 244,
+        "lcc_fraction": 0.732733
+      },
+      "semantic": {
+        "n_nodes": 333,
+        "n_edges": 2364,
+        "avg_degree": 14.198198,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 333,
+        "lcc_fraction": 1.0
+      }
+    },
+    "2023": {
+      "keyword": {
+        "n_nodes": 259,
+        "n_edges": 667,
+        "avg_degree": 5.150579,
+        "min_degree": 0,
+        "isolates": 55,
+        "n_components": 64,
+        "lcc_size": 183,
+        "lcc_fraction": 0.706564
+      },
+      "semantic": {
+        "n_nodes": 259,
+        "n_edges": 1865,
+        "avg_degree": 14.401544,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 259,
+        "lcc_fraction": 1.0
+      }
+    },
+    "2024": {
+      "keyword": {
+        "n_nodes": 344,
+        "n_edges": 1187,
+        "avg_degree": 6.901163,
+        "min_degree": 0,
+        "isolates": 44,
+        "n_components": 51,
+        "lcc_size": 286,
+        "lcc_fraction": 0.831395
+      },
+      "semantic": {
+        "n_nodes": 344,
+        "n_edges": 2417,
+        "avg_degree": 14.052326,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 344,
+        "lcc_fraction": 1.0
+      }
+    },
+    "2025": {
+      "keyword": {
+        "n_nodes": 364,
+        "n_edges": 1826,
+        "avg_degree": 10.032967,
+        "min_degree": 0,
+        "isolates": 33,
+        "n_components": 37,
+        "lcc_size": 325,
+        "lcc_fraction": 0.892857
+      },
+      "semantic": {
+        "n_nodes": 364,
+        "n_edges": 2585,
+        "avg_degree": 14.203297,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 364,
+        "lcc_fraction": 1.0
+      }
+    },
+    "2026": {
+      "keyword": {
+        "n_nodes": 540,
+        "n_edges": 2886,
+        "avg_degree": 10.688889,
+        "min_degree": 0,
+        "isolates": 40,
+        "n_components": 43,
+        "lcc_size": 496,
+        "lcc_fraction": 0.918519
+      },
+      "semantic": {
+        "n_nodes": 540,
+        "n_edges": 3993,
+        "avg_degree": 14.788889,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 540,
+        "lcc_fraction": 1.0
+      }
+    }
+  },
+  "checks": {
+    "2020 keyword matches temporal.json": true,
+    "2020 semantic min degree >= k": true,
+    "2021 keyword matches temporal.json": true,
+    "2021 semantic min degree >= k": true,
+    "2022 keyword matches temporal.json": true,
+    "2022 semantic min degree >= k": true,
+    "2023 keyword matches temporal.json": true,
+    "2023 semantic min degree >= k": true,
+    "2024 keyword matches temporal.json": true,
+    "2024 semantic min degree >= k": true,
+    "2025 keyword matches temporal.json": true,
+    "2025 semantic min degree >= k": true,
+    "2026 keyword matches temporal.json": true,
+    "2026 semantic min degree >= k": true
+  }
+}
