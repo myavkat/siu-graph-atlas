@@ -20,8 +20,10 @@
 \definecolor{new}{HTML}{047857}     % green: newly written
 \definecolor{removed}{HTML}{B91C1C} % red: removed
 \definecolor{fixed}{HTML}{7C3AED}   % purple: corrected number
+\definecolor{rqthree}{HTML}{E65100} % orange: RQ3 (temporal analysis)
 \newcommand{\mv}[1]{{\color{moved}#1}}
 \newcommand{\nw}[1]{{\color{new}#1}}
+\newcommand{\tq}[1]{{\color{rqthree}#1}}
 \newcommand{\del}[1]{{\color{removed}\sout{#1}}}
 \newcommand{\fx}[2]{{\color{removed}\sout{#1}}\,{\color{fixed}\textbf{#2}}}
 \newcommand{\from}[1]{{\color{moved}\scriptsize\textsf{[$\leftarrow$ #1]}}}
@@ -37,17 +39,17 @@ Corpus: OpenAlex SIU 2020--2026 ($N = 2{,}628$ papers)}}
 \maketitle
 
 \noindent\fbox{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule}{\scriptsize\textsf{%
-\textbf{Change preview (not part of the report).} Black: unchanged, same place. \mv{Blue: moved, wording unchanged} \from{old section}. \nw{Green: new text or heading.} {\color{removed}\sout{Red: removed.}} {\color{fixed}\textbf{Purple: corrected number.}} No new analysis or numbers are added.}}}
+\textbf{Change preview (not part of the report).} Black: unchanged, same place. \mv{Blue: moved, wording unchanged} \from{old section}. \nw{Green: new text or heading.} {\color{removed}\sout{Red: removed.}} {\color{fixed}\textbf{Purple: corrected number.}} \tq{\textbf{Orange: new RQ3 text, tables, and figure (temporal analysis).} Only the orange parts add new analysis and numbers.}}}}
 \vspace{4pt}
 
 \begin{abstract}
-\nw{Traditional bibliometric analyses often rely on isolated keyword frequencies, overlooking how publications connect into cohesive subfields and structural roles. This study investigates the structural organization of research publications presented at the IEEE Signal Processing and Communications Applications Conference (SIU) between 2020 and 2026 through a complex network analysis approach. A corpus of 2,628 papers retrieved from OpenAlex is modeled as two aligned paper–paper networks, a keyword-overlap layer and an embedding-based semantic layer, over a shared set of vertices. Both layers deviate strongly from Erdős–Rényi and degree-preserving configuration null models, showing small-world clustering and strong modular community structure. The keyword layer is strongly assortative, while the semantic layer is near-neutral. Cross-layer edge overlap is limited (Jaccard \(=0.0830\)) and partition agreement is moderate (\(\text{NMI} = 0.3030\), \(\text{ARI} = 0.1894\)): shared keywords group broad methodological cliques, while dense embeddings separate coherent application tracks. Overall, the findings demonstrate that keyword-based and embedding-based representations capture complementary aspects of the research landscape, highlighting the importance of combining lexical and semantic relationships when analyzing the structural organization of scientific publication networks.}
+\nw{Traditional bibliometric analyses often rely on isolated keyword frequencies, overlooking how publications connect into cohesive subfields and structural roles. This study investigates the structural organization of research publications presented at the IEEE Signal Processing and Communications Applications Conference (SIU) between 2020 and 2026 through a complex network analysis approach. A corpus of 2,628 papers retrieved from OpenAlex is modeled as two aligned paper–paper networks, a keyword-overlap layer and an embedding-based semantic layer, over a shared set of vertices. Both layers deviate strongly from Erdős–Rényi and degree-preserving configuration null models, showing small-world clustering and strong modular community structure. The keyword layer is strongly assortative, while the semantic layer is near-neutral. Cross-layer edge overlap is limited (Jaccard \(=0.0830\)) and partition agreement is moderate (\(\text{NMI} = 0.3030\), \(\text{ARI} = 0.1894\)): shared keywords group broad methodological cliques, while dense embeddings separate coherent application tracks. \tq{Comparing 2020--2023 with 2024--2026, we cannot distinguish changes in which papers are central, in how central the papers using a given keyword are, or in the rates at which communities continue, split, and merge from controls that remove time order. Topic weights do shift: the wireless communications community shrinks in both layers, while large language models rise from 0 to 59 papers.} Overall, the findings demonstrate that keyword-based and embedding-based representations capture complementary aspects of the research landscape, highlighting the importance of combining lexical and semantic relationships when analyzing the structural organization of scientific publication networks.}
 
 \del{We model 2,628 papers from the IEEE Signal Processing and Communications Applications Conference (SIU, 2020--2026) as two aligned paper-paper networks: a Jaccard-weighted keyword-overlap layer ($G_{\text{kw}}$, 61,575 edges) and an EmbeddingGemma~2 symmetric $k$-nearest-neighbor semantic layer ($G_{\text{sem}}$, $k=10$, 19,692 edges). Both layers depart strongly from Erd\H{o}s--R\'enyi and degree-preserving configuration null models across clustering ($z = 482.0$ and $1{,}097.9$) and Louvain modularity ($Q = 0.5536$ vs.\ $0.1073$, $z = 346.3$; weighted $G_{\text{sem}}$ $Q = 0.7546 \pm 0.0024$, unweighted $z = 70.1$). Cross-layer edge Jaccard is 0.0830 (overlap coefficient 0.3163) and community agreement is moderate (NMI $= 0.3030$, ARI $= 0.1894$), showing that shared keyphrases and dense semantic embeddings capture complementary structure. Between 2020--2022 and 2024--2026, paper shares shift toward large language models (+4.73~pp), vision transformers (+1.92~pp), and 6G (+1.51~pp), while convolutional neural networks (-2.63~pp) and 5G (-1.45~pp) decline.}
 \end{abstract}
 
 \begin{IEEEkeywords}
-complex networks, bibliometric networks, community detection, null models, dense embeddings, SIU conference
+complex networks, bibliometric networks, community detection, null models, dense embeddings, \tq{temporal analysis,} SIU conference
 \end{IEEEkeywords}
 
 \section{Introduction}
@@ -55,19 +57,22 @@ complex networks, bibliometric networks, community detection, null models, dense
 \subsection{\nw{Overview}}
 \nw{In this study, we investigate the structural organization of academic publications presented across seven editions of the IEEE Signal Processing and Communications Applications Conference (SIU, 2020–2026) through a reproducible complex network analysis framework. Using a deduplicated corpus of $N = 2{,}628$ unique papers retrieved from OpenAlex, we represent the conference proceedings as two aligned, undirected paper–paper networks defined over an identical set of vertices. The first representation is a Jaccard-weighted keyword-overlap network ($G_{\text{kw}}$, 61,575 edges), which connects publications sharing normalized keyphrases and captures explicit lexical relationships between research papers. The second representation is a semantic similarity network ($G_{\text{sem}}$, 19,692 edges), constructed by encoding paper titles and abstracts into 768-dimensional dense vectors using EmbeddingGemma 2 and applying a symmetric $k$-nearest-neighbor approach ($k = 10$). This approach establishes connections based on local semantic similarity while maintaining a connected network without isolated nodes.}
 
-\nw{To systematically investigate how these two representations capture the organizational structure of the SIU research landscape, we employ a comparative analytical framework consisting of two main components. First, we examine the global topological properties of both networks, including degree statistics, clustering coefficients, average shortest path lengths, degree assortativity, and centrality measures. We further evaluate their structural characteristics against Erdős–Rényi random graphs and degree-preserving configuration models to determine the extent to which the observed properties deviate from random network structures. Second, we apply weighted Louvain community detection to identify groups of structurally related publications and investigate the similarities and differences between the two network representations. This cross-layer comparison incorporates edge overlap metrics, Spearman rank correlations of centrality measures, and community partition agreement scores, namely Normalized Mutual Information (NMI) and Adjusted Rand Index (ARI). Together, these analyses provide a comparative perspective on how explicit keyword relationships and contextual semantic similarities reveal different aspects of the structural organization of scientific publications.}
+\nw{To systematically investigate how these two representations capture the organizational structure of the SIU research landscape, we employ a comparative analytical framework consisting of \del{two} \tq{three} main components. First, we examine the global topological properties of both networks, including degree statistics, clustering coefficients, average shortest path lengths, degree assortativity, and centrality measures. We further evaluate their structural characteristics against Erdős–Rényi random graphs and degree-preserving configuration models to determine the extent to which the observed properties deviate from random network structures. Second, we apply weighted Louvain community detection to identify groups of structurally related publications and investigate the similarities and differences between the two network representations. This cross-layer comparison incorporates edge overlap metrics, Spearman rank correlations of centrality measures, and community partition agreement scores, namely Normalized Mutual Information (NMI) and Adjusted Rand Index (ARI). \tq{Third, we examine how both networks change over time. We build a separate network for each edition, compare the 2020--2023 and 2024--2026 periods in terms of central papers, how central the papers using each keyword are, communities, and topic shares, and test the structural changes against controls that remove the time order of the papers.} Together, these analyses provide a comparative perspective on how explicit keyword relationships and contextual semantic similarities reveal different aspects of the structural organization of scientific publications.}
 
 \subsection{\nw{Motivation}}
 \del{Conference proceedings encode the topical organization and evolution of a research community. Standard bibliometric counts track keyword frequencies, but they omit how papers link into subfields, bridge domains, and reorganize over time. Representing papers as nodes in complementary networks exposes mesoscale communities, hub structure, and structural shifts that frequency tables miss.}
 
 \nw{The IEEE Signal Processing and Communications Applications Conference (SIU) brings together thousands of publications across diverse research areas, ranging from communications and signal processing to computer vision and machine learning. However, examining individual metadata records or flat lists of titles and keywords does not reveal how these 2,628 publications relate to one another at a structural level: specifically, how research topics form cohesive subfields, which studies serve as central hubs, or which papers bridge distinct domains. Modeling the proceedings as a complex network makes these relational patterns explicit, yet relying on a single network definition can bias the resulting structure: keyword-overlap graphs depend heavily on explicit terminology choices, whereas dense text embeddings may emphasize broader contextual similarity over shared core methods. Moreover, observed clustering and community patterns require statistical validation against randomized baselines to ensure they reflect genuine structural organization rather than construction artifacts. Comparing both perspectives under statistical validation is therefore essential for accurately mapping how subfields form, interact, and organize within a multidisciplinary scientific venue.}
 
+\tq{The proceedings are also not static. New methods enter the field, established topics lose ground, and the number of accepted papers varies from 259 to 540 per edition. A single network over all seven years hides these changes. Comparing years directly is also misleading, because a larger edition produces a denser network even if its topics are the same. Similarly, adding new papers to a network changes which papers are central and how communities form, even when the topics do not change. To attribute a change to time, we therefore need to know how much change would occur if publication years played no role, and we compare the observed changes with this reference.}
+
 \subsection{\nw{Research Questions}}
-\del{We analyze seven editions of the IEEE Signal Processing and Communications Applications Conference (SIU, 2020--2026) using a reproducible, from-scratch network pipeline.} \del{We test three questions:} \nw{A network view of the proceedings is only informative if its structure differs from what random connections would produce, and if its conclusions do not hinge on a single construction choice. We therefore formulate two research questions:}
+\del{We analyze seven editions of the IEEE Signal Processing and Communications Applications Conference (SIU, 2020--2026) using a reproducible, from-scratch network pipeline.} \del{We test three questions:} \nw{A network view of the proceedings is only informative if its structure differs from what random connections would produce, and if its conclusions do not hinge on a single construction choice. \tq{It should also show whether that structure persists as the conference evolves.} We therefore formulate \del{two} \tq{three} research questions:}
 \begin{enumerate}
 \item[\nw{RQ1}] Do SIU paper networks exhibit small-world clustering, assortativity, and community structure beyond Erd\H{o}s--R\'enyi and degree-preserving null models?
 \item[\nw{RQ2}] How closely do keyword-overlap and dense semantic-embedding layers agree on edges, communities, and central papers?
 \item[\del{RQ3}] \del{How do network connectivity and dominant research topics evolve from 2020 to 2026?}
+\item[\tq{RQ3}] \tq{How do the structure and research topics of the two layers change from 2020 to 2026, and do these changes exceed what is expected without time order?}
 \end{enumerate}
 
 \subsection{\nw{Contributions}}
@@ -77,6 +82,8 @@ complex networks, bibliometric networks, community detection, null models, dense
 \item \nw{Null-model validation of both layers against Erd\H{o}s--R\'enyi and configuration graphs.}
 \item \nw{A cross-layer comparison showing that keyword and semantic layers capture complementary structure.}
 \item \del{A 2020--2026 view of connectivity and topic shares.}
+\item \tq{A temporal analysis of both layers that corrects for edition size and compares structural changes with controls that remove time order.}
+\item \tq{An account of which research topics grow and shrink, at the level of both keywords and communities.}
 \end{itemize}
 
 \section{\nw{Method}}
@@ -97,7 +104,7 @@ complex networks, bibliometric networks, community detection, null models, dense
 \begin{itemize}
 \item \nw{\texttt{paper\_id}: OpenAlex work ID; node identifier.}
 \item \nw{\texttt{doi}: reference only.}
-\item \nw{\texttt{year}:} \del{yearly subgraphs and period comparison (RQ3).} \nw{publication year; used for corpus statistics only.}
+\item \nw{\texttt{year}:} \del{yearly subgraphs and period comparison (RQ3).} \nw{publication year;} \del{used for corpus statistics only.} \tq{defines the yearly networks and the two periods of RQ3; it never affects an edge weight.}
 \item \nw{\texttt{title}, \texttt{abstract}: embedded text; cosine similarity weights $G_{\text{sem}}$ edges.}
 \item \nw{\texttt{keywords}: normalized keyword set; Jaccard index weights $G_{\text{kw}}$ edges.}
 \end{itemize}
@@ -172,6 +179,60 @@ Q = \frac{1}{2W} \sum_{i,j} \left( w_{ij} - \frac{s_i s_j}{2W} \right) \delta(c_
 
 \par\noindent\del{\textit{RQ3: Temporal Change.}}
 \del{We track the LCC share of yearly induced subgraphs and compare keyword paper shares between 2020--2022 and 2024--2026.}
+
+\subsubsection{\tq{RQ3: Temporal Change}}
+\tq{RQ3 asks whether the two networks change over the seven editions. We examine four levels: the structure of each yearly network, the position of papers and keywords, the fate of communities, and the share of papers devoted to each topic. The first three use only $G_{\text{kw}}$ and $G_{\text{sem}}$; the last is a frequency analysis and uses no network. The null models of RQ1 ask whether structure exists at all. The controls of RQ3 ask a different question: whether an observed change is larger than the change that appears when papers are grouped without regard to their publication year.}
+
+\tq{\textit{Yearly networks.} For each year we build both layers from the papers of that year alone. In $G_{\text{kw}}$ this is the same as taking the induced subgraph, because the Jaccard weight of two papers (Eq.~\eqref{eq:jaccard}) does not depend on any other paper. In $G_{\text{sem}}$ it is not: most of a paper's ten nearest neighbors were published in other years, so an induced subgraph would be artificially sparse. We therefore recompute the $k$ nearest neighbors within each year. In both layers, we track $\langle k \rangle$, $\bar{C}$, weighted Louvain modularity $Q$, and the number of communities. We count only communities with at least two papers; otherwise each isolated paper in $G_{\text{kw}}$ would count as a community of its own. $G_{\text{sem}}$ has no isolated papers. We do not interpret $\langle k \rangle$ in $G_{\text{sem}}$, since $k = 10$ fixes it by construction.}
+
+\tq{These metrics depend on the number of nodes, and the editions differ in size by a factor of two. To compare years on equal terms, we draw 20 random samples of 259 papers (the size of the smallest edition, 2023) from each year, rebuild both layers on every sample, and report the mean (sampling seeds 42--61, Louvain seed 42). At equal $N$, comparing $\langle k \rangle$ is equivalent to comparing network density, $\langle k \rangle / (N-1)$. Modularity also depends on density, because sparse random graphs reach high $Q$ by chance. We therefore also report $Q/Q_{\text{ER}}$, the unweighted modularity of the full yearly network divided by its mean over 20 Erd\H{o}s--R\'enyi graphs with the same $N$ and $M$.}
+
+\tq{\textit{Periods.} For the remaining analyses we compare an early period (2020--2023, 1,380 papers) with a late period (2024--2026, 1,248 papers). This split uses every edition and yields two periods of similar size. As a check on the cut point, we repeat the paper centrality and keyword position analyses with 2023 moved to the late period. The two splits differ only in where 2023 falls, so similar results are expected and provide only weak evidence. We therefore rely mainly on the random controls described at the end of this section.}
+
+\tq{\textit{Paper centrality.} Raw centrality scores are not comparable between networks of different size, so we use percentile ranks. For a network $G$ with $|V|$ papers and a metric $m$ among degree, weighted PageRank, and sampled betweenness (computed as in RQ2), the percentile of paper $p$ is}
+{\color{rqthree}
+\begin{equation}
+R_m(p; G) = \frac{\operatorname{rank}_m(p; G)}{|V|} \in (0, 1],
+\label{eq:percentile}
+\end{equation}}%
+\tq{where papers are ranked from least to most central, so that 1 marks the most central paper, and ties share their average rank. We call a paper \textit{central} when it exceeds the 75th percentile in all three metrics at once:}
+{\color{rqthree}
+\begin{equation}
+\mathcal{S}(G) = \left\{ p \,:\, \min_m R_m(p; G) > 0.75 \right\}.
+\label{eq:central}
+\end{equation}}%
+\tq{Requiring all three prevents a peripheral paper from counting as central because of a single chance bridge, which can raise its betweenness rank from the bottom to the top of the network. A paper belongs to one year and does not exist in the late-period network, so its position cannot be compared between two separate periods. We instead compare the early network $G_{\text{early}}$ with the full network $G_{\text{full}}$, which contains all 2,628 papers, and ask how the position of early papers changes once the late papers join. An early paper \textit{stays} central, \textit{enters} the central group, or \textit{leaves} it, and the retention rate is}
+{\color{rqthree}
+\begin{equation}
+\text{Ret} = \frac{|\mathcal{S}(G_{\text{early}}) \cap \mathcal{S}(G_{\text{full}})|}{|\mathcal{S}(G_{\text{early}})|}.
+\label{eq:retention}
+\end{equation}}
+
+\tq{\textit{Keyword position.} Unlike papers, keywords recur across years, so we can compare the early network $G_{\text{early}}$ with a separate late network $G_{\text{late}}$. Keywords are not nodes in either layer; we therefore define the position of keyword $w$ as the mean position of the set of papers $V_w(G)$ that use it:}
+{\color{rqthree}
+\begin{equation}
+\begin{aligned}
+P(w; G) &= \frac{1}{|V_w(G)|} \sum_{p \in V_w(G)} \frac{1}{3} \sum_m R_m(p; G), \\
+\Delta P(w) &= P(w; G_{\text{late}}) - P(w; G_{\text{early}}).
+\end{aligned}
+\label{eq:position}
+\end{equation}}%
+\tq{A positive $\Delta P(w)$ means that the papers using $w$ moved toward the center of the network. The measure describes where these papers sit; it does not measure the influence of the keyword. We include the 99 keywords that appear in at least five papers in both periods.}
+
+\tq{\textit{Community tracking.} We detect weighted Louvain communities in $G_{\text{early}}$ and $G_{\text{full}}$ and follow the early papers from one partition to the other. For an early community $A$ and a full-network community $B$, let}
+{\color{rqthree}
+\begin{equation}
+f(A, B) = \frac{|A \cap B|}{|A|}
+\label{eq:flow}
+\end{equation}}%
+\tq{be the share of $A$ that ends up in $B$. Community $A$ \textit{continues} if one $B$ receives at least half of it, \textit{splits} if at least two communities each receive at least a quarter of it, and \textit{merges} if it continues into the same $B$ as another early community. A community can meet more than one of these conditions. We track only communities with at least 20 papers, a stricter limit than the two papers used for the yearly counts, since the movement of one or two papers would register as a split or a merge in smaller groups. We average the event rates over Louvain seeds 0--9. As a measure that does not depend on these thresholds, we also compute the NMI between the two partitions over all early papers.}
+
+\tq{Because early papers remain in $G_{\text{full}}$, a community cannot vanish in this design. We capture disappearance through the arrival of new papers instead. Late papers make up 47.5\% of the corpus, so a community whose late share falls clearly below this value is \textit{shrinking}, one clearly above it is \textit{growing}, and one with at least 75\% late papers would count as \textit{new}. We test each tracked community with a two-sided hypergeometric test and apply the Holm correction within each layer. These tests use the seed-42 partition, the same one as in RQ2, and we check whether the result holds under seeds 0--9.}
+
+\tq{\textit{Topic shares.} To see which topics are studied more or less often, we compute the fraction of papers that carry each keyword in each period. We include the 326 keywords that appear in at least five papers in at least one period, so that topics absent from the early period are kept, and test each change with Fisher's exact test under the Holm correction. This is a result about frequency, and we keep it separate from the structural results: a topic can be studied more often without its papers becoming more central.}
+
+\tq{\textit{Controls for time order.} Adding 1,248 papers to a network changes its central papers and communities even if the topics stay the same. The \textit{random-start control} measures this effect. We replace the early period with 1,380 papers drawn at random from all seven years, build the network, and compare it with the same full network $G_{\text{full}}$. The number of added papers is identical to the real comparison; only the time order is gone. For keyword positions, the \textit{period-shuffle control} assigns papers to the two periods at random while keeping the period sizes. Both controls use 20 runs (seeds 42--61), and we report $z$ as in RQ1. For individual keywords, we compare $|z|$ with the largest $|z|$ that any of the 99 keywords reaches in any shuffled run, which guards against picking out chance extremes. An observed value within the control range means that we cannot attribute the change to time. It does not prove that time has no effect.}
+
 
 \section{\nw{Results}}\label{sec:results}
 
@@ -317,39 +378,134 @@ Semantic & Betweenness & Comparison of Object Tracking Methods & 0.0233 \\
 \renamed{V. Temporal Evolution (2020--2026)}
 \del{Yearly induced subgraphs show connectivity tracking conference volume, with $G_{\text{kw}}$ LCC rising from 70.66\% in 2023 ($N=259$) to 91.85\% in 2026 ($N=540$). Fig.~\ref{fig:shift} plots the largest keyword share shifts between 2020--2022 ($N=1{,}121$) and 2024--2026 ($N=1{,}248$). Generative AI (\textit{large language models}, \textit{retrieval-augmented generation}), \textit{vision transformer}, \textit{explainable ai}/\textit{shap}, and \textit{6g} expand sharply, while \textit{convolutional neural networks}, \textit{5g}, \textit{transfer learning}, and \textit{non-orthogonal multiple access} contract.}
 
+\subsubsection{\tq{RQ3: Temporal Change}}
+\tq{We report the four levels in the order of Section~II: yearly structure, central papers and keywords, communities, and topic shares. Table~\ref{tab:yearly} describes each edition, and Table~\ref{tab:controls} compares every structural change between the periods with its control.}
+
+\tq{\textit{Yearly structure.} At full edition size, $G_{\text{kw}}$ appears to change strongly. Its average degree falls from 9.09 in 2020 to 5.15 in 2023 and rises to 10.69 in 2026, and its LCC shrinks from 82.72\% to 70.66\% and then grows to 91.85\%. These values largely follow the size of the conference: 2023 is the smallest edition (259 papers) and 2026 the largest (540). A larger edition gives each paper more chances to share a keyword with another. Once every year is reduced to 259 papers, the trend disappears. The size-matched $\langle k \rangle$ is 4.64 in 2020 and 5.22 in 2026, with clearly higher values only in 2021 (7.00) and 2025 (7.19), and $\bar{C}$ stays between 0.34 and 0.43 without a consistent direction. Size-matched modularity is lowest in the two densest years (0.61 in 2021 and 0.60 in 2025), as expected when additional edges connect communities. The ratio $Q/Q_{\text{ER}}$ falls from 2.03 to 1.63 and returns to 2.13, but it follows the full-size $\langle k \rangle$ closely, so we do not read it as a separate trend.}
+
+\tq{$G_{\text{sem}}$ is stable in every year. Its size-matched clustering stays between 0.41 and 0.44, its modularity between 0.60 and 0.64, and its modularity is 2.71 to 2.86 times that of a random graph of equal size and density. The number of communities shows no steady trend in either layer (14.4 to 19.3 in $G_{\text{kw}}$, 6.0 to 8.6 in $G_{\text{sem}}$). Each edition thus reproduces a similar level of topical organization on its own, and the apparent densification of the keyword layer mostly reflects the number of papers.}
+
+\begin{table*}[t]
+\centering
+\color{rqthree}
+\caption{\tq{Yearly Structure of Both Layers. Size-matched values are means over 20 samples of 259 papers per year; $n_c$ counts communities with at least two papers. Standard deviations over the samples are at most 0.030 for $\bar{C}$ and 0.033 for $Q$. Full-edition $\langle k \rangle$ and LCC are omitted for $G_{\text{sem}}$: $k = 10$ keeps $\langle k \rangle$ between 14.05 and 14.84, and every yearly network forms a single component.}}
+\label{tab:yearly}
+\begin{tabular}{@{}rrrrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{7}{c}{Keyword ($G_{\text{kw}}$)} & \multicolumn{4}{c}{Semantic ($G_{\text{sem}}$)} \\
+\cmidrule(lr){3-9} \cmidrule(l){10-13}
+ & & \multicolumn{2}{c}{Full edition} & \multicolumn{4}{c}{Size-matched} & Full & \multicolumn{3}{c}{Size-matched} & Full \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-8} \cmidrule(lr){9-9} \cmidrule(lr){10-12} \cmidrule(l){13-13}
+Year & Papers & $\langle k \rangle$ & LCC (\%) & $\langle k \rangle$ & $\bar{C}$ & $Q$ & $n_c$ & $Q/Q_{\text{ER}}$ & $\bar{C}$ & $Q$ & $n_c$ & $Q/Q_{\text{ER}}$ \\
+\midrule
+2020 & 492 & 9.09 & 82.72 & 4.64 & 0.35 & 0.68 & 19.3 & 2.03 & 0.41 & 0.60 & 7.5 & 2.75 \\
+2021 & 296 & 7.89 & 78.72 & 7.00 & 0.37 & 0.61 & 17.9 & 1.78 & 0.42 & 0.61 & 6.9 & 2.74 \\
+2022 & 333 & 5.47 & 73.27 & 4.24 & 0.34 & 0.71 & 18.3 & 1.63 & 0.42 & 0.60 & 8.6 & 2.72 \\
+2023 & 259 & 5.15 & 70.66 & 5.15 & 0.43 & 0.73 & 18.0 & 1.64 & 0.44 & 0.63 & 6.0 & 2.71 \\
+2024 & 344 & 6.90 & 83.14 & 5.31 & 0.39 & 0.64 & 18.4 & 1.67 & 0.42 & 0.61 & 7.3 & 2.71 \\
+2025 & 364 & 10.03 & 89.29 & 7.19 & 0.41 & 0.60 & 14.4 & 1.92 & 0.43 & 0.64 & 7.3 & 2.84 \\
+2026 & 540 & 10.69 & 91.85 & 5.22 & 0.36 & 0.66 & 16.8 & 2.13 & 0.42 & 0.62 & 6.9 & 2.86 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\tq{\textit{Central papers.} In $G_{\text{kw}}$, 195 papers are central in the early network; 165 of them stay central after the late papers join (84.6\%), 30 leave, and 29 other early papers enter. In $G_{\text{sem}}$, 108 of 152 central papers stay (71.1\%), 44 leave, and 70 enter. Taken alone, these numbers suggest that the semantic center was renewed more strongly over time. The random-start control does not support this reading. When the starting papers are drawn from all years, $G_{\text{kw}}$ retains 86.3\% of its central papers and $G_{\text{sem}}$ 63.1\%, and both observed rates lie within the control range. The gap between the layers therefore appears without any time order and comes mainly from their construction. In $G_{\text{kw}}$, new papers add edges but never remove existing ones; in $G_{\text{sem}}$, a new paper can displace an earlier one from a list of ten nearest neighbors. Moving 2023 to the late period gives similar retention rates (80.6\% and 69.7\%).}
+
+\tq{Individual papers still illustrate how a position can change. Among the largest gains in $G_{\text{sem}}$ are a 2022 paper on fine-tuning a multilingual speech-to-text model for Turkish, whose lowest percentile rises from 0.30 to 0.97, and a 2022 comparison of transformer models on Turkish language tasks (0.13 to 0.79). Both were peripheral in the early network and became central once the late papers joined. We treat them as examples only: such gains can reflect the growth of a topic, and the control does not test single papers.}
+
+\begin{table}[t]
+\centering
+\color{rqthree}
+\caption{\tq{Observed Change Between Periods vs.\ Controls Without Time Order (Mean $\pm$ SD, 20 Runs)}}
+\label{tab:controls}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Measure & Observed & Control & $z$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Keyword layer ($G_{\text{kw}}$)}} \\
+Central papers retained, $\text{Ret}$ (\%) & 84.6 & $86.3 \pm 3.0$ & $-0.58$ \\
+Keyword shift, mean $|\Delta P|$ & 0.078 & $0.071 \pm 0.007$ & $+1.08$ \\
+Communities continued (\%) & 75.7 & $69.4 \pm 6.7$ & $+0.93$ \\
+Communities split (\%) & 18.2 & $25.3 \pm 6.1$ & $-1.15$ \\
+Communities merged (\%) & 13.8 & $13.4 \pm 6.3$ & $+0.07$ \\
+Partition agreement (NMI) & 0.589 & $0.553 \pm 0.014$ & $+2.48$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Semantic layer ($G_{\text{sem}}$)}} \\
+Central papers retained, $\text{Ret}$ (\%) & 71.1 & $63.1 \pm 4.4$ & $+1.82$ \\
+Keyword shift, mean $|\Delta P|$ & 0.098 & $0.088 \pm 0.007$ & $+1.40$ \\
+Communities continued (\%) & 89.3 & $91.1 \pm 3.3$ & $-0.53$ \\
+Communities split (\%) & 20.9 & $19.1 \pm 5.4$ & $+0.33$ \\
+Communities merged (\%) & 7.6 & $5.1 \pm 4.2$ & $+0.59$ \\
+Partition agreement (NMI) & 0.715 & $0.726 \pm 0.012$ & $-0.88$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\tq{\textit{Keyword positions.} The average keyword moves by 0.078 in $G_{\text{kw}}$ and by 0.098 in $G_{\text{sem}}$, on a scale from 0 (periphery) to 1 (center). Shuffled periods produce shifts of almost the same size (0.071 and 0.088), so we cannot attribute the overall movement to time. No single keyword exceeds the most extreme value found in the shuffled runs either. The closest is \textit{class imbalance} in $G_{\text{sem}}$, whose papers move from 0.28 to 0.58 ($z = +4.65$, against a maximum of 4.68 under shuffling). The papers on \textit{FPGA implementation} fall clearly in both layers (0.70 to 0.52 in $G_{\text{kw}}$, $z = -2.66$; 0.59 to 0.39 in $G_{\text{sem}}$, $z = -3.39$). We report both as exploratory observations. With 2023 moved to the late period, 63 of the 80 keywords common to both splits shift in the same direction in $G_{\text{kw}}$, and 67 of 80 in $G_{\text{sem}}$.}
+
+\tq{The layers nevertheless differ in what drives a keyword's position. In $G_{\text{kw}}$, the change in position correlates with the change in the keyword's share of papers (Spearman $\rho = +0.54$): a keyword that is used more often creates more edges among its own papers and thereby moves them toward the center. In $G_{\text{sem}}$, where edges do not depend on keywords, this relation is almost absent ($\rho = +0.08$), and the changes in the two layers are nearly unrelated ($\rho = +0.08$). Keyword-based centrality thus partly reflects popularity, whereas semantic centrality does not, which extends the cross-layer difference found in RQ2 to the temporal dimension.}
+
+\tq{\textit{Communities.} The size filter keeps 11 early communities in $G_{\text{kw}}$ (1,295 of 1,380 early papers) and all 12 in $G_{\text{sem}}$ (seed 42). Most of them persist: on average over ten Louvain seeds, 75.7\% continue in $G_{\text{kw}}$ and 89.3\% in $G_{\text{sem}}$. Splits (18.2\% and 20.9\%) and mergers (13.8\% and 7.6\%) occur, but at rates that random starting papers reproduce (Table~\ref{tab:controls}). The only measure outside its control range is the NMI in $G_{\text{kw}}$ (0.589, against a control maximum of 0.582), and it points toward more persistence, not less. We therefore find no evidence that the community structure was reorganized between the periods.}
+
+\begin{table}[t]
+\centering
+\color{rqthree}
+\caption{\tq{Communities With Changing Weight (Seed 42). Expected late share: 47.5\%. Ratio: late-period share of papers divided by early-period share. $p$: Holm-corrected.}}
+\label{tab:trends}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Community & Layer & Early & Late & Late (\%) & Ratio & $p$ \\
+\midrule
+Wireless comms & $G_{\text{kw}}$ & 160 & 96 & 37.5 & 0.66 & 0.009 \\
+Wireless comms & $G_{\text{sem}}$ & 139 & 61 & 30.5 & 0.49 & $8.6 \times 10^{-6}$ \\
+Turkish NLP, LLMs & $G_{\text{kw}}$ & 114 & 159 & 58.2 & 1.54 & 0.002 \\
+Turkish NLP, LLMs & $G_{\text{sem}}$ & 109 & 130 & 54.4 & 1.32 & 0.357 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\tq{What changes is the weight of the communities. Table~\ref{tab:trends} lists the two groups that stand out. The wireless communications community, defined by bit error rate, visible light communication, and non-orthogonal multiple access, shrinks significantly in both layers: late papers form only 37.5\% of it in $G_{\text{kw}}$ and 30.5\% in $G_{\text{sem}}$, where its share of the conference falls to about half. The late share of this community stays below the expected value under all ten Louvain seeds. The Turkish NLP and LLM community grows by a factor of 1.54 in $G_{\text{kw}}$; in $G_{\text{sem}}$ it grows in the same direction (1.32), but not significantly. One further $G_{\text{kw}}$ community, centered on transfer learning and U-Net, passes the test ($p = 0.040$), but its late share ranges from 43.7\% to 56.5\% across Louvain seeds, so we do not interpret it. No community reaches the 75\% threshold for a new one. Large language models did not form their own community: 57 of the 59 papers that carry this keyword join the Turkish NLP community in $G_{\text{kw}}$, and 45 do so in $G_{\text{sem}}$.}
+
+\tq{\textit{Topic shares.} The keyword counts explain where this growth comes from (Fig.~\ref{fig:shift}). Four keywords rise significantly, and all belong to recent model families: \textit{large language models} (0 to 59 papers, $+4.73$ percentage points), \textit{vision transformer} (5 to 24, $+1.56$), \textit{retrieval-augmented generation} (0 to 18, $+1.44$), and \textit{vision-language models} (0 to 14, $+1.12$). The largest decreases are \textit{convolutional neural networks} (82 to 44, $-2.42$), \textit{bit error rate} (47 to 22, $-1.64$), \textit{non-orthogonal multiple access} (24 to 4, $-1.42$), and \textit{5G} (32 to 12, $-1.36$). None of these is significant on its own after correcting for 326 tests. For wireless communications, however, the decline becomes clear at the community level, where related keywords are counted together.}
+
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
     xbar,
-    width=\columnwidth,
-    height=5.0cm,
+    bar shift=0pt,
+    width=0.82\columnwidth,
+    height=5.4cm,
     bar width=5.5pt,
-    xmin=-3.2, xmax=5.6,
-    xlabel={Share change, 2024--2026 minus 2020--2022 (percentage points)},
-    xlabel style={font=\scriptsize, color=ink},
-    ytick=data,
-    yticklabels={CNN, 5G, Transfer learning, NOMA, Bit error rate, 6G, XGBoost, Vision transformer, Class imbalance, LLMs},
+    xmin=-4.2, xmax=6.2,
+    ymin=-0.6, ymax=9.6,
+    xlabel={Share change, 2024--2026 minus 2020--2023 (percentage points)},
+    xlabel style={font=\scriptsize, color=rqthree},
+    ytick={0,...,9},
+    yticklabels={CNN, Bit error rate, NOMA, 5G, Transfer learning, RAG*, XGBoost, Vision transformer*, Class imbalance, LLMs*},
     yticklabel style={font=\scriptsize, color=ink},
     xticklabel style={font=\scriptsize, color=muted},
     axis line style={color=muted},
     major grid style={dotted, color=muted!40},
     xmajorgrids=true,
     nodes near coords,
-    nodes near coords style={font=\tiny, color=ink},
+    nodes near coords style={font=\tiny, color=ink, /pgf/number format/fixed, /pgf/number format/precision=2, /pgf/number format/fixed zerofill},
     point meta=rawx,
 ]
-\addplot[fill=slate!75, draw=none] coordinates {
-    (-2.63,0) (-1.45,1) (-1.38,2) (-1.37,3) (-1.36,4)
-};
-\addplot[fill=accent!85, draw=none] coordinates {
-    (1.51,5) (1.61,6) (1.92,7) (2.04,8) (4.73,9)
-};
+\addplot[fill=slate!75, draw=none, every node near coord/.append style={anchor=east}] coordinates {(-2.42,0) (-1.64,1) (-1.42,2) (-1.36,3) (-1.12,4)};
+\addplot[fill=accent!85, draw=none, every node near coord/.append style={anchor=west}] coordinates {(1.44,5) (1.53,6) (1.56,7) (1.98,8) (4.73,9)};
 \end{axis}
 \end{tikzpicture}
-\caption[Removed figure]{\del{Top declining and emerging SIU keywords (2020--2022 vs.\ 2024--2026).} \nw{(Figure removed together with RQ3.)}}
+\caption{\del{Top declining and emerging SIU keywords (2020--2022 vs.\ 2024--2026).} \tq{Five largest decreases and increases in keyword share between 2020--2023 ($N = 1{,}380$) and 2024--2026 ($N = 1{,}248$). * marks changes that remain significant after the Holm correction over 326 keywords.}}
 \label{fig:shift}
 \end{figure}
+
+\tq{\textit{Answer to RQ3.} The organization of the SIU networks largely persists between the two periods. Central papers, keyword positions, and communities change, but not measurably more than they would without time order. The change lies in how many papers each topic attracts: wireless communications loses weight in both layers, and recent language and vision models gain it, mostly by joining existing communities instead of forming new ones.}
+
 
 \section{\nw{Conclusion}}
 \renamed{VI. Limitations and Conclusion}
@@ -363,11 +519,15 @@ Semantic & Betweenness & Comparison of Object Tracking Methods & 0.0233 \\
 
 \nw{\textit{RQ2.} The two layers recover largely the same research tracks, with seven of the eight largest communities aligned, but agree only partially on edges (overlap coefficient 0.3163), communities (NMI $= 0.3030$), and central papers, sharing no paper in any top-5 centrality list. Keywords group papers more by shared method and reward generic method terms in centrality, whereas embeddings group papers more by application and spread centrality across topics. The two representations therefore capture complementary views of the same research landscape.}
 
+\tq{\textit{RQ3.} The structure of both layers largely persists from 2020--2023 to 2024--2026. Once edition size is controlled, yearly clustering, modularity, and community counts show no steady trend. Changes in central papers ($\text{Ret} = 84.6\%$ and $71.1\%$), in keyword positions, and in community splits and mergers stay within the range of controls without time order. The weight of topics does change: the wireless communications community shrinks in both layers (to 0.66 and 0.49 times its early share), while large language models, vision transformers, retrieval-augmented generation, and vision-language models rise significantly. New topics mostly entered SIU through existing communities.}
+
 \subsection{\nw{Limitations and Future Work}}
 \fx{Three constraints bound these findings:}{Several constraints bound these findings.} OpenAlex keyphrases act as a proxy for IEEE author keywords, 13 papers lack abstracts and rely on titles alone, and dense embeddings were computed on CPU using a 512-token window. \nw{The semantic layer depends on the choice of $k = 10$, although clustering and modularity change gradually across $k \in \{5, 10, 15, 20\}$ (Table~\ref{tab:knn}). Betweenness is estimated from 400 sampled sources, and $\sigma$ is computed against Erd\H{o}s--R\'enyi graphs only. Communities were matched across layers manually by their top keywords.}
 
+\tq{The temporal analysis has further limits. It compares two periods and cannot tell in which year a change occurred. Each control uses 20 runs, so small effects of time may remain undetected. Shifts of individual papers are not corrected for the growth of their topic. Comparing the early network with the full network keeps early papers in both, which favors persistence; the random-start control shares this property, but communities can only shrink, not disappear. Keyword positions cover only keywords present in both periods, so topics such as large language models appear in the share analysis but not in the position analysis. Finally, we chose the thresholds (75th percentile for central papers, 50\% and 25\% for continued and split communities, and 20 papers for tracked communities) ourselves and did not vary them.}
+
 \del{Future work will extend the temporal analysis beyond connectivity and topic shares: add a temporal analysis of yearly subgraphs: yearly density, modularity, and community counts; shifts in paper centrality; and community merges, splits, and disappearances across years.}
 
-\nw{Future work will match communities across layers automatically by their shared papers, detect communities jointly on both layers with multiplex methods, and test whether the findings hold with author-provided IEEE keywords and other embedding models with longer context windows.}
+\nw{Future work will match communities across layers automatically by their shared papers, detect communities jointly on both layers with multiplex methods, \tq{follow communities through overlapping multi-year windows to locate the year of a change,} and test whether the findings hold with author-provided IEEE keywords and other embedding models with longer context windows.}
 
 \end{document}
