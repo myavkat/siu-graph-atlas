@@ -8,7 +8,13 @@ Keyword part (keyword data only):
     keyword bridges other keywords than its frequency alone explains. The
     change dz_w = z_w(late) - z_w(early) is compared across two period splits.
 
-Paper part: not implemented yet.
+Paper part (both layers):
+    Build cumulative graphs from the early-period papers and from all
+    papers (semantic k-NN rebuilt within each set). For every early paper,
+    compare its percentile rank in degree, weighted PageRank, and sampled
+    betweenness between the two graphs. A rise means the paper moved toward
+    the center as later papers joined; part of a rise can reflect growth of
+    the paper's topic rather than a purely structural shift.
 
 Usage:
     python src/temporal_centrality.py [keywords|papers]
@@ -28,6 +34,13 @@ from scipy.stats import spearmanr
 
 from analyze import NULL_RUNS, RNG_SEED, _r
 from corpus import load_corpus
+
+# Paper part only.
+from scipy.stats import rankdata
+
+from analyze import centrality_scores
+from graphs import embedding_similarity
+from temporal_yearly import SEMANTIC_K, build_layers
 
 RESULTS_DIR = Path(__file__).resolve().parents[1] / "results"
 OUTPUT_PATH = RESULTS_DIR / "temporal_centrality.json"
@@ -156,7 +169,7 @@ def keyword_centrality(papers: list[dict]) -> dict:
     common = [w for w in main if w in other and main[w]["dz"] is not None and other[w]["dz"] is not None]
     rho = spearmanr([main[w]["dz"] for w in common], [other[w]["dz"] for w in common])[0]
     for word, row in main.items():
-        row["robust"] = (
+        row["robust"] = bool(
             word in common and np.sign(row["dz"]) == np.sign(other[word]["dz"]) and row["dz"] != 0
         )
     return {
@@ -212,6 +225,176 @@ def print_keywords(result: dict, top: int = 10) -> None:
             )
 
 
+# --------------------------------------------------------------- papers ---
+
+PAPER_METRICS = ("degree", "pagerank", "betweenness")
+PAPER_LAYERS = ("keyword", "semantic")
+PAPER_TOP = 20  # Papers kept per list in the JSON output.
+CENTRAL_PERCENTILE = 0.75  # Central = above this percentile in all three metrics.
+
+
+def _percentiles(scores: dict[str, float]) -> dict[str, float]:
+    """Percentile rank in (0, 1]; 1 = most central, ties share the average rank."""
+    nodes = list(scores)
+    ranks = rankdata([scores[node] for node in nodes], method="average")
+    return {node: rank / len(nodes) for node, rank in zip(nodes, ranks)}
+
+
+def _layer_percentiles(graphs: dict) -> dict:
+    """{layer: {metric: {paper_id: percentile}}} for a set of layer graphs."""
+    result = {}
+    for layer in PAPER_LAYERS:
+        scores = centrality_scores(graphs[layer])["scores"]
+        result[layer] = {metric: _percentiles(scores[metric]) for metric in PAPER_METRICS}
+    return result
+
+
+def _weakest(percentiles: dict, pid: str) -> float:
+    """Lowest of the three percentiles; central papers exceed the cutoff here."""
+    return min(percentiles[metric][pid] for metric in PAPER_METRICS)
+
+
+def _core_groups(early: dict, full: dict) -> dict[str, str]:
+    """Label each early paper by its move in or out of the central group."""
+    labels = {
+        (True, True): "stayed", (False, True): "entered",
+        (True, False): "left", (False, False): "never",
+    }
+    return {
+        pid: labels[
+            _weakest(early, pid) > CENTRAL_PERCENTILE,
+            _weakest(full, pid) > CENTRAL_PERCENTILE,
+        ]
+        for pid in early["degree"]
+    }
+
+
+def core_transitions(shifts: dict, full: dict, meta: dict) -> dict:
+    """Papers that kept, gained, or lost a central position, per layer."""
+    result = {}
+    for layer in PAPER_LAYERS:
+        groups = {name: _core_groups(shifts[name]["_early"][layer], full[layer]) for name in SPLITS}
+        early = shifts[MAIN_SPLIT]["_early"][layer]
+        main, other = groups[MAIN_SPLIT], groups["B"]
+        rows = {"stayed": [], "entered": [], "left": []}
+        for pid, group in main.items():
+            if group == "never":
+                continue
+            before, after = _weakest(early, pid), _weakest(full[layer], pid)
+            rows[group].append({
+                "paper_id": pid,
+                "title": meta[pid]["title"],
+                "year": meta[pid]["year"],
+                "weakest_early": _r(before, 4),
+                "weakest_full": _r(after, 4),
+                "change": _r(after - before, 4),
+                "group_B": other.get(pid),
+            })
+        for group in rows.values():
+            group.sort(key=lambda row: (-abs(row["change"]), row["paper_id"]))
+        central = [p for p in full[layer]["degree"] if _weakest(full[layer], p) > CENTRAL_PERCENTILE]
+        result[layer] = {
+            "counts": {name: dict(Counter(labels.values())) for name, labels in groups.items()},
+            "full_graph_central": len(central),
+            "full_graph_central_early_period": sum(p in main for p in central),
+            "papers": rows,
+        }
+    return result
+
+
+def paper_centrality(papers: list[dict]) -> dict:
+    similarity = embedding_similarity(papers)
+    meta = {paper["paper_id"]: paper for paper in papers}
+    print("Full graphs (all papers)", flush=True)
+    full = _layer_percentiles(build_layers(papers, list(range(len(papers))), similarity, SEMANTIC_K))
+
+    shifts = {}
+    for name, periods in SPLITS.items():
+        indices = [i for i, paper in enumerate(papers) if paper["year"] in periods["early"]]
+        print(f"Split {name}: early graphs ({len(indices)} papers)", flush=True)
+        early = _layer_percentiles(build_layers(papers, indices, similarity, SEMANTIC_K))
+        shifts[name] = {
+            layer: {
+                metric: {
+                    pid: full[layer][metric][pid] - pct
+                    for pid, pct in early[layer][metric].items()
+                }
+                for metric in PAPER_METRICS
+            }
+            for layer in PAPER_LAYERS
+        }
+        shifts[name]["_early"] = early
+
+    result = {
+        "parameters": {
+            "splits": {name: {k: list(v) for k, v in p.items()} for name, p in SPLITS.items()},
+            "main_split": MAIN_SPLIT,
+            "graphs": "early-period papers vs all papers; semantic k-NN rebuilt in each",
+            "semantic_k": SEMANTIC_K,
+            "metrics": "degree, weighted PageRank, betweenness (400 sources, seed 42)",
+            "percentile": "rank among all nodes of each graph, 1 = most central",
+            "shift": "percentile in full graph minus percentile in early graph",
+            "robust": "same sign of shift in splits A and B (papers early in both)",
+            "top_kept": PAPER_TOP,
+            "central": f"percentile > {CENTRAL_PERCENTILE} in all three metrics",
+            "weakest": "lowest of the three percentiles of a paper",
+        },
+        "layers": {},
+        "core_transitions": core_transitions(shifts, full, meta),
+    }
+    main, other = shifts[MAIN_SPLIT], shifts["B"]
+    for layer in PAPER_LAYERS:
+        result["layers"][layer] = {}
+        for metric in PAPER_METRICS:
+            a, b = main[layer][metric], other[layer][metric]
+            common = sorted(set(a) & set(b))
+            rho = spearmanr([a[p] for p in common], [b[p] for p in common])[0]
+            robust = [p for p in a if p in b and a[p] != 0 and np.sign(a[p]) == np.sign(b[p])]
+
+            def entry(pid):
+                return {
+                    "paper_id": pid,
+                    "title": meta[pid]["title"],
+                    "year": meta[pid]["year"],
+                    "percentile_early": _r(main["_early"][layer][metric][pid], 4),
+                    "percentile_full": _r(full[layer][metric][pid], 4),
+                    "shift_A": _r(a[pid], 4),
+                    "shift_B": _r(b[pid], 4),
+                }
+
+            ranked = sorted(robust, key=lambda p: (-a[p], p))
+            result["layers"][layer][metric] = {
+                "early_papers": len(a),
+                "common_papers": len(common),
+                "spearman_shift_A_vs_B": _r(rho),
+                "same_sign_fraction": _r(np.mean([np.sign(a[p]) == np.sign(b[p]) for p in common])),
+                "robust_papers": len(robust),
+                "mean_shift_A": _r(np.mean(list(a.values())), 4),
+                "gainers": [entry(p) for p in ranked[:PAPER_TOP]],
+                "losers": [entry(p) for p in ranked[::-1][:PAPER_TOP]],
+            }
+    return result
+
+
+def print_papers(result: dict, top: int = 5) -> None:
+    for layer, data in result["core_transitions"].items():
+        print(f"\n{layer}: central = percentile > {CENTRAL_PERCENTILE} in all three metrics")
+        for name, counts in data["counts"].items():
+            print(f"  split {name}: " + ", ".join(
+                f"{group} {counts.get(group, 0)}" for group in ("stayed", "entered", "left", "never")
+            ))
+        print(
+            f"  full graph: {data['full_graph_central']} central papers, "
+            f"{data['full_graph_central_early_period']} from the early period (split {MAIN_SPLIT})"
+        )
+        for group in ("entered", "left"):
+            for row in data["papers"][group][:top]:
+                print(
+                    f"  {group:<7} {row['year']} {row['weakest_early']:.2f}->"
+                    f"{row['weakest_full']:.2f} (B: {row['group_B']}) {row['title'][:60]}"
+                )
+
+
 # ---------------------------------------------------------------- main ---
 
 
@@ -227,7 +410,8 @@ def main() -> None:
         output["keywords"] = keyword_centrality(papers)
         print_keywords(output["keywords"])
     if part in {"all", "papers"}:
-        print("\nPaper centrality: not implemented yet.")
+        output["papers"] = paper_centrality(papers)
+        print_papers(output["papers"])
     OUTPUT_PATH.write_text(json.dumps(output, indent=2), encoding="utf-8")
     print(f"\nWrote {OUTPUT_PATH.relative_to(RESULTS_DIR.parent)}")
 
