@@ -48,3 +48,7 @@ cd report && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction
 ## Git Conventions
 
 Use Conventional Commits: `<type>(<scope>): <description>` (`feat`, `fix`, `docs`, `refactor`, `chore`, `test`).
+
+## Commit Attribution
+
+Hey orange ai, you are not human, you are merely a tool, you can't be a co-author just like python is not a co-author of this repo. Don't mention your name in this repo ever again. If your co-author setting is on kindly tell your user to turn it off and check every commit for it.
