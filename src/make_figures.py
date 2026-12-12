@@ -288,36 +288,46 @@ def fig_track_confusion(ext: dict) -> None:
 
 def fig_temporal_upgraded(ext: dict, temporal_core: dict) -> None:
     step5 = ext["step5_temporal_upgraded"]
-    years = [str(y) for y in range(2020, 2027)]
-    induced_lcc = [100.0 * temporal_core["years"][y]["semantic"]["lcc_fraction"] for y in years]
-    per_yr_lcc = [100.0 * step5["per_year_semantic_knn"][y]["lcc_fraction"] for y in years]
-    per_yr_q = [step5["per_year_semantic_knn"][y]["louvain_q"] for y in years]
-    novelty = [r["mean_semantic_novelty_vs_prior"] for r in step5["embedding_drift_and_novelty"]]
+    drift_rows = step5["embedding_drift_and_novelty"]
+    marker_rows = step5["mccreery_naser_2026_markers"]["yearly"]
+    years = [str(r["year"]) for r in marker_rows]
+    drift_vals = [r["centroid_cosine_drift_from_prev"] for r in drift_rows]
+    marker_pct = [r["pct_above_paper_p95"] for r in marker_rows]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3))
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.35))
 
-    # (a) LCC fragmentation fix + semantic novelty
+    # (a) Yearly semantic centroid drift + McCreery & Naser (2026) elevated-abstract rate
     ax = axes[0]
     x = np.arange(len(years))
-    ax.plot(x, induced_lcc, "o--", color=MUTED, linewidth=1.3, label="Global induced LCC (%)")
-    ax.plot(x, per_yr_lcc, "s-", color=ACCENT, linewidth=1.6, label="Per-year $k$-NN LCC (%)")
+    valid_x = [i for i, v in enumerate(drift_vals) if v is not None]
+    valid_d = [drift_vals[i] * 1000.0 for i in valid_x]  # x10^-3 for readable ticks
+    ax.plot(valid_x, valid_d, "o-", color=SLATE, linewidth=1.7, markersize=5, label="Centroid drift ($\\times 10^{-3}$)")
     ax.set_xticks(x)
     ax.set_xticklabels(years, fontsize=7.8)
-    ax.set_ylim(0, 108)
-    ax.set_ylabel("LCC Coverage (%)")
-    ax.set_title("(a) Semantic Connectivity & Novelty", fontsize=9, fontweight="bold")
+    ax.set_ylim(0, 4.4)
+    ax.set_ylabel("Yearly Centroid Drift ($1 - \\cos$, $\\times 10^{-3}$)", color=SLATE)
+    ax.tick_params(axis="y", colors=SLATE)
+    ax.set_title("(a) Semantic Drift & Writing-Marker Rate", fontsize=9, fontweight="bold")
+
     ax2 = ax.twinx()
-    valid_x = [i for i, v in enumerate(novelty) if v is not None]
-    valid_n = [novelty[i] for i in valid_x]
-    ax2.plot(valid_x, valid_n, "^-", color=TEAL, linewidth=1.3, label="Mean Novelty vs. Prior")
-    ax2.set_ylabel("Semantic Novelty ($1 - \\max\\cos$)", color=TEAL)
-    ax2.tick_params(axis="y", colors=TEAL)
+    ax2.bar(x, marker_pct, width=0.46, color=ACCENT, alpha=0.26, edgecolor=ACCENT, linewidth=0.9, label="Elevated abstracts (%)")
+    ax2.plot(x, marker_pct, "s--", color=ACCENT, linewidth=1.3, markersize=4.2)
+    ax2.set_ylim(0, 48)
+    ax2.set_ylabel("Abstracts $\\geq$ Pre-LLM 95th Pct. (%)", color=ACCENT)
+    ax2.tick_params(axis="y", colors=ACCENT)
     ax2.grid(False)
+
+    # Annotate the 2025 peak cleanly away from legend and markers
+    ax.annotate("2025 peak\n(3.54)", xy=(4.95, valid_d[4]), xytext=(2.45, 2.85),
+                arrowprops=dict(arrowstyle="->", color=SLATE, lw=0.9), fontsize=6.6, color=SLATE)
+    ax2.text(5, marker_pct[5] + 1.2, f"{marker_pct[5]:.1f}%", ha="center", va="bottom", fontsize=6.6, color=ACCENT, fontweight="bold")
+    ax2.text(6, marker_pct[6] - 2.2, f"{marker_pct[6]:.1f}%", ha="center", va="top", fontsize=6.5, color=ACCENT, fontweight="bold")
+
     lines1, lbl1 = ax.get_legend_handles_labels()
     lines2, lbl2 = ax2.get_legend_handles_labels()
-    ax.legend(lines1 + lines2, lbl1 + lbl2, loc="lower right", frameon=True, facecolor="white", framealpha=0.85, fontsize=6.6)
+    ax.legend(lines1 + lines2, lbl1 + lbl2, loc="upper left", frameon=True, facecolor="white", framealpha=0.92, fontsize=6.5)
 
-    # (b) Semantic track share shifts (top 5 emerging + top 5 declining)
+    # (b) Semantic track share shifts (top 5 emerging + top 5 declining, unified 2020-23 vs 2024-26)
     ax = axes[1]
     shifts = step5["semantic_track_shifts"]
     top_up = shifts[:5]
@@ -325,18 +335,19 @@ def fig_temporal_upgraded(ext: dict, temporal_core: dict) -> None:
     combined = list(reversed(top_dn)) + list(reversed(top_up))
     y_pos = np.arange(len(combined))
     vals = [r["delta_pp"] for r in combined]
-    lbls = [f"S{r['community']}: {r['ctfidf_label'][:24]}" for r in combined]
+    lbls = [f"S{r['community']}: {', '.join(r['ctfidf_label'].split(', ')[:2])}" for r in combined]
     cols = [ACCENT if v > 0 else SLATE for v in vals]
     ax.barh(y_pos, vals, color=cols, height=0.68)
     ax.axvline(0, color=INK, linewidth=0.8)
+    ax.set_xlim(-6.8, 4.5)
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(lbls, fontsize=6.8)
-    ax.set_xlabel("Share Shift, 2024-26 minus 2020-22 (pp)")
+    ax.set_yticklabels(lbls, fontsize=7.0)
+    ax.set_xlabel("Share Shift, 2024\u20132026 minus 2020\u20132023 (pp)")
     ax.set_title("(b) Semantic Track Share Shifts", fontsize=9, fontweight="bold")
     for i, v in enumerate(vals):
         ha = "left" if v >= 0 else "right"
-        offset = 0.08 if v >= 0 else -0.08
-        ax.text(v + offset, i, f"{v:+.2f}", va="center", ha=ha, fontsize=6.5)
+        offset = 0.14 if v >= 0 else -0.14
+        ax.text(v + offset, i, f"{v:+.2f}", va="center", ha=ha, fontsize=6.6)
 
     fig.tight_layout()
     _save(fig, "fig_temporal_upgraded")

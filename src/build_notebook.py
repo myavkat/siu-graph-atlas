@@ -74,6 +74,10 @@ def main() -> None:
     cross = json.loads((RESULTS / "cross_layer.json").read_text(encoding="utf-8"))
     temporal = json.loads((RESULTS / "temporal.json").read_text(encoding="utf-8"))
     ext = json.loads((RESULTS / "extended_metrics.json").read_text(encoding="utf-8"))
+    t_yearly = json.loads((RESULTS / "temporal_yearly.json").read_text(encoding="utf-8"))
+    t_cent = json.loads((RESULTS / "temporal_centrality.json").read_text(encoding="utf-8"))
+    t_comm = json.loads((RESULTS / "temporal_communities.json").read_text(encoding="utf-8"))
+    t_kw = json.loads((RESULTS / "temporal_keywords.json").read_text(encoding="utf-8"))
 
     cells = []
 
@@ -88,7 +92,7 @@ This notebook walks through every stage of our pipeline with exact intermediate 
 2. **Step 2**: Global topology, log-log CCDF & tail fits, $C(k)$, $k_{nn}(k)$, rich-club $\\phi_{\\mathrm{norm}}(k)$, $k$-core, Laplacian Fiedler $\\lambda_2$, weighted path lengths, "Other/Niche" cut analysis, and 50-run ER/Configuration null models.
 3. **Step 3**: Centralities (Degree, Strength, PageRank, Exact/Weighted Betweenness, Eigenvector, Katz, Harmonic), Freeman centralization, edge-betweenness/bridges, Guimerà–Amaral node roles, and Kivelä multilayer degree participation & multiplex PageRank.
 4. **Step 4**: Community cross-checks (Louvain vs. Leiden-refined vs. LPA), resolution limit sweep, c-TF-IDF abstract topic modeling + embedding-centroid prototype papers, track confusion matrix, and overlapping/interdisciplinary papers.
-5. **Step 5**: Upgraded RQ3 temporal evolution (per-year & rolling 2-year semantic $k$-NN, semantic track shifts, embedding centroid drift & novelty).
+5. **Step 5**: Unified RQ3 temporal evolution (`2020–2023` vs. `2024–2026`): 50-subsample size-matched yearly structure ($N=259$), 50-run random-start and period-shuffle controls for central papers, keyword positions, and communities, Holm-corrected community and keyword topic shifts, all-15 semantic track shifts, and 2025–2026 semantic centroid drift corroborated against McCreery & Naser (2026) markers.
 """
         )
     )
@@ -337,43 +341,145 @@ show_fig("../report/figures/fig_track_confusion.png")""",
         )
     )
 
-    # Step 5: Upgraded RQ3 Temporal Evolution
-    s5 = ext["step5_temporal_upgraded"]
-    s5_out = (
-        "Per-Year Semantic k-NN (Fixes 2023 Induced-Subgraph 13.5% LCC Fragmentation):\n"
+    # Step 5A: Unified RQ3 Yearly Size-Matched Structure & 50-Run Time-Order Controls
+    sm = t_yearly["size_matched_metrics"]
+    er_r = t_yearly["er_ratios"]
+    s5a_out = (
+        "Yearly Structure: Full Edition vs. Size-Matched Subsamples (50 draws of N=259) & Q/Q_ER:\n"
         + _fmt_table(
-            ["Year", "N", "Induced LCC%", "Per-Year k-NN LCC%", "Per-Year Q", "Centroid Drift", "Mean Novelty vs Prior"],
+            ["Year", "N", "KW Full <k>", "KW LCC%", "KW SM <k>", "KW SM Q", "KW Q/Q_ER", "SEM SM C", "SEM SM Q", "SEM Q/Q_ER"],
+            [
+                [
+                    yr,
+                    t_yearly["years"][yr]["keyword"]["n_nodes"],
+                    f"{t_yearly['years'][yr]['keyword']['avg_degree']:.2f}",
+                    f"{100*t_yearly['years'][yr]['keyword']['lcc_fraction']:.1f}%",
+                    f"{sm[yr]['keyword']['avg_degree']:.2f}",
+                    f"{sm[yr]['keyword']['louvain_q']:.2f}",
+                    f"{er_r[yr]['keyword']['louvain_q']['ratio']:.2f}",
+                    f"{sm[yr]['semantic']['avg_local_clustering']:.2f}",
+                    f"{sm[yr]['semantic']['louvain_q']:.2f}",
+                    f"{er_r[yr]['semantic']['louvain_q']['ratio']:.2f}",
+                ]
+                for yr in sorted(t_yearly["years"])
+            ],
+        )
+        + "\n\n50-Run Controls Without Time Order (2020-2023 vs. 2024-2026):\n"
+        + _fmt_table(
+            ["Layer", "Measure", "Observed", "Control (mean +- sd)", "z"],
+            [
+                [
+                    lbl,
+                    m_name,
+                    val_obs,
+                    val_ctrl,
+                    f"{z_val:+.2f}",
+                ]
+                for lkey, lbl in (("keyword", "G_kw"), ("semantic", "G_sem"))
+                for m_name, val_obs, val_ctrl, z_val in [
+                    (
+                        "Central papers retained (%)",
+                        f"{100*t_cent['papers']['random_start_control'][lkey]['retention']['observed']:.1f}",
+                        f"{100*t_cent['papers']['random_start_control'][lkey]['retention']['random_mean']:.1f} +- {100*t_cent['papers']['random_start_control'][lkey]['retention']['random_std']:.1f}",
+                        t_cent["papers"]["random_start_control"][lkey]["retention"]["z"],
+                    ),
+                    (
+                        "Keyword shift mean |dP|",
+                        f"{t_cent['keywords']['layers'][lkey]['mean_abs_change']['observed']:.3f}",
+                        f"{t_cent['keywords']['layers'][lkey]['mean_abs_change']['shuffle_mean']:.3f} +- {t_cent['keywords']['layers'][lkey]['mean_abs_change']['shuffle_std']:.3f}",
+                        t_cent["keywords"]["layers"][lkey]["mean_abs_change"]["z"],
+                    ),
+                    (
+                        "Communities continued (%)",
+                        f"{100*t_comm['layers'][lkey]['structure']['continued']['observed']:.1f}",
+                        f"{100*t_comm['layers'][lkey]['structure']['continued']['random_mean']:.1f} +- {100*t_comm['layers'][lkey]['structure']['continued']['random_std']:.1f}",
+                        t_comm["layers"][lkey]["structure"]["continued"]["z"],
+                    ),
+                    (
+                        "Communities split (%)",
+                        f"{100*t_comm['layers'][lkey]['structure']['split']['observed']:.1f}",
+                        f"{100*t_comm['layers'][lkey]['structure']['split']['random_mean']:.1f} +- {100*t_comm['layers'][lkey]['structure']['split']['random_std']:.1f}",
+                        t_comm["layers"][lkey]["structure"]["split"]["z"],
+                    ),
+                    (
+                        "Partition agreement (NMI)",
+                        f"{t_comm['layers'][lkey]['structure']['nmi']['observed']:.3f}",
+                        f"{t_comm['layers'][lkey]['structure']['nmi']['random_mean']:.3f} +- {t_comm['layers'][lkey]['structure']['nmi']['random_std']:.3f}",
+                        t_comm["layers"][lkey]["structure"]["nmi"]["z"],
+                    ),
+                ]
+            ],
+        )
+        + "\n\nHolm-Corrected Significant Rising Keywords (out of "
+        + f"{t_kw['keywords_tested']} tested, 2024-2026 vs. 2020-2023):\n"
+        + _fmt_table(
+            ["Keyword", "Early (20-23)", "Late (24-26)", "Delta (pp)", "p_Holm"],
+            [
+                [r["keyword"], r["early_count"], r["late_count"], f"{100*r['delta']:+.2f}", f"{r['p_holm']:.2e}"]
+                for r in t_kw["keywords"]
+                if r["significant"]
+            ],
+        )
+    )
+    cells.append(_md("## Step 5A: Unified RQ3 Yearly Size-Matched Structure, 50-Run Controls, & Holm Keyword Shifts"))
+    cells.append(
+        _code(
+            """t_yearly = json.loads((RESULTS / "temporal_yearly.json").read_text())
+t_cent = json.loads((RESULTS / "temporal_centrality.json").read_text())
+t_comm = json.loads((RESULTS / "temporal_communities.json").read_text())
+t_kw = json.loads((RESULTS / "temporal_keywords.json").read_text())
+for l in ("keyword", "semantic"):
+    rc = t_cent["papers"]["random_start_control"][l]["retention"]
+    cn = t_comm["layers"][l]["structure"]["nmi"]
+    print(f"{l:8s} | retention={100*rc['observed']:.1f}% (ctrl {100*rc['random_mean']:.1f}%, z={rc['z']:+.2f}) | comm NMI={cn['observed']:.3f} (z={cn['z']:+.2f})")
+print("Holm-significant keywords:", [r["keyword"] for r in t_kw["keywords"] if r["significant"]])""",
+            stdout=s5a_out,
+        )
+    )
+
+    # Step 5B: Semantic Track Shifts (2020-2023 vs 2024-2026) & 2025-2026 Embedding Drift + Writing Markers
+    s5 = ext["step5_temporal_upgraded"]
+    mn_by_yr = {r["year"]: r for r in s5["mccreery_naser_2026_markers"]["yearly"]}
+    ctd = s5["cross_track_drift_alignment"]
+    s5b_out = (
+        "Yearly Semantic Centroid Drift, Cross-Track Alignment, & McCreery & Naser (2026) Marker Rates:\n"
+        + _fmt_table(
+            ["Year", "N", "Per-Year Q", "Centroid Drift", "No-Track3 Drift", "Elevated Abstracts (%)", "Marker Ratio vs 20-21"],
             [
                 [
                     r["year"],
                     r["n_papers"],
-                    f"{100*temporal['years'][str(r['year'])]['semantic']['lcc_fraction']:.1f}%",
-                    f"{100*s5['per_year_semantic_knn'][str(r['year'])]['lcc_fraction']:.1f}%",
                     s5["per_year_semantic_knn"][str(r["year"])]["louvain_q"],
                     r["centroid_cosine_drift_from_prev"] if r["centroid_cosine_drift_from_prev"] is not None else "--",
-                    r["mean_semantic_novelty_vs_prior"] if r["mean_semantic_novelty_vs_prior"] is not None else "--",
+                    ctd["centroid_drift_excluding_track3"].get(str(r["year"]), "--"),
+                    f"{mn_by_yr[r['year']]['pct_above_paper_p95']:.1f}%",
+                    f"{mn_by_yr[r['year']]['ratio_vs_2020_21_mean']:.2f}x",
                 ]
                 for r in s5["embedding_drift_and_novelty"]
             ],
         )
-        + "\n\nSemantic Track Share Shifts (2024-2026 minus 2020-2022):\n"
+        + f"\n\nCross-Track Drift Alignment (12 largest unrelated tracks, 66 pairs):\n"
+        + f"  Pre-LLM (2020-21 vs 2022-23): mean cos={ctd['pre_llm_2020_21_vs_2022_23']['mean_pairwise_cosine']:+.4f} ({ctd['pre_llm_2020_21_vs_2022_23']['n_positive_pairs']}/66 positive)\n"
+        + f"  LLM era (2020-22 vs 2025-26): mean cos={ctd['llm_era_2020_22_vs_2025_26']['mean_pairwise_cosine']:+.4f} ({ctd['llm_era_2020_22_vs_2025_26']['n_positive_pairs']}/66 positive)\n\n"
+        + "Semantic Track Share Shifts (Unified 2024-2026 minus 2020-2023):\n"
         + _fmt_table(
-            ["Track #", "c-TF-IDF Abstract Topic", "Early (20-22)", "Late (24-26)", "Delta (pp)"],
+            ["Track #", "c-TF-IDF Abstract Topic", "Early (20-23)", "Late (24-26)", "Delta (pp)"],
             [
                 [r["community"], r["ctfidf_label"], f"{r['early_count']} ({100*r['early_share']:.1f}%)", f"{r['late_count']} ({100*r['late_share']:.1f}%)", f"{r['delta_pp']:+.2f}"]
                 for r in s5["semantic_track_shifts"]
             ],
         )
     )
-    cells.append(_md("## Step 5: Upgraded RQ3 Temporal Evolution (Per-Year k-NN, Track Shifts, Novelty)"))
+    cells.append(_md("## Step 5B: Semantic Track Shifts (2020–2023 vs. 2024–2026) & 2025–2026 Semantic Drift"))
     cells.append(
         _code(
             """s5 = ext["step5_temporal_upgraded"]
+mn = {r["year"]: r for r in s5["mccreery_naser_2026_markers"]["yearly"]}
 for r in s5["embedding_drift_and_novelty"]:
-    yr = str(r["year"])
-    print(yr, "per_year_Q=", s5["per_year_semantic_knn"][yr]["louvain_q"], "drift=", r["centroid_cosine_drift_from_prev"], "novelty=", r["mean_semantic_novelty_vs_prior"])
+    yr = r["year"]
+    print(yr, "drift=", r["centroid_cosine_drift_from_prev"], "elevated_abstracts=", f"{mn[yr]['pct_above_paper_p95']:.1f}%")
 show_fig("../report/figures/fig_temporal_upgraded.png")""",
-            stdout=s5_out,
+            stdout=s5b_out,
             png_path=FIG_DIR / "fig_temporal_upgraded.png",
         )
     )

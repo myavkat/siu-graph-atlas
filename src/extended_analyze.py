@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 import math
+import re
 
 import networkx as nx
 import numpy as np
@@ -1141,6 +1142,42 @@ def track_confusion_matrix(
 # ---------------------------------------------------------------------------
 
 
+# Exact Table A1 engineering LLM-marker lexicon from McCreery & Naser (2026),
+# Journal of Informetrics 20(3), 101842 (pre-LLM 95th-percentile threshold: 1877.9/100k words).
+MCCREERY_NASER_UNIGRAMS = frozenset(
+    [
+        "across", "additionally", "advancements", "align", "aligned", "aligning", "aligns",
+        "boasts", "capabilities", "commendable", "comprehending", "comprehensive", "crucial",
+        "delve", "delved", "delves", "delving", "effectively", "emphasizing", "encompasses",
+        "endeavor", "enhance", "enhanced", "enhancing", "exhibited", "facilitates", "findings",
+        "fostering", "furthermore", "garnered", "groundbreaking", "harnessing", "holistic",
+        "innovative", "insights", "intricacies", "intricate", "leverage", "leverages", "leveraging",
+        "meticulous", "meticulously", "moreover", "multifaceted", "notable", "notably", "noteworthy",
+        "paramount", "particularly", "pivotal", "potential", "realm", "robust", "robustness",
+        "seamlessly", "showcase", "showcased", "showcases", "showcasing", "significant",
+        "spearheading", "streamlining", "surpass", "surpassed", "surpasses", "surpassing",
+        "synergistic", "synergy", "transformative", "underpin", "underpinned", "underpinning",
+        "underpins", "underscore", "underscored", "underscores", "underscoring", "utilization",
+        "utilize", "utilized", "utilizes", "utilizing", "valuable", "versatile", "within",
+    ]
+)
+MCCREERY_NASER_NGRAMS = (
+    "a comprehensive analysis", "a comprehensive overview", "a multifaceted approach",
+    "across various scenarios", "aims to provide", "can be effectively", "can be seamlessly",
+    "experimental results show", "in the realm of", "in this context", "in this paper",
+    "in this work", "it is essential to", "it is important to note", "it is worth noting",
+    "it should be noted", "lays the groundwork", "numerical results show",
+    "of paramount importance", "of utmost importance", "offers valuable insights",
+    "outperforms existing methods", "particularly in", "paves the way",
+    "plays a crucial role", "plays a pivotal role", "results demonstrate that",
+    "robust and efficient", "serves as a", "sheds light on", "significantly improves",
+    "state of the art", "the proposed approach", "the proposed framework",
+    "the proposed method", "this study delves", "we investigate", "we present a",
+    "we propose a", "within this framework",
+)
+MCCREERY_NASER_P95_THRESHOLD = 1877.9
+
+
 def upgraded_temporal_analysis(
     papers: list[dict],
     embeddings: np.ndarray,
@@ -1169,10 +1206,10 @@ def upgraded_temporal_analysis(
         w_idx = idx_by_year[y1] + idx_by_year[y2]
         rolling_2yr[f"{y1}-{y2}"] = _window_knn_stats(w_idx, k=10)
 
-    # Semantic community share shifts (2020-2022 vs 2024-2026 + year-by-year)
+    # Semantic community share shifts (unified 2020-2023 vs 2024-2026 + year-by-year)
     sem_ranked = [c for c in sorted(sem_part, key=lambda c: (-len(c), min(c))) if len(c) >= 20]
     paper_year = {p["paper_id"]: p["year"] for p in papers}
-    early_years = {2020, 2021, 2022}
+    early_years = {2020, 2021, 2022, 2023}
     late_years = {2024, 2025, 2026}
     n_early = sum(1 for p in papers if p["year"] in early_years)
     n_late = sum(1 for p in papers if p["year"] in late_years)
@@ -1221,7 +1258,6 @@ def upgraded_temporal_analysis(
             else None
         )
         if seen_prior:
-            # Cosine similarity of year y papers to all prior years' papers
             sub_sim = similarity[np.ix_(cur_idx, seen_prior)]
             max_prior_sim = sub_sim.max(axis=1)
             novelty = 1.0 - max_prior_sim
@@ -1240,9 +1276,115 @@ def upgraded_temporal_analysis(
         )
         seen_prior.extend(cur_idx)
 
+    # Cross-track drift alignment (excluding Track #3 Turkish NLP/LLMs + 12-track shared axis)
+    pid_to_idx = {p["paper_id"]: i for i, p in enumerate(papers)}
+    track3_pids = sem_ranked[2] if len(sem_ranked) > 2 else set()
+    no_t3_centroids = {}
+    for y in years:
+        sub = [i for i in idx_by_year[y] if papers[i]["paper_id"] not in track3_pids]
+        c = embeddings[sub].mean(axis=0)
+        no_t3_centroids[y] = c / max(float(np.linalg.norm(c)), 1e-12)
+    no_t3_drift = {
+        str(y): _r(1.0 - float(no_t3_centroids[y] @ no_t3_centroids[years[i - 1]]), 6)
+        for i, y in enumerate(years)
+        if i > 0
+    }
+
+    def _pairwise_track_drift_cos(early_set: set[int], late_set: set[int], n_tracks: int = 12) -> dict:
+        vecs = []
+        for comm in sem_ranked[:n_tracks]:
+            e_idx = [pid_to_idx[u] for u in comm if paper_year[u] in early_set]
+            l_idx = [pid_to_idx[u] for u in comm if paper_year[u] in late_set]
+            if not e_idx or not l_idx:
+                continue
+            d = embeddings[l_idx].mean(axis=0) - embeddings[e_idx].mean(axis=0)
+            vecs.append(d / max(float(np.linalg.norm(d)), 1e-12))
+        mat = np.stack(vecs, axis=0)
+        cos_mat = mat @ mat.T
+        iu = np.triu_indices(len(vecs), k=1)
+        vals = cos_mat[iu]
+        return {
+            "n_tracks": len(vecs),
+            "n_pairs": int(len(vals)),
+            "n_positive_pairs": int(np.sum(vals > 0)),
+            "mean_pairwise_cosine": _r(float(vals.mean()), 4),
+            "min_pairwise_cosine": _r(float(vals.min()), 4),
+        }
+
+    cross_track_drift = {
+        "centroid_drift_excluding_track3": no_t3_drift,
+        "pre_llm_2020_21_vs_2022_23": _pairwise_track_drift_cos({2020, 2021}, {2022, 2023}),
+        "llm_era_2020_22_vs_2025_26": _pairwise_track_drift_cos({2020, 2021, 2022}, {2025, 2026}),
+    }
+
+    # McCreery & Naser (2026) Table A1 engineering LLM-marker cross-check
+    by_year_rates = {}
+    for y in years:
+        rows = []
+        for i in idx_by_year[y]:
+            text = papers[i]["abstract"]
+            if len(text) < 100:
+                continue
+            low = text.lower()
+            toks = re.findall(r"[a-z]+", low)
+            if not toks:
+                continue
+            n_uni = sum(1 for w in toks if w in MCCREERY_NASER_UNIGRAMS)
+            n_ng = sum(low.count(ng) for ng in MCCREERY_NASER_NGRAMS)
+            rows.append((100_000.0 * n_uni / len(toks), 100_000.0 * n_ng / len(toks)))
+        by_year_rates[y] = rows
+
+    pre_rates = np.array([r[0] for y in (2020, 2021) for r in by_year_rates[y]], dtype=np.float64)
+    base_mean = float(pre_rates.mean())
+    siu_p95 = float(np.percentile(pre_rates, 95))
+    marker_yearly = []
+    for y in years:
+        arr_u = np.array([r[0] for r in by_year_rates[y]], dtype=np.float64)
+        arr_n = np.array([r[1] for r in by_year_rates[y]], dtype=np.float64)
+        marker_yearly.append(
+            {
+                "year": y,
+                "n_abstracts_ge_100_chars": int(len(arr_u)),
+                "mean_unigrams_per_100k": _r(float(arr_u.mean()), 1),
+                "mean_ngrams_per_100k": _r(float(arr_n.mean()), 1),
+                "pct_above_paper_p95": _r(float(100.0 * np.mean(arr_u >= MCCREERY_NASER_P95_THRESHOLD)), 1),
+                "pct_above_siu_p95": _r(float(100.0 * np.mean(arr_u >= siu_p95)), 1),
+                "ratio_vs_2020_21_mean": _r(float(arr_u.mean() / base_mean), 2),
+            }
+        )
+
+    def _marker_doc_pct(yr_set: set[int]) -> dict[str, float]:
+        ps = [p for p in papers if p["year"] in yr_set and len(p["abstract"]) >= 100]
+        cnt = Counter()
+        for p in ps:
+            cnt.update(set(re.findall(r"[a-z]+", p["abstract"].lower())) & MCCREERY_NASER_UNIGRAMS)
+        return {w: 100.0 * cnt[w] / max(len(ps), 1) for w in MCCREERY_NASER_UNIGRAMS}
+
+    m20 = _marker_doc_pct({2020, 2021})
+    m25 = _marker_doc_pct({2025})
+    m26 = _marker_doc_pct({2026})
+    top_2026_markers = [
+        {
+            "word": w,
+            "pct_2020_21": _r(m20[w], 1),
+            "pct_2025": _r(m25[w], 1),
+            "pct_2026": _r(m26[w], 1),
+            "delta_2026_vs_2020_21_pp": _r(m26[w] - m20[w], 1),
+        }
+        for w in sorted(MCCREERY_NASER_UNIGRAMS, key=lambda w: -(m26[w] - m20[w]))[:10]
+    ]
+
     return {
+        "period_split": {"early": sorted(early_years), "late": sorted(late_years)},
         "per_year_semantic_knn": per_year_knn,
         "rolling_2yr_semantic_knn": rolling_2yr,
         "semantic_track_shifts": sem_shifts,
         "embedding_drift_and_novelty": drift_rows,
+        "cross_track_drift_alignment": cross_track_drift,
+        "mccreery_naser_2026_markers": {
+            "paper_p95_threshold_per_100k": MCCREERY_NASER_P95_THRESHOLD,
+            "siu_2020_21_p95_per_100k": _r(siu_p95, 1),
+            "yearly": marker_yearly,
+            "top_2026_rising_unigrams": top_2026_markers,
+        },
     }

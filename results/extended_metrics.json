@@ -7636,6 +7636,30 @@
     }
   },
   "step5_temporal_upgraded": {
+    "cross_track_drift_alignment": {
+      "centroid_drift_excluding_track3": {
+        "2021": 0.001277,
+        "2022": 0.001451,
+        "2023": 0.001081,
+        "2024": 0.0014,
+        "2025": 0.003163,
+        "2026": 0.002697
+      },
+      "llm_era_2020_22_vs_2025_26": {
+        "mean_pairwise_cosine": 0.3738,
+        "min_pairwise_cosine": 0.1703,
+        "n_pairs": 66,
+        "n_positive_pairs": 66,
+        "n_tracks": 12
+      },
+      "pre_llm_2020_21_vs_2022_23": {
+        "mean_pairwise_cosine": 0.0636,
+        "min_pairwise_cosine": -0.1008,
+        "n_pairs": 66,
+        "n_positive_pairs": 46,
+        "n_tracks": 12
+      }
+    },
     "embedding_drift_and_novelty": [
       {
         "centroid_cosine_drift_from_prev": null,
@@ -7687,6 +7711,147 @@
         "year": 2026
       }
     ],
+    "mccreery_naser_2026_markers": {
+      "paper_p95_threshold_per_100k": 1877.9,
+      "siu_2020_21_p95_per_100k": 1796.2,
+      "top_2026_rising_unigrams": [
+        {
+          "delta_2026_vs_2020_21_pp": 15.0,
+          "pct_2020_21": 0.8,
+          "pct_2025": 8.5,
+          "pct_2026": 15.8,
+          "word": "across"
+        },
+        {
+          "delta_2026_vs_2020_21_pp": 14.2,
+          "pct_2020_21": 1.0,
+          "pct_2025": 13.2,
+          "pct_2026": 15.2,
+          "word": "findings"
+        },
+        {
+          "delta_2026_vs_2020_21_pp": 7.9,
+          "pct_2020_21": 5.8,
+          "pct_2025": 9.9,
+          "pct_2026": 13.7,
+          "word": "within"
+        },
+        {
+          "delta_2026_vs_2020_21_pp": 5.1,
+          "pct_2020_21": 5.6,
+          "pct_2025": 18.4,
+          "pct_2026": 10.7,
+          "word": "significant"
+        },
+        {
+          "delta_2026_vs_2020_21_pp": 5.1,
+          "pct_2020_21": 2.5,
+          "pct_2025": 12.1,
+          "pct_2026": 7.6,
+          "word": "potential"
+        },
+        {
+          "delta_2026_vs_2020_21_pp": 4.1,
+          "pct_2020_21": 0.9,
+          "pct_2025": 9.1,
+          "pct_2026": 5.0,
+          "word": "particularly"
+        },
+        {
+          "delta_2026_vs_2020_21_pp": 3.4,
+          "pct_2020_21": 1.9,
+          "pct_2025": 2.2,
+          "pct_2026": 5.3,
+          "word": "furthermore"
+        },
+        {
+          "delta_2026_vs_2020_21_pp": 2.9,
+          "pct_2020_21": 1.1,
+          "pct_2025": 15.9,
+          "pct_2026": 4.0,
+          "word": "enhance"
+        },
+        {
+          "delta_2026_vs_2020_21_pp": 2.6,
+          "pct_2020_21": 1.4,
+          "pct_2025": 2.2,
+          "pct_2026": 4.0,
+          "word": "robustness"
+        },
+        {
+          "delta_2026_vs_2020_21_pp": 2.5,
+          "pct_2020_21": 1.5,
+          "pct_2025": 3.8,
+          "pct_2026": 4.0,
+          "word": "utilizing"
+        }
+      ],
+      "yearly": [
+        {
+          "mean_ngrams_per_100k": 605.8,
+          "mean_unigrams_per_100k": 410.9,
+          "n_abstracts_ge_100_chars": 492,
+          "pct_above_paper_p95": 4.7,
+          "pct_above_siu_p95": 5.7,
+          "ratio_vs_2020_21_mean": 1.03,
+          "year": 2020
+        },
+        {
+          "mean_ngrams_per_100k": 403.4,
+          "mean_unigrams_per_100k": 374.6,
+          "n_abstracts_ge_100_chars": 296,
+          "pct_above_paper_p95": 3.4,
+          "pct_above_siu_p95": 4.1,
+          "ratio_vs_2020_21_mean": 0.94,
+          "year": 2021
+        },
+        {
+          "mean_ngrams_per_100k": 500.8,
+          "mean_unigrams_per_100k": 369.8,
+          "n_abstracts_ge_100_chars": 333,
+          "pct_above_paper_p95": 3.0,
+          "pct_above_siu_p95": 3.6,
+          "ratio_vs_2020_21_mean": 0.93,
+          "year": 2022
+        },
+        {
+          "mean_ngrams_per_100k": 545.2,
+          "mean_unigrams_per_100k": 673.7,
+          "n_abstracts_ge_100_chars": 259,
+          "pct_above_paper_p95": 7.7,
+          "pct_above_siu_p95": 9.3,
+          "ratio_vs_2020_21_mean": 1.7,
+          "year": 2023
+        },
+        {
+          "mean_ngrams_per_100k": 400.5,
+          "mean_unigrams_per_100k": 1020.9,
+          "n_abstracts_ge_100_chars": 344,
+          "pct_above_paper_p95": 22.1,
+          "pct_above_siu_p95": 23.3,
+          "ratio_vs_2020_21_mean": 2.57,
+          "year": 2024
+        },
+        {
+          "mean_ngrams_per_100k": 461.0,
+          "mean_unigrams_per_100k": 1470.1,
+          "n_abstracts_ge_100_chars": 364,
+          "pct_above_paper_p95": 31.0,
+          "pct_above_siu_p95": 33.0,
+          "ratio_vs_2020_21_mean": 3.7,
+          "year": 2025
+        },
+        {
+          "mean_ngrams_per_100k": 505.7,
+          "mean_unigrams_per_100k": 963.3,
+          "n_abstracts_ge_100_chars": 525,
+          "pct_above_paper_p95": 18.5,
+          "pct_above_siu_p95": 19.8,
+          "ratio_vs_2020_21_mean": 2.42,
+          "year": 2026
+        }
+      ]
+    },
     "per_year_semantic_knn": {
       "2020": {
         "avg_degree": 14.439,
@@ -7773,6 +7938,19 @@
         "transitivity": 0.3434
       }
     },
+    "period_split": {
+      "early": [
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "late": [
+        2024,
+        2025,
+        2026
+      ]
+    },
     "rolling_2yr_semantic_knn": {
       "2020-2021": {
         "avg_degree": 14.7741,
@@ -7849,30 +8027,11 @@
     },
     "semantic_track_shifts": [
       {
-        "community": 3,
-        "ctfidf_label": "turkish, language, text",
-        "delta_pp": 3.01,
-        "early_count": 83,
-        "early_share": 0.074,
-        "late_count": 130,
-        "late_share": 0.1042,
-        "size": 239,
-        "yearly_shares": {
-          "2020": 0.0589,
-          "2021": 0.0912,
-          "2022": 0.0811,
-          "2023": 0.1004,
-          "2024": 0.0727,
-          "2025": 0.1181,
-          "2026": 0.1148
-        }
-      },
-      {
         "community": 2,
         "ctfidf_label": "radar, signal, estimation",
-        "delta_pp": 2.79,
-        "early_count": 107,
-        "early_share": 0.0955,
+        "delta_pp": 3.06,
+        "early_count": 128,
+        "early_share": 0.0928,
         "late_count": 154,
         "late_share": 0.1234,
         "size": 282,
@@ -7887,11 +8046,30 @@
         }
       },
       {
+        "community": 3,
+        "ctfidf_label": "turkish, language, text",
+        "delta_pp": 2.52,
+        "early_count": 109,
+        "early_share": 0.079,
+        "late_count": 130,
+        "late_share": 0.1042,
+        "size": 239,
+        "yearly_shares": {
+          "2020": 0.0589,
+          "2021": 0.0912,
+          "2022": 0.0811,
+          "2023": 0.1004,
+          "2024": 0.0727,
+          "2025": 0.1181,
+          "2026": 0.1148
+        }
+      },
+      {
         "community": 4,
         "ctfidf_label": "image, segmentation, cancer",
-        "delta_pp": 2.39,
-        "early_count": 81,
-        "early_share": 0.0723,
+        "delta_pp": 2.3,
+        "early_count": 101,
+        "early_share": 0.0732,
         "late_count": 120,
         "late_share": 0.0962,
         "size": 221,
@@ -7908,9 +8086,9 @@
       {
         "community": 5,
         "ctfidf_label": "prediction, credit, forecasting",
-        "delta_pp": 1.59,
-        "early_count": 81,
-        "early_share": 0.0723,
+        "delta_pp": 1.5,
+        "early_count": 101,
+        "early_share": 0.0732,
         "late_count": 110,
         "late_share": 0.0881,
         "size": 211,
@@ -7927,9 +8105,9 @@
       {
         "community": 8,
         "ctfidf_label": "robot, vehicle, reinforcement",
-        "delta_pp": 1.58,
-        "early_count": 55,
-        "early_share": 0.0491,
+        "delta_pp": 1.49,
+        "early_count": 69,
+        "early_share": 0.05,
         "late_count": 81,
         "late_share": 0.0649,
         "size": 150,
@@ -7946,9 +8124,9 @@
       {
         "community": 10,
         "ctfidf_label": "signal, heart, ecg",
-        "delta_pp": 1.14,
-        "early_count": 51,
-        "early_share": 0.0455,
+        "delta_pp": 1.27,
+        "early_count": 61,
+        "early_share": 0.0442,
         "late_count": 71,
         "late_share": 0.0569,
         "size": 132,
@@ -7965,9 +8143,9 @@
       {
         "community": 11,
         "ctfidf_label": "eeg, eeg signal, signal",
-        "delta_pp": 0.61,
-        "early_count": 48,
-        "early_share": 0.0428,
+        "delta_pp": 0.32,
+        "early_count": 63,
+        "early_share": 0.0457,
         "late_count": 61,
         "late_share": 0.0489,
         "size": 124,
@@ -7984,9 +8162,9 @@
       {
         "community": 14,
         "ctfidf_label": "recommendation, federated, product",
-        "delta_pp": 0.6,
-        "early_count": 31,
-        "early_share": 0.0277,
+        "delta_pp": 0.32,
+        "early_count": 42,
+        "early_share": 0.0304,
         "late_count": 42,
         "late_share": 0.0337,
         "size": 84,
@@ -8001,30 +8179,11 @@
         }
       },
       {
-        "community": 13,
-        "ctfidf_label": "image, satellite, remote sensing",
-        "delta_pp": -0.53,
-        "early_count": 50,
-        "early_share": 0.0446,
-        "late_count": 49,
-        "late_share": 0.0393,
-        "size": 111,
-        "yearly_shares": {
-          "2020": 0.0447,
-          "2021": 0.0507,
-          "2022": 0.039,
-          "2023": 0.0463,
-          "2024": 0.0494,
-          "2025": 0.0522,
-          "2026": 0.0241
-        }
-      },
-      {
         "community": 15,
         "ctfidf_label": "speech, sign, language",
-        "delta_pp": -0.54,
-        "early_count": 33,
-        "early_share": 0.0294,
+        "delta_pp": -0.42,
+        "early_count": 39,
+        "early_share": 0.0283,
         "late_count": 30,
         "late_share": 0.024,
         "size": 69,
@@ -8039,11 +8198,30 @@
         }
       },
       {
+        "community": 13,
+        "ctfidf_label": "image, satellite, remote sensing",
+        "delta_pp": -0.57,
+        "early_count": 62,
+        "early_share": 0.0449,
+        "late_count": 49,
+        "late_share": 0.0393,
+        "size": 111,
+        "yearly_shares": {
+          "2020": 0.0447,
+          "2021": 0.0507,
+          "2022": 0.039,
+          "2023": 0.0463,
+          "2024": 0.0494,
+          "2025": 0.0522,
+          "2026": 0.0241
+        }
+      },
+      {
         "community": 9,
         "ctfidf_label": "antenna, design, ghz",
-        "delta_pp": -1.29,
-        "early_count": 72,
-        "early_share": 0.0642,
+        "delta_pp": -1.1,
+        "early_count": 86,
+        "early_share": 0.0623,
         "late_count": 64,
         "late_share": 0.0513,
         "size": 150,
@@ -8060,9 +8238,9 @@
       {
         "community": 1,
         "ctfidf_label": "image, detection, object",
-        "delta_pp": -1.59,
-        "early_count": 158,
-        "early_share": 0.1409,
+        "delta_pp": -1.56,
+        "early_count": 194,
+        "early_share": 0.1406,
         "late_count": 156,
         "late_share": 0.125,
         "size": 350,
@@ -8079,9 +8257,9 @@
       {
         "community": 7,
         "ctfidf_label": "node, communication, channel",
-        "delta_pp": -2.11,
-        "early_count": 91,
-        "early_share": 0.0812,
+        "delta_pp": -1.82,
+        "early_count": 108,
+        "early_share": 0.0783,
         "late_count": 75,
         "late_share": 0.0601,
         "size": 183,
@@ -8098,9 +8276,9 @@
       {
         "community": 12,
         "ctfidf_label": "attack, fpga, hardware",
-        "delta_pp": -2.81,
-        "early_count": 71,
-        "early_share": 0.0633,
+        "delta_pp": -2.13,
+        "early_count": 78,
+        "early_share": 0.0565,
         "late_count": 44,
         "late_share": 0.0353,
         "size": 122,
@@ -8117,9 +8295,9 @@
       {
         "community": 6,
         "ctfidf_label": "communication, optical, channel",
-        "delta_pp": -4.84,
-        "early_count": 109,
-        "early_share": 0.0972,
+        "delta_pp": -5.18,
+        "early_count": 139,
+        "early_share": 0.1007,
         "late_count": 61,
         "late_share": 0.0489,
         "size": 200,

@@ -1,0 +1,917 @@
+{
+  "parameters": {
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "semantic_k": 10,
+    "keyword_construction": "Jaccard edges among papers of the same year",
+    "semantic_construction": "symmetric k-NN rebuilt within each year",
+    "raw_louvain": "weighted, seeds 0-9 (mean and sample sd)",
+    "subsample_size": 259,
+    "subsample_runs": 50,
+    "subsample_seeds": "42-91",
+    "subsample_louvain": "weighted, seed 42 per subsample",
+    "er_runs": 50,
+    "er_seeds": "42-91",
+    "er_louvain": "unweighted, seed 42, on observed and null graphs",
+    "note": "Semantic density is fixed by k and is not interpreted."
+  },
+  "years": {
+    "2020": {
+      "keyword": {
+        "n_nodes": 492,
+        "n_edges": 2240,
+        "avg_degree": 9.105691,
+        "min_degree": 0,
+        "isolates": 64,
+        "n_components": 73,
+        "lcc_size": 407,
+        "lcc_fraction": 0.827236
+      },
+      "semantic": {
+        "n_nodes": 492,
+        "n_edges": 3552,
+        "avg_degree": 14.439024,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 492,
+        "lcc_fraction": 1.0
+      }
+    },
+    "2021": {
+      "keyword": {
+        "n_nodes": 296,
+        "n_edges": 1188,
+        "avg_degree": 8.027027,
+        "min_degree": 0,
+        "isolates": 46,
+        "n_components": 54,
+        "lcc_size": 233,
+        "lcc_fraction": 0.787162
+      },
+      "semantic": {
+        "n_nodes": 296,
+        "n_edges": 2197,
+        "avg_degree": 14.844595,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 296,
+        "lcc_fraction": 1.0
+      }
+    },
+    "2022": {
+      "keyword": {
+        "n_nodes": 333,
+        "n_edges": 923,
+        "avg_degree": 5.543544,
+        "min_degree": 0,
+        "isolates": 72,
+        "n_components": 80,
+        "lcc_size": 245,
+        "lcc_fraction": 0.735736
+      },
+      "semantic": {
+        "n_nodes": 333,
+        "n_edges": 2364,
+        "avg_degree": 14.198198,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 333,
+        "lcc_fraction": 1.0
+      }
+    },
+    "2023": {
+      "keyword": {
+        "n_nodes": 259,
+        "n_edges": 674,
+        "avg_degree": 5.204633,
+        "min_degree": 0,
+        "isolates": 55,
+        "n_components": 64,
+        "lcc_size": 183,
+        "lcc_fraction": 0.706564
+      },
+      "semantic": {
+        "n_nodes": 259,
+        "n_edges": 1865,
+        "avg_degree": 14.401544,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 259,
+        "lcc_fraction": 1.0
+      }
+    },
+    "2024": {
+      "keyword": {
+        "n_nodes": 344,
+        "n_edges": 1192,
+        "avg_degree": 6.930233,
+        "min_degree": 0,
+        "isolates": 44,
+        "n_components": 51,
+        "lcc_size": 286,
+        "lcc_fraction": 0.831395
+      },
+      "semantic": {
+        "n_nodes": 344,
+        "n_edges": 2417,
+        "avg_degree": 14.052326,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 344,
+        "lcc_fraction": 1.0
+      }
+    },
+    "2025": {
+      "keyword": {
+        "n_nodes": 364,
+        "n_edges": 1876,
+        "avg_degree": 10.307692,
+        "min_degree": 0,
+        "isolates": 33,
+        "n_components": 37,
+        "lcc_size": 325,
+        "lcc_fraction": 0.892857
+      },
+      "semantic": {
+        "n_nodes": 364,
+        "n_edges": 2585,
+        "avg_degree": 14.203297,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 364,
+        "lcc_fraction": 1.0
+      }
+    },
+    "2026": {
+      "keyword": {
+        "n_nodes": 540,
+        "n_edges": 2900,
+        "avg_degree": 10.740741,
+        "min_degree": 0,
+        "isolates": 40,
+        "n_components": 43,
+        "lcc_size": 496,
+        "lcc_fraction": 0.918519
+      },
+      "semantic": {
+        "n_nodes": 540,
+        "n_edges": 3993,
+        "avg_degree": 14.788889,
+        "min_degree": 10,
+        "isolates": 0,
+        "n_components": 1,
+        "lcc_size": 540,
+        "lcc_fraction": 1.0
+      }
+    }
+  },
+  "raw_metrics": {
+    "2020": {
+      "keyword": {
+        "avg_degree": 9.105691,
+        "transitivity": 0.610164,
+        "avg_local_clustering": 0.430577,
+        "louvain_q": 0.63603,
+        "louvain_q_std": 0.001014,
+        "n_communities": 83.4,
+        "n_communities_std": 0.966092,
+        "n_communities_min2": 19.4,
+        "n_communities_min2_std": 0.966092,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      },
+      "semantic": {
+        "avg_degree": 14.439024,
+        "transitivity": 0.359199,
+        "avg_local_clustering": 0.38651,
+        "louvain_q": 0.658429,
+        "louvain_q_std": 0.001949,
+        "n_communities": 10.0,
+        "n_communities_std": 0.471405,
+        "n_communities_min2": 10.0,
+        "n_communities_min2_std": 0.471405,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      }
+    },
+    "2021": {
+      "keyword": {
+        "avg_degree": 8.027027,
+        "transitivity": 0.573267,
+        "avg_local_clustering": 0.379347,
+        "louvain_q": 0.598627,
+        "louvain_q_std": 0.001238,
+        "n_communities": 65.0,
+        "n_communities_std": 0.471405,
+        "n_communities_min2": 19.0,
+        "n_communities_min2_std": 0.471405,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      },
+      "semantic": {
+        "avg_degree": 14.844595,
+        "transitivity": 0.375637,
+        "avg_local_clustering": 0.416356,
+        "louvain_q": 0.617706,
+        "louvain_q_std": 0.003622,
+        "n_communities": 7.4,
+        "n_communities_std": 0.843274,
+        "n_communities_min2": 7.4,
+        "n_communities_min2_std": 0.843274,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      }
+    },
+    "2022": {
+      "keyword": {
+        "avg_degree": 5.543544,
+        "transitivity": 0.585819,
+        "avg_local_clustering": 0.364062,
+        "louvain_q": 0.692644,
+        "louvain_q_std": 0.00401,
+        "n_communities": 91.6,
+        "n_communities_std": 0.699206,
+        "n_communities_min2": 19.6,
+        "n_communities_min2_std": 0.699206,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      },
+      "semantic": {
+        "avg_degree": 14.198198,
+        "transitivity": 0.371634,
+        "avg_local_clustering": 0.401948,
+        "louvain_q": 0.633664,
+        "louvain_q_std": 0.006352,
+        "n_communities": 9.3,
+        "n_communities_std": 0.674949,
+        "n_communities_min2": 9.3,
+        "n_communities_min2_std": 0.674949,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      }
+    },
+    "2023": {
+      "keyword": {
+        "avg_degree": 5.204633,
+        "transitivity": 0.553191,
+        "avg_local_clustering": 0.433689,
+        "louvain_q": 0.722698,
+        "louvain_q_std": 0.00081,
+        "n_communities": 73.8,
+        "n_communities_std": 0.421637,
+        "n_communities_min2": 18.8,
+        "n_communities_min2_std": 0.421637,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      },
+      "semantic": {
+        "avg_degree": 14.401544,
+        "transitivity": 0.393396,
+        "avg_local_clustering": 0.436242,
+        "louvain_q": 0.623631,
+        "louvain_q_std": 0.003846,
+        "n_communities": 6.6,
+        "n_communities_std": 0.516398,
+        "n_communities_min2": 6.6,
+        "n_communities_min2_std": 0.516398,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      }
+    },
+    "2024": {
+      "keyword": {
+        "avg_degree": 6.930233,
+        "transitivity": 0.500146,
+        "avg_local_clustering": 0.427256,
+        "louvain_q": 0.618136,
+        "louvain_q_std": 0.004817,
+        "n_communities": 62.7,
+        "n_communities_std": 0.483046,
+        "n_communities_min2": 18.7,
+        "n_communities_min2_std": 0.483046,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      },
+      "semantic": {
+        "avg_degree": 14.052326,
+        "transitivity": 0.379815,
+        "avg_local_clustering": 0.41335,
+        "louvain_q": 0.640149,
+        "louvain_q_std": 0.002861,
+        "n_communities": 8.8,
+        "n_communities_std": 0.421637,
+        "n_communities_min2": 8.8,
+        "n_communities_min2_std": 0.421637,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      }
+    },
+    "2025": {
+      "keyword": {
+        "avg_degree": 10.307692,
+        "transitivity": 0.515842,
+        "avg_local_clustering": 0.439855,
+        "louvain_q": 0.581491,
+        "louvain_q_std": 0.001372,
+        "n_communities": 46.4,
+        "n_communities_std": 0.699206,
+        "n_communities_min2": 13.4,
+        "n_communities_min2_std": 0.699206,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      },
+      "semantic": {
+        "avg_degree": 14.203297,
+        "transitivity": 0.38739,
+        "avg_local_clustering": 0.414642,
+        "louvain_q": 0.669662,
+        "louvain_q_std": 0.004605,
+        "n_communities": 8.0,
+        "n_communities_std": 0.666667,
+        "n_communities_min2": 8.0,
+        "n_communities_min2_std": 0.666667,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      }
+    },
+    "2026": {
+      "keyword": {
+        "avg_degree": 10.740741,
+        "transitivity": 0.51508,
+        "avg_local_clustering": 0.441996,
+        "louvain_q": 0.605958,
+        "louvain_q_std": 0.002664,
+        "n_communities": 53.7,
+        "n_communities_std": 0.948683,
+        "n_communities_min2": 13.7,
+        "n_communities_min2_std": 0.948683,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      },
+      "semantic": {
+        "avg_degree": 14.788889,
+        "transitivity": 0.343352,
+        "avg_local_clustering": 0.382593,
+        "louvain_q": 0.675729,
+        "louvain_q_std": 0.003016,
+        "n_communities": 9.0,
+        "n_communities_std": 0.0,
+        "n_communities_min2": 9.0,
+        "n_communities_min2_std": 0.0,
+        "avg_degree_std": 0.0,
+        "transitivity_std": 0.0,
+        "avg_local_clustering_std": 0.0
+      }
+    }
+  },
+  "size_matched_metrics": {
+    "2020": {
+      "keyword": {
+        "avg_degree": 4.775907,
+        "avg_degree_std": 0.565062,
+        "transitivity": 0.605679,
+        "transitivity_std": 0.051529,
+        "avg_local_clustering": 0.359023,
+        "avg_local_clustering_std": 0.026605,
+        "louvain_q": 0.67845,
+        "louvain_q_std": 0.036289,
+        "n_communities": 72.88,
+        "n_communities_std": 5.748611,
+        "n_communities_min2": 18.88,
+        "n_communities_min2_std": 2.752661
+      },
+      "semantic": {
+        "avg_degree": 14.158301,
+        "avg_degree_std": 0.116132,
+        "transitivity": 0.380811,
+        "transitivity_std": 0.010048,
+        "avg_local_clustering": 0.41412,
+        "avg_local_clustering_std": 0.01056,
+        "louvain_q": 0.597406,
+        "louvain_q_std": 0.015054,
+        "n_communities": 7.5,
+        "n_communities_std": 0.788954,
+        "n_communities_min2": 7.5,
+        "n_communities_min2_std": 0.788954
+      }
+    },
+    "2021": {
+      "keyword": {
+        "avg_degree": 7.045097,
+        "avg_degree_std": 0.335169,
+        "transitivity": 0.57412,
+        "transitivity_std": 0.014208,
+        "avg_local_clustering": 0.37153,
+        "avg_local_clustering_std": 0.011576,
+        "louvain_q": 0.603595,
+        "louvain_q_std": 0.011847,
+        "n_communities": 63.46,
+        "n_communities_std": 3.131212,
+        "n_communities_min2": 17.9,
+        "n_communities_min2_std": 1.717259
+      },
+      "semantic": {
+        "avg_degree": 14.757683,
+        "avg_degree_std": 0.074373,
+        "transitivity": 0.383961,
+        "transitivity_std": 0.004723,
+        "avg_local_clustering": 0.424114,
+        "avg_local_clustering_std": 0.005849,
+        "louvain_q": 0.611976,
+        "louvain_q_std": 0.006916,
+        "n_communities": 6.78,
+        "n_communities_std": 0.910035,
+        "n_communities_min2": 6.78,
+        "n_communities_min2_std": 0.910035
+      }
+    },
+    "2022": {
+      "keyword": {
+        "avg_degree": 4.244788,
+        "avg_degree_std": 0.284351,
+        "transitivity": 0.583447,
+        "transitivity_std": 0.028732,
+        "avg_local_clustering": 0.339496,
+        "avg_local_clustering_std": 0.015718,
+        "louvain_q": 0.707045,
+        "louvain_q_std": 0.016282,
+        "n_communities": 84.9,
+        "n_communities_std": 4.310642,
+        "n_communities_min2": 18.02,
+        "n_communities_min2_std": 1.889714
+      },
+      "semantic": {
+        "avg_degree": 14.178687,
+        "avg_degree_std": 0.097152,
+        "transitivity": 0.382873,
+        "transitivity_std": 0.007183,
+        "avg_local_clustering": 0.417766,
+        "avg_local_clustering_std": 0.007058,
+        "louvain_q": 0.603596,
+        "louvain_q_std": 0.009723,
+        "n_communities": 8.34,
+        "n_communities_std": 0.823383,
+        "n_communities_min2": 8.34,
+        "n_communities_min2_std": 0.823383
+      }
+    },
+    "2023": {
+      "keyword": {
+        "avg_degree": 5.204633,
+        "avg_degree_std": 0.0,
+        "transitivity": 0.553191,
+        "transitivity_std": 0.0,
+        "avg_local_clustering": 0.433689,
+        "avg_local_clustering_std": 0.0,
+        "louvain_q": 0.722093,
+        "louvain_q_std": 0.0,
+        "n_communities": 74.0,
+        "n_communities_std": 0.0,
+        "n_communities_min2": 19.0,
+        "n_communities_min2_std": 0.0
+      },
+      "semantic": {
+        "avg_degree": 14.401544,
+        "avg_degree_std": 0.0,
+        "transitivity": 0.393396,
+        "transitivity_std": 0.0,
+        "avg_local_clustering": 0.436242,
+        "avg_local_clustering_std": 0.0,
+        "louvain_q": 0.626322,
+        "louvain_q_std": 0.0,
+        "n_communities": 6.0,
+        "n_communities_std": 0.0,
+        "n_communities_min2": 6.0,
+        "n_communities_min2_std": 0.0
+      }
+    },
+    "2024": {
+      "keyword": {
+        "avg_degree": 5.278301,
+        "avg_degree_std": 0.37589,
+        "transitivity": 0.504149,
+        "transitivity_std": 0.017192,
+        "avg_local_clustering": 0.39664,
+        "avg_local_clustering_std": 0.022303,
+        "louvain_q": 0.643445,
+        "louvain_q_std": 0.023234,
+        "n_communities": 60.92,
+        "n_communities_std": 4.154368,
+        "n_communities_min2": 17.96,
+        "n_communities_min2_std": 1.916204
+      },
+      "semantic": {
+        "avg_degree": 13.98888,
+        "avg_degree_std": 0.084477,
+        "transitivity": 0.389193,
+        "transitivity_std": 0.006286,
+        "avg_local_clustering": 0.424064,
+        "avg_local_clustering_std": 0.007235,
+        "louvain_q": 0.60689,
+        "louvain_q_std": 0.010437,
+        "n_communities": 7.46,
+        "n_communities_std": 0.761577,
+        "n_communities_min2": 7.46,
+        "n_communities_min2_std": 0.761577
+      }
+    },
+    "2025": {
+      "keyword": {
+        "avg_degree": 7.285714,
+        "avg_degree_std": 0.556729,
+        "transitivity": 0.511575,
+        "transitivity_std": 0.02437,
+        "avg_local_clustering": 0.405534,
+        "avg_local_clustering_std": 0.019274,
+        "louvain_q": 0.599638,
+        "louvain_q_std": 0.017603,
+        "n_communities": 47.62,
+        "n_communities_std": 3.848615,
+        "n_communities_min2": 14.22,
+        "n_communities_min2_std": 1.446883
+      },
+      "semantic": {
+        "avg_degree": 14.1461,
+        "avg_degree_std": 0.105208,
+        "transitivity": 0.400408,
+        "transitivity_std": 0.009648,
+        "avg_local_clustering": 0.427551,
+        "avg_local_clustering_std": 0.010474,
+        "louvain_q": 0.643101,
+        "louvain_q_std": 0.01298,
+        "n_communities": 7.18,
+        "n_communities_std": 0.560248,
+        "n_communities_min2": 7.18,
+        "n_communities_min2_std": 0.560248
+      }
+    },
+    "2026": {
+      "keyword": {
+        "avg_degree": 5.235521,
+        "avg_degree_std": 0.537339,
+        "transitivity": 0.51139,
+        "transitivity_std": 0.046881,
+        "avg_local_clustering": 0.364026,
+        "avg_local_clustering_std": 0.02549,
+        "louvain_q": 0.652217,
+        "louvain_q_std": 0.022764,
+        "n_communities": 57.06,
+        "n_communities_std": 4.381827,
+        "n_communities_min2": 17.02,
+        "n_communities_min2_std": 2.653377
+      },
+      "semantic": {
+        "avg_degree": 14.440309,
+        "avg_degree_std": 0.141431,
+        "transitivity": 0.384199,
+        "transitivity_std": 0.009701,
+        "avg_local_clustering": 0.417927,
+        "avg_local_clustering_std": 0.011152,
+        "louvain_q": 0.615625,
+        "louvain_q_std": 0.009996,
+        "n_communities": 6.96,
+        "n_communities_std": 0.946745,
+        "n_communities_min2": 6.96,
+        "n_communities_min2_std": 0.946745
+      }
+    }
+  },
+  "er_ratios": {
+    "2020": {
+      "keyword": {
+        "transitivity": {
+          "observed": 0.610164,
+          "er_mean": 0.018964,
+          "er_std": 0.001468,
+          "ratio": 32.17443
+        },
+        "avg_local_clustering": {
+          "observed": 0.430577,
+          "er_mean": 0.019179,
+          "er_std": 0.001866,
+          "ratio": 22.450757
+        },
+        "louvain_q": {
+          "observed": 0.611833,
+          "er_mean": 0.299304,
+          "er_std": 0.004754,
+          "ratio": 2.044184
+        }
+      },
+      "semantic": {
+        "transitivity": {
+          "observed": 0.359199,
+          "er_mean": 0.029412,
+          "er_std": 0.001276,
+          "ratio": 12.212853
+        },
+        "avg_local_clustering": {
+          "observed": 0.38651,
+          "er_mean": 0.029552,
+          "er_std": 0.001424,
+          "ratio": 13.079108
+        },
+        "louvain_q": {
+          "observed": 0.650041,
+          "er_mean": 0.235783,
+          "er_std": 0.003989,
+          "ratio": 2.75695
+        }
+      }
+    },
+    "2021": {
+      "keyword": {
+        "transitivity": {
+          "observed": 0.573267,
+          "er_mean": 0.027589,
+          "er_std": 0.003016,
+          "ratio": 20.779027
+        },
+        "avg_local_clustering": {
+          "observed": 0.379347,
+          "er_mean": 0.027638,
+          "er_std": 0.003536,
+          "ratio": 13.725498
+        },
+        "louvain_q": {
+          "observed": 0.570419,
+          "er_mean": 0.323069,
+          "er_std": 0.006852,
+          "ratio": 1.765624
+        }
+      },
+      "semantic": {
+        "transitivity": {
+          "observed": 0.375637,
+          "er_mean": 0.050375,
+          "er_std": 0.001774,
+          "ratio": 7.456871
+        },
+        "avg_local_clustering": {
+          "observed": 0.416356,
+          "er_mean": 0.050539,
+          "er_std": 0.001816,
+          "ratio": 8.238349
+        },
+        "louvain_q": {
+          "observed": 0.618918,
+          "er_mean": 0.224739,
+          "er_std": 0.003725,
+          "ratio": 2.753942
+        }
+      }
+    },
+    "2022": {
+      "keyword": {
+        "transitivity": {
+          "observed": 0.585819,
+          "er_mean": 0.016149,
+          "er_std": 0.00302,
+          "ratio": 36.276599
+        },
+        "avg_local_clustering": {
+          "observed": 0.364062,
+          "er_mean": 0.015907,
+          "er_std": 0.003812,
+          "ratio": 22.886735
+        },
+        "louvain_q": {
+          "observed": 0.671926,
+          "er_mean": 0.409465,
+          "er_std": 0.006171,
+          "ratio": 1.640986
+        }
+      },
+      "semantic": {
+        "transitivity": {
+          "observed": 0.371634,
+          "er_mean": 0.042347,
+          "er_std": 0.001947,
+          "ratio": 8.775911
+        },
+        "avg_local_clustering": {
+          "observed": 0.401948,
+          "er_mean": 0.042373,
+          "er_std": 0.002074,
+          "ratio": 9.485917
+        },
+        "louvain_q": {
+          "observed": 0.633683,
+          "er_mean": 0.232915,
+          "er_std": 0.004221,
+          "ratio": 2.720663
+        }
+      }
+    },
+    "2023": {
+      "keyword": {
+        "transitivity": {
+          "observed": 0.553191,
+          "er_mean": 0.020565,
+          "er_std": 0.004864,
+          "ratio": 26.899572
+        },
+        "avg_local_clustering": {
+          "observed": 0.433689,
+          "er_mean": 0.019939,
+          "er_std": 0.005966,
+          "ratio": 21.750869
+        },
+        "louvain_q": {
+          "observed": 0.69224,
+          "er_mean": 0.422307,
+          "er_std": 0.007462,
+          "ratio": 1.639185
+        }
+      },
+      "semantic": {
+        "transitivity": {
+          "observed": 0.393396,
+          "er_mean": 0.055578,
+          "er_std": 0.002966,
+          "ratio": 7.078263
+        },
+        "avg_local_clustering": {
+          "observed": 0.436242,
+          "er_mean": 0.055631,
+          "er_std": 0.00281,
+          "ratio": 7.841658
+        },
+        "louvain_q": {
+          "observed": 0.61773,
+          "er_mean": 0.227449,
+          "er_std": 0.004571,
+          "ratio": 2.715903
+        }
+      }
+    },
+    "2024": {
+      "keyword": {
+        "transitivity": {
+          "observed": 0.500146,
+          "er_mean": 0.019689,
+          "er_std": 0.002341,
+          "ratio": 25.401756
+        },
+        "avg_local_clustering": {
+          "observed": 0.427256,
+          "er_mean": 0.019438,
+          "er_std": 0.002993,
+          "ratio": 21.980641
+        },
+        "louvain_q": {
+          "observed": 0.594372,
+          "er_mean": 0.352623,
+          "er_std": 0.004364,
+          "ratio": 1.685574
+        }
+      },
+      "semantic": {
+        "transitivity": {
+          "observed": 0.379815,
+          "er_mean": 0.04082,
+          "er_std": 0.00197,
+          "ratio": 9.304523
+        },
+        "avg_local_clustering": {
+          "observed": 0.41335,
+          "er_mean": 0.041018,
+          "er_std": 0.00211,
+          "ratio": 10.077365
+        },
+        "louvain_q": {
+          "observed": 0.63621,
+          "er_mean": 0.234549,
+          "er_std": 0.004157,
+          "ratio": 2.712485
+        }
+      }
+    },
+    "2025": {
+      "keyword": {
+        "transitivity": {
+          "observed": 0.515842,
+          "er_mean": 0.028345,
+          "er_std": 0.001935,
+          "ratio": 18.198928
+        },
+        "avg_local_clustering": {
+          "observed": 0.439855,
+          "er_mean": 0.028475,
+          "er_std": 0.002352,
+          "ratio": 15.447162
+        },
+        "louvain_q": {
+          "observed": 0.549927,
+          "er_mean": 0.279638,
+          "er_std": 0.005242,
+          "ratio": 1.966569
+        }
+      },
+      "semantic": {
+        "transitivity": {
+          "observed": 0.38739,
+          "er_mean": 0.038803,
+          "er_std": 0.001602,
+          "ratio": 9.983591
+        },
+        "avg_local_clustering": {
+          "observed": 0.414642,
+          "er_mean": 0.03888,
+          "er_std": 0.001612,
+          "ratio": 10.664621
+        },
+        "louvain_q": {
+          "observed": 0.670967,
+          "er_mean": 0.23573,
+          "er_std": 0.003874,
+          "ratio": 2.846332
+        }
+      }
+    },
+    "2026": {
+      "keyword": {
+        "transitivity": {
+          "observed": 0.51508,
+          "er_mean": 0.019975,
+          "er_std": 0.001567,
+          "ratio": 25.785705
+        },
+        "avg_local_clustering": {
+          "observed": 0.441996,
+          "er_mean": 0.019899,
+          "er_std": 0.001735,
+          "ratio": 22.211509
+        },
+        "louvain_q": {
+          "observed": 0.579742,
+          "er_mean": 0.272491,
+          "er_std": 0.004934,
+          "ratio": 2.12756
+        }
+      },
+      "semantic": {
+        "transitivity": {
+          "observed": 0.343352,
+          "er_mean": 0.027399,
+          "er_std": 0.001385,
+          "ratio": 12.531557
+        },
+        "avg_local_clustering": {
+          "observed": 0.382593,
+          "er_mean": 0.027397,
+          "er_std": 0.001487,
+          "ratio": 13.96478
+        },
+        "louvain_q": {
+          "observed": 0.66781,
+          "er_mean": 0.232242,
+          "er_std": 0.004075,
+          "ratio": 2.875488
+        }
+      }
+    }
+  },
+  "checks": {
+    "2020 keyword matches temporal.json": true,
+    "2020 semantic min degree >= k": true,
+    "2021 keyword matches temporal.json": true,
+    "2021 semantic min degree >= k": true,
+    "2022 keyword matches temporal.json": true,
+    "2022 semantic min degree >= k": true,
+    "2023 keyword matches temporal.json": true,
+    "2023 semantic min degree >= k": true,
+    "2024 keyword matches temporal.json": true,
+    "2024 semantic min degree >= k": true,
+    "2025 keyword matches temporal.json": true,
+    "2025 semantic min degree >= k": true,
+    "2026 keyword matches temporal.json": true,
+    "2026 semantic min degree >= k": true
+  }
+}
