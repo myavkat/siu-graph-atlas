@@ -4,89 +4,11 @@
       "top_communities": [
         {
           "community": 1,
-          "size": 383,
-          "top_keywords": [
-            {
-              "keyword": "support vector machine",
-              "papers": 64
-            },
-            {
-              "keyword": "random forest",
-              "papers": 51
-            },
-            {
-              "keyword": "artificial neural networks",
-              "papers": 50
-            },
-            {
-              "keyword": "feature selection",
-              "papers": 43
-            },
-            {
-              "keyword": "k-nearest neighbors",
-              "papers": 39
-            }
-          ]
-        },
-        {
-          "community": 2,
-          "size": 363,
-          "top_keywords": [
-            {
-              "keyword": "transfer learning",
-              "papers": 51
-            },
-            {
-              "keyword": "u-net",
-              "papers": 30
-            },
-            {
-              "keyword": "class imbalance",
-              "papers": 29
-            },
-            {
-              "keyword": "generative adversarial networks",
-              "papers": 28
-            },
-            {
-              "keyword": "data augmentation",
-              "papers": 24
-            }
-          ]
-        },
-        {
-          "community": 3,
-          "size": 273,
-          "top_keywords": [
-            {
-              "keyword": "turkish language",
-              "papers": 70
-            },
-            {
-              "keyword": "large language models",
-              "papers": 57
-            },
-            {
-              "keyword": "bert",
-              "papers": 35
-            },
-            {
-              "keyword": "fine-tuning",
-              "papers": 19
-            },
-            {
-              "keyword": "transformer models",
-              "papers": 18
-            }
-          ]
-        },
-        {
-          "community": 4,
-          "size": 268,
+          "size": 422,
           "top_keywords": [
             {
               "keyword": "anomaly detection",
-              "papers": 33
+              "papers": 32
             },
             {
               "keyword": "fpga implementation",
@@ -101,14 +23,66 @@
               "papers": 19
             },
             {
-              "keyword": "federated learning",
-              "papers": 17
+              "keyword": "software-defined radio",
+              "papers": 19
             }
           ]
         },
         {
-          "community": 5,
-          "size": 256,
+          "community": 2,
+          "size": 378,
+          "top_keywords": [
+            {
+              "keyword": "support vector machine",
+              "papers": 67
+            },
+            {
+              "keyword": "random forest",
+              "papers": 50
+            },
+            {
+              "keyword": "artificial neural networks",
+              "papers": 47
+            },
+            {
+              "keyword": "feature selection",
+              "papers": 43
+            },
+            {
+              "keyword": "k-nearest neighbors",
+              "papers": 39
+            }
+          ]
+        },
+        {
+          "community": 3,
+          "size": 366,
+          "top_keywords": [
+            {
+              "keyword": "transfer learning",
+              "papers": 51
+            },
+            {
+              "keyword": "u-net",
+              "papers": 30
+            },
+            {
+              "keyword": "class imbalance",
+              "papers": 28
+            },
+            {
+              "keyword": "generative adversarial networks",
+              "papers": 28
+            },
+            {
+              "keyword": "data augmentation",
+              "papers": 24
+            }
+          ]
+        },
+        {
+          "community": 4,
+          "size": 291,
           "top_keywords": [
             {
               "keyword": "bit error rate",
@@ -133,8 +107,60 @@
           ]
         },
         {
+          "community": 5,
+          "size": 254,
+          "top_keywords": [
+            {
+              "keyword": "turkish language",
+              "papers": 70
+            },
+            {
+              "keyword": "large language models",
+              "papers": 58
+            },
+            {
+              "keyword": "bert",
+              "papers": 34
+            },
+            {
+              "keyword": "fine-tuning",
+              "papers": 19
+            },
+            {
+              "keyword": "transformer models",
+              "papers": 18
+            }
+          ]
+        },
+        {
           "community": 6,
-          "size": 224,
+          "size": 241,
+          "top_keywords": [
+            {
+              "keyword": "object detection",
+              "papers": 58
+            },
+            {
+              "keyword": "deep learning",
+              "papers": 40
+            },
+            {
+              "keyword": "unmanned aerial vehicles",
+              "papers": 30
+            },
+            {
+              "keyword": "kalman filter",
+              "papers": 13
+            },
+            {
+              "keyword": "faster r-cnn",
+              "papers": 9
+            }
+          ]
+        },
+        {
+          "community": 7,
+          "size": 171,
           "top_keywords": [
             {
               "keyword": "deep reinforcement learning",
@@ -159,19 +185,15 @@
           ]
         },
         {
-          "community": 7,
-          "size": 201,
+          "community": 8,
+          "size": 171,
           "top_keywords": [
             {
               "keyword": "5g",
-              "papers": 39
+              "papers": 40
             },
             {
               "keyword": "microstrip patch antenna",
-              "papers": 14
-            },
-            {
-              "keyword": "turkey",
               "papers": 14
             },
             {
@@ -181,70 +203,48 @@
             {
               "keyword": "x-band",
               "papers": 11
-            }
-          ]
-        },
-        {
-          "community": 8,
-          "size": 191,
-          "top_keywords": [
-            {
-              "keyword": "object detection",
-              "papers": 58
             },
             {
-              "keyword": "deep learning",
-              "papers": 41
-            },
-            {
-              "keyword": "unmanned aerial vehicles",
-              "papers": 30
-            },
-            {
-              "keyword": "kalman filter",
-              "papers": 10
-            },
-            {
-              "keyword": "faster r-cnn",
+              "keyword": "machine learning",
               "papers": 9
             }
           ]
         }
       ],
       "unweighted": {
-        "q_seed42": 0.553569
+        "q_seed42": 0.548061
       },
       "weighted": {
-        "mean_pairwise_nmi": 0.745019,
-        "n_communities_mean": 64.9,
-        "n_communities_seed42": 65,
-        "n_communities_std": 0.875595,
+        "mean_pairwise_nmi": 0.738713,
+        "n_communities_mean": 64.4,
+        "n_communities_seed42": 63,
+        "n_communities_std": 0.843274,
         "n_communities_values": [
-          67,
+          64,
+          66,
+          63,
           64,
           65,
-          65,
           64,
-          65,
           64,
-          65,
+          64,
           65,
           65
         ],
-        "q_mean": 0.576553,
-        "q_seed42": 0.57497,
-        "q_std": 0.001979,
+        "q_mean": 0.575401,
+        "q_seed42": 0.57433,
+        "q_std": 0.001557,
         "q_values": [
-          0.575181,
-          0.57639,
-          0.577627,
-          0.573041,
-          0.576726,
-          0.574455,
-          0.578626,
-          0.57912,
-          0.578547,
-          0.575817
+          0.574743,
+          0.575639,
+          0.574997,
+          0.572257,
+          0.577036,
+          0.575713,
+          0.576754,
+          0.574472,
+          0.577703,
+          0.574692
         ]
       }
     },
@@ -359,12 +359,12 @@
           "size": 211,
           "top_keywords": [
             {
-              "keyword": "xgboost",
-              "papers": 17
+              "keyword": "long short-term memory",
+              "papers": 24
             },
             {
-              "keyword": "lstm",
-              "papers": 16
+              "keyword": "xgboost",
+              "papers": 17
             },
             {
               "keyword": "random forest",

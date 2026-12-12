@@ -3,171 +3,273 @@
 \usepackage[T1]{fontenc}
 \usepackage{booktabs}
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{xcolor}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
+\usepackage{cite}
 
 \definecolor{ink}{HTML}{1F2933}
 \definecolor{muted}{HTML}{6B7280}
 \definecolor{accent}{HTML}{B45309}
 \definecolor{slate}{HTML}{334E68}
 
-\title{Structural and Semantic Paper Networks of the IEEE SIU Conference (2020--2026)}
+\title{Structural, Semantic, and Multilayer Paper Networks of the IEEE SIU Conference (2020--2026)}
 
 \author{\IEEEauthorblockN{Mehmet Yavuz Katranc\i{} and \c{S}amil Bilal \"Ozayd\i n}
 \IEEEauthorblockA{Complex Networks Course Project\\
-Corpus: OpenAlex SIU 2020--2026 ($N = 2{,}628$ papers)}}
+Corpus: OpenAlex IEEE SIU 2020--2026 ($N = 2{,}628$ deduplicated papers)}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We model 2,628 papers from the IEEE Signal Processing and Communications Applications Conference (SIU, 2020--2026) as two aligned paper-paper networks: a Jaccard-weighted keyword-overlap layer ($G_{\text{kw}}$, 61,575 edges) and an EmbeddingGemma~2 symmetric $k$-nearest-neighbor semantic layer ($G_{\text{sem}}$, $k=10$, 19,692 edges). Both layers depart strongly from Erd\H{o}s--R\'enyi and degree-preserving configuration null models across clustering ($z = 482.0$ and $1{,}097.9$) and Louvain modularity ($Q = 0.5536$ vs.\ $0.1073$, $z = 346.3$; weighted $G_{\text{sem}}$ $Q = 0.7546 \pm 0.0024$, unweighted $z = 70.1$). Cross-layer edge Jaccard is 0.0830 (overlap coefficient 0.3163) and community agreement is moderate (NMI $= 0.3030$, ARI $= 0.1894$), showing that shared keyphrases and dense semantic embeddings capture complementary structure. Between 2020--2022 and 2024--2026, paper shares shift toward large language models (+4.73~pp), vision transformers (+1.92~pp), and 6G (+1.51~pp), while convolutional neural networks (-2.63~pp) and 5G (-1.45~pp) decline.
+Standard bibliometric summaries count isolated keywords and miss how scientific papers organize into subfields, bridge domains, and shift over time. We model 2,628 deduplicated papers from seven editions of the IEEE Signal Processing and Communications Applications Conference (SIU, 2020--2026) as a two-layer, node-aligned multiplex network: a cleaned, Jaccard-weighted keyword-overlap layer ($G_{\text{kw}}$, $M = 62{,}371$ edges) and an EmbeddingGemma~2 symmetric $k$-nearest-neighbor semantic layer ($G_{\text{sem}}$, $k=10$, $M = 19{,}692$ edges). Across 50 Erd\H{o}s--R\'enyi and degree-preserving configuration nulls ($2M$ swaps), both layers strongly depart from random baselines in clustering ($z = 468.5$ and $1{,}453.7$), path length ($z = 114.5$ and $537.5$), and Louvain modularity ($Q = 0.5754$ and $0.7546$, unweighted $z = 265.3$ and $88.8$), yielding small-world quotients $\sigma = 23.3$ and $\sigma = 43.6$. Tail likelihood-ratio tests show that neither layer follows a classic Barab\'asi--Albert scale-free law ($\alpha \approx 4.8$), while $k$-core, node-strength, and Guimer\`a--Amaral role diagnostics expose opposing structural regimes: $G_{\text{kw}}$ is clique-dominated, strongly assortative ($r_{\text{deg}} = +0.4008$), and driven by 27 generic-method connector hubs, whereas $G_{\text{sem}}$ is assortativity-neutral ($r_{\text{deg}} = +0.0117$), resilient (zero articulation points), and anchored by 81 provincial subfield hubs across 15 coherent c-TF-IDF research tracks. Cross-layer edge overlap is limited (6,244 shared edges, Jaccard $= 0.0824$, NMI $= 0.2890$), yet multiplex PageRank ($\omega = 1.0$) correlates strongly with both layers ($\rho = 0.731$ and $0.790$). Resolving yearly induced-subgraph fragmentation via per-year $k$-NN reveals stable annual modularity ($Q \in [0.615, 0.672]$), a 2025 semantic centroid drift spike, and a clear seven-year shift toward Turkish NLP/LLMs ($+3.01$~pp), radar/EW ($+2.79$~pp), and medical segmentation ($+2.39$~pp) as optical/physical-layer communications ($-4.84$~pp) and FPGA/hardware ($-2.81$~pp) contract.
 \end{abstract}
 
 \begin{IEEEkeywords}
-complex networks, bibliometric networks, community detection, null models, dense embeddings, SIU conference
+complex networks, multilayer networks, bibliometrics, community detection, null models, dense embeddings, SIU conference
 \end{IEEEkeywords}
 
 \section{Introduction}
-Conference proceedings encode the topical organization and evolution of a research community. Standard bibliometric counts track keyword frequencies, but they omit how papers link into subfields, bridge domains, and reorganize over time. Representing papers as nodes in complementary networks exposes mesoscale communities, hub structure, and structural shifts that frequency tables miss.
 
-We analyze seven editions of the IEEE Signal Processing and Communications Applications Conference (SIU, 2020--2026) using a reproducible, from-scratch network pipeline. We test three questions:
+\subsection{Overview}
+Conference proceedings record the topical structure and intellectual trajectory of an active engineering community. We analyze seven editions of the IEEE Signal Processing and Communications Applications Conference (SIU, 2020--2026) through a reproducible complex-network pipeline over $N = 2{,}628$ unique papers retrieved from OpenAlex. Each paper is represented as a shared vertex across two aligned, undirected, weighted layers: a lexical keyword-overlap projection ($G_{\text{kw}}$) and a dense semantic similarity network ($G_{\text{sem}}$) built from 768-dimensional EmbeddingGemma~2 vectors of titles and abstracts.
+
+\subsection{Motivation}
+Traditional bibliometric analyses tabulate keyword frequencies in isolation, overlooking how publications form mesoscale subfields, which papers bridge disparate methods, and how dense neural representations differ from explicit lexical tags. Keyword projections are vulnerable to synonym fragmentation (e.g., \textit{LSTM} vs.\ \textit{long short-term memory}) and broad methodological cliques, whereas fixed cosine cutoffs on dense text embeddings suffer from anisotropy collapse. Modeling both representations jointly over the same node set—and validating them against degree-preserving nulls, spectral diagnostics, and multilayer centrality—quantifies what each representation captures and misses.
+
+\subsection{Research Questions}
+We investigate three research questions:
 \begin{enumerate}
-\item Do SIU paper networks exhibit small-world clustering, assortativity, and community structure beyond Erd\H{o}s--R\'enyi and degree-preserving null models?
-\item How closely do keyword-overlap and dense semantic-embedding layers agree on edges, communities, and central papers?
-\item How do network connectivity and dominant research topics evolve from 2020 to 2026?
+\item[\textbf{RQ1}] Do SIU keyword and semantic paper networks exhibit small-world clustering, heavy-tail structure, assortativity, and modularity beyond Erd\H{o}s--R\'enyi and degree-preserving configuration nulls?
+\item[\textbf{RQ2}] How closely do lexical ($G_{\text{kw}}$) and semantic ($G_{\text{sem}}$) layers agree on edges, mesoscale communities, node roles, and central papers, and what does a multilayer view reveal?
+\item[\textbf{RQ3}] Once yearly subgraph fragmentation is controlled, how do network connectivity, semantic research tracks, and topical novelty evolve from 2020 to 2026?
 \end{enumerate}
 
-\section{Corpus and Network Construction}
-\subsection{Corpus Hygiene}
-The raw OpenAlex corpus contains 2,630 SIU records from 2020 to 2026 with fields \texttt{paper\_id}, \texttt{doi}, \texttt{year}, \texttt{title}, \texttt{abstract}, and \texttt{keywords}. Deduplicating exact normalized titles removes two duplicate records (\texttt{W4237384303} and \texttt{W4386214818}), leaving $N = 2{,}628$ unique papers: 492 (2020), 296 (2021), 333 (2022), 259 (2023), 344 (2024), 364 (2025), and 540 (2026). Thirteen papers lack abstracts and use title text only. Lowercasing and deduplicating per-paper keyword lists yields 10,105 unique keywords and a mean of 7.06 keywords per paper.
-
-\subsection{Two Aligned Network Layers}
-Both networks share the exact same $N = 2{,}628$ nodes and contain no self-loops:
+\subsection{Contributions}
 \begin{itemize}
-\item \textbf{Keyword layer ($G_{\text{kw}}$):} An edge connects papers $u$ and $v$ if they share at least one normalized keyword. Edge weight is the Jaccard index $w_{uv} = |K_u \cap K_v| / |K_u \cup K_v|$, normalizing for keyword list length.
-\item \textbf{Semantic layer ($G_{\text{sem}}$):} Each paper's title and abstract are encoded into 768-dimensional L2-normalized vectors using \texttt{google/embeddinggemma-2} (\texttt{max\_seq\_length}=512). We build a symmetric $k$-nearest-neighbor graph ($v \in \text{top-}k(u)$ or $u \in \text{top-}k(v)$, positive cosine weight). Unlike a fixed cosine threshold, symmetric $k$-NN avoids dense-embedding anisotropy collapse and prevents isolated nodes.
+\item A reproducible, audited pipeline with synonym-cleaned keywords and cached 768-d EmbeddingGemma~2 vectors over 2,628 SIU papers.
+\item Empirical comparison of graph-construction regimes: Jaccard cutoffs on $G_{\text{kw}}$, and symmetric $k$-NN vs.\ mutual $k$-NN, static cosine cutoffs, and dynamic per-node $z$-score (CLR) on $G_{\text{sem}}$.
+\item Course-aligned topological, spectral, centrality, and multilayer validation: 50-run null models ($2M$ swaps), $C(k)$, $k_{nn}(k)$, rich-club, $k$-core, Fiedler $\lambda_2$, 8 centrality measures, Guimer\`a--Amaral roles, and Kivel\"a multiplex participation and PageRank.
+\item Objective c-TF-IDF abstract topic modeling and embedding-centroid prototype papers across all 15 semantic tracks, plus an upgraded temporal analysis fixing yearly semantic fragmentation.
 \end{itemize}
 
-To select $k$ without arbitrary tuning, we sweep $k \in \{5, 10, 15, 20\}$ (Table~\ref{tab:knn}). All values maintain a 100\% giant component (LCC) and high clustering (0.3303 to 0.3670), while Louvain modularity decreases smoothly from 0.8011 to 0.7093. We select $k=10$ ($M = 19{,}692$, $\langle k \rangle = 14.99$) as a balanced operating point.
+\section{Method}
+
+\subsection{Dataset and Corpus Hygiene}
+We query OpenAlex source \texttt{S4363607818} (2020--2026), keeping only \texttt{type == "conference-paper"} to exclude \texttt{paratext} (covers, author indexes), \texttt{erratum}, and \texttt{editorial} records, followed by a front-matter regex filter. This yields 2,630 raw records with six fields: \texttt{paper\_id} (node ID), \texttt{doi}, \texttt{year} (temporal analysis), \texttt{title} and \texttt{abstract} (semantic text), and \texttt{keywords} (OpenAlex keyphrases). Exact normalized-title deduplication (NFKC, casefold, punctuation stripped; tie-break by non-empty abstract, earliest year, lowest ID) drops two indexing duplicates: \texttt{W4237384303} (duplicate 2021 DOI with corrupted keywords; kept \texttt{W3193849115}) and \texttt{W4386214818} (identical 2021 title re-indexed in 2023; kept \texttt{W4245789326}). The final corpus has $N = 2{,}628$ papers: 492 (2020), 296 (2021), 333 (2022), 259 (2023), 344 (2024), 364 (2025), and 540 (2026); 13 lack abstracts and use titles only.
+
+To eliminate acronym splits without distorting vocabulary, we map seven verified exact synonyms (\textit{lstm}$\to$\textit{long short-term memory}, \textit{gru}$\to$\textit{gated recurrent unit}, \textit{ecg}$\to$\textit{electrocardiogram}, \textit{svm}$\to$\textit{support vector machine}, \textit{mlp}$\to$\textit{multilayer perceptron}, \textit{noma}$\to$\textit{non-orthogonal multiple access}, \textit{multiple-input multiple-output}$\to$\textit{mimo}; 46 mappings) and remove pure venue-country noise (\textit{turkey}; 16 occurrences). This reduces the vocabulary from 10,105 to 10,097 unique keywords (mean 7.05/paper) and increases $G_{\text{kw}}$ edges from 61,575 to 62,371 by reconnecting split acronym cliques.
+
+\subsection{Two-Layer Network Construction}
+Both layers are simple, undirected, weighted, and node-aligned over the same 2,628 papers (no self-loops, weights in $(0, 1]$):
+\begin{itemize}
+\item \textbf{Keyword layer ($G_{\text{kw}}$):} One-mode projection of the 2-mode paper--keyword bipartite graph (18,522 bipartite edges, density $0.00070$, 73.8\% single-paper keywords). Papers $u, v$ connect if they share $\ge 1$ cleaned keyword, weighted by Jaccard similarity $w_{uv} = |K_u \cap K_v| / |K_u \cup K_v|$.
+\item \textbf{Semantic layer ($G_{\text{sem}}$):} Titles and abstracts are encoded into L2-normalized 768-d vectors via \texttt{google/embeddinggemma-2} (\texttt{max\_seq\_length}=512). We construct a symmetric $k$-NN graph ($v \in \text{top-}k(u)$ or $u \in \text{top-}k(v)$, positive cosine weight) with $k=10$ selected from $k \in \{5, 10, 15, 20\}$ (all keep 100\% LCC; weighted $Q$ decreases smoothly $0.801 \to 0.709$).
+\end{itemize}
 
 \begin{table}[t]
 \centering
-\caption{EmbeddingGemma 2 Symmetric $k$-NN Sensitivity ($N=2{,}628$)}
-\label{tab:knn}
-\begin{tabular}{@{}rrrrrr@{}}
+\caption{Graph-Construction Sensitivity: $G_{\text{kw}}$ Cutoffs and $G_{\text{sem}}$ Regimes ($N=2{,}628$)}
+\label{tab:construction}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-$k$ & Edges ($M$) & Avg.\ $k$ & LCC (\%) & Avg.\ $C$ & Louvain $Q$ \\
+Construction Variant & $M$ & $\langle k \rangle$ & Isol. & LCC\% & $\bar{C}$ & $Q$ \\
 \midrule
-5  & 10,013 &  7.62 & 100.00 & 0.3303 & 0.8011 \\
-10 & 19,692 & 14.99 & 100.00 & 0.3507 & 0.7530 \\
-15 & 29,340 & 22.33 & 100.00 & 0.3592 & 0.7311 \\
-20 & 38,808 & 29.53 & 100.00 & 0.3670 & 0.7093 \\
+$G_{\text{kw}}$ baseline ($\ge 1$ kw) & 62,371 & 47.47 & 52 & 97.95 & 0.517 & 0.574 \\
+$G_{\text{kw}}$ Jaccard $\ge 0.10$    &  9,848 &  7.49 & 420 & 80.82 & 0.279 & 0.735 \\
+$G_{\text{kw}}$ Jaccard $\ge 0.15$    &  2,304 &  1.75 & 1,253 & 35.20 & 0.133 & 0.887 \\
+$G_{\text{kw}}$ shared $\ge 2$ kw     &  5,051 &  3.84 & 1,065 & 48.40 & 0.206 & 0.781 \\
+\midrule
+$G_{\text{sem}}$ sym.\ $k$-NN ($k=10$) & 19,692 & 14.99 & 0 & 100.00 & 0.351 & 0.753 \\
+$G_{\text{sem}}$ mutual $k$-NN ($k=10$)&  6,588 &  5.01 & 141 & 92.24 & 0.337 & 0.880 \\
+$G_{\text{sem}}$ cosine $\ge 0.75$     & 1.51M  & 1,151 & 0 & 100.00 & -- & -- \\
+$G_{\text{sem}}$ cosine $\ge 0.85$     & 123,493 & 93.98 & 51 & 98.06 & 0.548 & 0.628 \\
+$G_{\text{sem}}$ dynamic CLR ($z\ge 2.5$) & 32,908 & 25.04 & 30 & 98.25 & 0.457 & 0.793 \\
+$G_{\text{sem}}$ dynamic CLR ($z\ge 3.0$) & 10,935 &  8.32 & 428 & 75.11 & 0.374 & 0.869 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Structural Properties and Null Models}
-\subsection{Global Topology}
-Table~\ref{tab:topology} compares both layers. $G_{\text{kw}}$ is 3.1 times denser than $G_{\text{sem}}$ ($\langle k \rangle = 46.86$ vs.\ $14.99$), driven by broad keywords such as \textit{convolutional neural networks} (126 papers) that induce dense cliques. Consequently, $G_{\text{kw}}$ has higher clustering ($\bar{C} = 0.5144$ vs.\ $0.3507$) and strong positive degree assortativity ($r_{\text{deg}} = +0.4113$), but leaves 52 papers isolated (LCC $= 97.95\%$). By construction, $G_{\text{sem}}$ connects all 2,628 papers in one component with near-neutral degree assortativity ($r_{\text{deg}} = +0.0117$) and substantially higher weighted modularity ($Q = 0.7546 \pm 0.0024$ vs.\ $0.5766 \pm 0.0020$).
+Table~\ref{tab:construction} justifies both constructions. Pruning $G_{\text{kw}}$ to $\ge 2$ shared keywords or Jaccard $\ge 0.15$ raises $Q$ but fragments the LCC below 50\%. On $G_{\text{sem}}$, dense-embedding anisotropy makes static cosine cutoffs unusable: $\tau = 0.75$ produces a 1.51M-edge hairball ($\langle k \rangle = 1{,}151$), while $\tau = 0.85$ still leaves 51 isolates. Mutual $k$-NN disconnects 141 papers. Dynamic per-node $z$-score (CLR, $z \ge 2.5$) presents a clear trade-off against symmetric $k$-NN: CLR removes the artificial $k_i \ge 10$ degree floor, achieves higher modularity ($Q = 0.793$), and preserves natural topical assortativity ($r_{\text{deg}} = +0.659$), at the cost of higher density ($M = 32{,}908$) and 30 isolated outlier papers (428 isolates at $z \ge 3.0$). We retain symmetric $k$-NN ($k=10$) as the primary semantic layer to guarantee full-corpus connectivity (0 isolates) while noting its $k_i \ge 10$ degree-floor trade-off.
+
+\subsection{Analytical Framework (RQ1--RQ3)}
+\textbf{RQ1 (Topology and Nulls):} We compute global topology, weighted node strength $s(u) = \sum_v w_{uv}$, weighted shortest paths ($d_{uv} = 1/w_{uv}$), degree CCDF with Clauset--Shalizi--Newman tail likelihood-ratio tests (power-law vs.\ exponential and lognormal)~\cite{clauset2009}, degree-dependent $C(k)$ and $k_{nn}(k)$, configuration-normalized rich-club $\phi_{\text{norm}}(k)$, $k$-core decomposition, and Laplacian algebraic connectivity (Fiedler $\lambda_2$ and normalized $\tilde{\lambda}_2$). Each unweighted layer is benchmarked against 50 Erd\H{o}s--R\'enyi $G(N, M)$ graphs and 50 degree-preserving configuration graphs ($2M$ double-edge swaps, max $40M$ tries, seeds 42--91, 256-source BFS path lengths), reporting $z$-scores and small-world $\sigma = (\bar{C}/\bar{C}_{\text{ER}})/(L/L_{\text{ER}})$~\cite{watts1998}.
+
+\textbf{RQ2 (Communities, Centrality, and Multilayer):} Primary communities use weighted Louvain across 10 seeds (0--9)~\cite{blondel2008}, cross-checked against Leiden connectedness refinement, Label Propagation (LPA, 5 seeds), and a resolution sweep ($\gamma \in \{0.5, 1.0, 1.5, 2.0\}$). To avoid circularly naming semantic clusters with keywords, we extract distinctive 1--2-gram labels via class-based TF-IDF (c-TF-IDF) on titles and abstracts alongside embedding-centroid prototype papers. We compare 8 centrality metrics (degree, strength, PageRank, unweighted/weighted betweenness, LCC eigenvector, Katz with $\alpha = 0.5/\lambda_{\max}$, and exact harmonic closeness), Freeman graph centralization~\cite{freeman1978}, articulation points/bridges, and Guimer\`a--Amaral node roles ($z_i, P_i$)~\cite{guimera2005}. Following Kivel\"a et al.~\cite{kivela2014}, we compute multilayer overlapping degree $o_i$, density-normalized multiplex participation $P_{\text{norm},i}$, and multiplex PageRank versatility on the $2N \times 2N$ supra-adjacency matrix ($\omega \in \{0.1, 1.0, 10.0\}$).
+
+\textbf{RQ3 (Upgraded Temporal Evolution):} Because yearly induced subgraphs of the global $k=10$ semantic graph artificially fragment small years (2023 LCC drops to 13.5\%), we construct per-year and rolling 2-year semantic $k$-NN graphs ($k=10$), track 2020--2022 vs.\ 2024--2026 shares across all 15 semantic tracks and cleaned keywords, and measure yearly embedding centroid cosine drift and per-paper semantic novelty ($1 - \max$ cosine similarity to all prior years).
+
+\section{Results}
+
+\subsection{Descriptive Topology, Weights, and Spectral Diagnostics}
+Table~\ref{tab:topology} contrasts both layers. $G_{\text{kw}}$ is 3.17 times denser than $G_{\text{sem}}$ ($\langle k \rangle = 47.47$ vs.\ $14.99$), driven by broad methodological tags—\textit{convolutional neural networks} alone links 126 papers into a 7,875-edge clique that forms the entire max $k$-core ($k_{\max}=125$, 126 papers). Weighted node strength $s(u)$ exposes a fundamental contrast: while degree and strength correlate tightly in both layers ($\rho > 0.98$), mean incident edge weight correlates \emph{negatively} with degree in $G_{\text{kw}}$ ($\rho = -0.299$, hubs connect via weak single-tag overlaps; median $w = 0.071$) and \emph{positively} in $G_{\text{sem}}$ ($\rho = +0.450$, hubs sit in dense high-cosine topical cores; median $w = 0.892$). Consequently, weighted shortest paths ($d=1/w$) inflate $11.6\times$ in $G_{\text{kw}}$ ($L_w = 34.25$ vs.\ $L = 2.94$) but remain tight in $G_{\text{sem}}$ ($L_w = 5.12$ vs.\ $L = 4.54$).
 
 \begin{table}[t]
 \centering
-\caption{Global Topology of Keyword and Semantic Layers ($N=2{,}628$)}
+\caption{Global Topology, Spectral, and Weighted Diagnostics ($N=2{,}628$)}
 \label{tab:topology}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Metric & Keyword ($G_{\text{kw}}$) & Semantic ($G_{\text{sem}}$) \\
 \midrule
-Edges ($M$) & 61,575 & 19,692 \\
-Average degree ($\langle k \rangle$) & 46.86 & 14.99 \\
-Isolated nodes / Components & 52 / 54 & 0 / 1 \\
-LCC size (\%) & 2,574 (97.95\%) & 2,628 (100.00\%) \\
-Avg.\ local clustering ($\bar{C}$) & 0.5144 & 0.3507 \\
-LCC avg.\ path length ($L$) & 2.95 & 4.54 \\
-Degree assortativity ($r_{\text{deg}}$) & +0.4113 & +0.0117 \\
-Weighted Louvain $Q$ (10 seeds) & $0.5766 \pm 0.0020$ & $0.7546 \pm 0.0024$ \\
+Edges ($M$) / Avg.\ degree ($\langle k \rangle$) & 62,371 / 47.47 & 19,692 / 14.99 \\
+Isolates / Comps / LCC (\%) & 52 / 54 / 97.95\% & 0 / 1 / 100.00\% \\
+Transitivity ($T$) / Avg.\ $\bar{C}$ & 0.5177 / 0.5166 & 0.3081 / 0.3507 \\
+Unweighted $L$ / Diam.\ / Radius & 2.941 / 10 / 6 & 4.535 / 9 / 6 \\
+Weighted LCC $L_w$ ($d=1/w$) & 34.25 & 5.12 \\
+Degree / Year assortativity ($r$) & $+0.4008$ / $+0.1220$ & $+0.0117$ / $+0.1340$ \\
+Max $k$-core (nodes) & 125 (126) & 10 (2,628) \\
+Fiedler $\lambda_2$ (normalized $\tilde{\lambda}_2$) & 0.1453 (0.0881) & 0.4931 (0.0313) \\
+Weighted Louvain $Q$ (10 seeds) & $0.5754 \pm 0.0016$ & $0.7546 \pm 0.0024$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Null-Model Validation}
-We compare each unweighted layer against 20 Erd\H{o}s--R\'enyi $G(N, M)$ graphs and 20 degree-preserving configuration graphs (double-edge swaps with $M$ swaps, seed 42). Table~\ref{tab:nulls} confirms that observed clustering, path length, and modularity cannot be explained by density or degree sequence alone. Against Erd\H{o}s--R\'enyi random graphs, clustering exceeds random by $z = 3{,}581.7$ ($G_{\text{kw}}$) and $z = 1{,}875.1$ ($G_{\text{sem}}$), yielding small-world quotients $\sigma = 23.6$ and $\sigma = 43.0$ ($\sigma \gg 1$).
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig_degree_diagnostics.pdf}
+\caption{Degree-distribution and mesoscale diagnostics (CM03/CM06): (a) log-log CCDF showing the $k \ge 10$ floor on $G_{\text{sem}}$ and finite-size cut-offs; (b) average neighbor degree $k_{nn}(k)$ rising sharply in $G_{\text{kw}}$ and flat in $G_{\text{sem}}$; (c) local clustering $C(k)$; (d) configuration-normalized rich-club $\phi_{\text{norm}}(k)$.}
+\label{fig:deg_diag}
+\end{figure*}
+
+Fig.~\ref{fig:deg_diag} confirms that neither layer is classic Barab\'asi--Albert scale-free ($2 < \gamma < 3$): discrete tail exponents are steep ($\alpha = 4.78$ in $G_{\text{kw}}$, $\alpha = 4.85$ in $G_{\text{sem}}$), and Clauset--Shalizi--Newman likelihood-ratio tests significantly favor an exponential tail over power-law in $G_{\text{kw}}$ ($R = -7.63, p = 0.0006$) while $G_{\text{sem}}$ is indistinguishable from exponential ($p = 0.126$) with a truncated left tail ($k_i \ge 10$). Qualitatively, both layers resemble Watts--Strogatz small worlds with added mesoscale community bottlenecks ($\tilde{\lambda}_2 = 0.0313$ in $G_{\text{sem}}$ vs.\ $0.0881$ in $G_{\text{kw}}$) rather than BA preferential-attachment trees.
+
+\subsection{RQ1: Null-Model Validation}
+Table~\ref{tab:nulls} confirms that clustering, path length, and modularity far exceed both 50-run ER and configuration nulls ($z > 88$ across all topological metrics), yielding small-world quotients $\sigma = 23.3$ ($G_{\text{kw}}$: $\gamma = 28.59, \lambda = 1.226$) and $\sigma = 43.6$ ($G_{\text{sem}}$: $\gamma = 61.91, \lambda = 1.421$). Using $2M$ swaps properly mixes the configuration null ($r_{\text{deg,null}} = -0.0301 \pm 0.0042$ in $G_{\text{kw}}$), confirming strong positive assortativity in $G_{\text{kw}}$ ($z = 103.6$) while semantic degree assortativity remains near-neutral ($z = 2.0$).
 
 \begin{table}[t]
 \centering
-\caption{Null-Model $z$-Scores (20 Runs, Seed 42)}
+\caption{Null-Model Validation (50 Runs, $2M$ Configuration Swaps, Seed 42)}
 \label{tab:nulls}
-\begin{tabular}{@{}llrr@{}}
+\scriptsize
+\begin{tabular}{@{}llrrr@{}}
 \toprule
-Layer & Metric & ER Random $z$ & Configuration $z$ \\
+Layer & Metric & Observed & ER $z$ & Config.\ $z$ \\
 \midrule
-Keyword  & Avg.\ clustering ($\bar{C}$) & 3,581.7 & 482.0 \\
-Keyword  & LCC path length ($L$)        &   144.0 &  92.6 \\
-Keyword  & Louvain $Q$ (unweighted)     &   182.4 & 346.3 \\
+Keyword  & Transitivity ($T$)             & 0.5177 & 3,654.8 & 1,212.0 \\
+Keyword  & Avg.\ clustering ($\bar{C}$)   & 0.5166 & 3,466.5 &   468.5 \\
+Keyword  & LCC path length ($L$)          & 2.9413 &   161.2 &   114.5 \\
+Keyword  & Unweighted Louvain $Q$         & 0.5481 &   189.4 &   265.3 \\
+Keyword  & Degree assortativity ($r$)     & $+0.4008$ & --   &   103.6 \\
 \midrule
-Semantic & Avg.\ clustering ($\bar{C}$) & 1,875.1 & 1,097.9 \\
-Semantic & LCC path length ($L$)        &   242.5 &   471.8 \\
-Semantic & Louvain $Q$ (unweighted)     &   231.5 &    70.1 \\
+Semantic & Transitivity ($T$)             & 0.3081 & 1,221.2 & 1,296.8 \\
+Semantic & Avg.\ clustering ($\bar{C}$)   & 0.3507 & 1,418.3 & 1,453.7 \\
+Semantic & LCC path length ($L$)          & 4.5352 &   211.6 &   537.5 \\
+Semantic & Unweighted Louvain $Q$         & 0.7532 &   223.1 &    88.8 \\
+Semantic & Degree assortativity ($r$)     & $+0.0117$ & --   &     2.0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Communities and Cross-Layer Agreement}
-Across 10 Louvain seeds (0--9), weighted modularity is high and stable in both layers. Seven of the eight largest tracks align directly between $G_{\text{kw}}$ and $G_{\text{sem}}$:
-\begin{itemize}
-\item \textbf{Turkish NLP and LLMs:} 273 papers ($G_{\text{kw}}$), 239 ($G_{\text{sem}}$).
-\item \textbf{Wireless and Optical Comms:} 256 ($G_{\text{kw}}$), 200 ($G_{\text{sem}}$).
-\item \textbf{Deep Vision and Segmentation:} 363 ($G_{\text{kw}}$), 221 ($G_{\text{sem}}$).
-\item \textbf{Classical ML and Time Series:} 383 ($G_{\text{kw}}$), 211 ($G_{\text{sem}}$).
-\item \textbf{Object Detection and Vision/UAV:} 191 ($G_{\text{kw}}$), 350 ($G_{\text{sem}}$).
-\item \textbf{5G/6G, Antennas and WSN:} 201 ($G_{\text{kw}}$), 183 ($G_{\text{sem}}$).
-\item \textbf{RL and Autonomous Systems:} 224 ($G_{\text{kw}}$), 150 ($G_{\text{sem}}$).
-\end{itemize}
+\subsection{RQ2: Communities, Centrality, and Multilayer Structure}
+\textbf{Communities and c-TF-IDF Topics:} Weighted Louvain is stable across 10 seeds (pairwise NMI $0.7387$ in $G_{\text{kw}}$, $0.8468$ in $G_{\text{sem}}$). Leiden connectedness refinement finds zero disconnected communities in $G_{\text{sem}}$ (NMI $= 1.000$) and only one in $G_{\text{kw}}$ (NMI $= 0.997$); non-modularity Label Propagation (LPA, 5 seeds) strongly corroborates $G_{\text{sem}}$ (NMI $= 0.712, Q = 0.662$) while degrading on clique-heavy $G_{\text{kw}}$ (NMI $= 0.514, Q = 0.450$). Sweeping resolution $\gamma \in \{0.5, 1.0, 1.5, 2.0\}$ smoothly splits $G_{\text{sem}}$ from 9 to 24 non-trivial tracks ($\ge 20$ papers) while preserving $Q \ge 0.738$.
 
-Cross-layer comparison shows 6,229 shared edges (Jaccard $= 0.0830$, overlap coefficient $= 0.3163$), moderate centrality correlation (Spearman degree $\rho = +0.2798$, PageRank $+0.2480$), and partial community agreement (NMI $= 0.3030$, ARI $= 0.1894$). $G_{\text{kw}}$ pulls papers sharing generic method tags (e.g., SVM, random forest) into broad methodological cliques, whereas EmbeddingGemma~2 separates coherent application tracks such as Radar/EW/RIS (282 papers) and autonomous robotics (150 papers).
+Crucially, total community counts (64.4 in $G_{\text{kw}}$, 15.2 in $G_{\text{sem}}$) reflect 52 single-node isolates in $G_{\text{kw}}$ (only 10 non-trivial tracks $\ge 20$ papers at seed 42), whereas all 15 $G_{\text{sem}}$ communities are non-trivial (69--350 papers). Spectral cut analysis of $G_{\text{sem}}$'s smaller tracks (\#9--\#15, 792 papers previously grouped as ``niche'') yields $\tilde{\lambda}_2 = 0.0092$ and sub-modularity $Q = 0.815$, proving they are not a residual dump but seven coherent subfields (Table~\ref{tab:sem_tracks}), each with intra-cluster centroid cosine $\ge 0.886$. Running hierarchical weighted Louvain inside each of the five largest $G_{\text{sem}}$ communities (internal $Q \in [0.467, 0.671]$) likewise reveals fine-grained subfields: Computer Vision (\#1, $n=350$) partitions into 10 sub-tracks (forgery/biometrics, gait, YOLO detection, defect detection, road/driving, video compression); Radar/EW (\#2, $n=282$) splits into 8 (ground radar, jammer detection, GNSS anti-spoofing, DOA/compressive sensing, TDOA localization, RIS); Turkish NLP (\#3, $n=239$) splits into 6 (social media stance, NER, legal RAG, LLM caching, chatbots, BERT sentiment); Medical Imaging (\#4, $n=221$) cleanly separates 6 modalities (breast histopathology, MRI synthesis, brain tumor, skin lesion, dental X-ray, retinal/glaucoma); and Predictive/Time-Series ML (\#5, $n=211$) separates 8 applied domains (credit risk, traffic forecasting, fault maintenance, stock forecasting, solar/power, seismic/earthquake, ionosphere, underwater acoustics). Approximately one-fifth of SIU papers are interdisciplinary ($\ge 2$ tracks contributing $\ge 25\%$ of neighbors: 517 [19.7\%] in $G_{\text{kw}}$, 467 [17.8\%] in $G_{\text{sem}}$; $k=4$ clique percolation identifies 431 overlapping nodes in $G_{\text{sem}}$).
 
-\section{Temporal Evolution (2020--2026)}
-Yearly induced subgraphs show connectivity tracking conference volume, with $G_{\text{kw}}$ LCC rising from 70.66\% in 2023 ($N=259$) to 91.85\% in 2026 ($N=540$). Fig.~\ref{fig:shift} plots the largest keyword share shifts between 2020--2022 ($N=1{,}121$) and 2024--2026 ($N=1{,}248$). Generative AI (\textit{large language models}, \textit{retrieval-augmented generation}), \textit{vision transformer}, \textit{explainable ai}/\textit{shap}, and \textit{6g} expand sharply, while \textit{convolutional neural networks}, \textit{5g}, \textit{transfer learning}, and \textit{non-orthogonal multiple access} contract.
+\begin{table}[t]
+\centering
+\caption{All 15 Non-Trivial Semantic Tracks (c-TF-IDF Abstract Topics, Centroid Cohesion, and 2024--26 vs.\ 2020--22 Shift)}
+\label{tab:sem_tracks}
+\scriptsize
+\begin{tabular}{@{}rrrlr@{}}
+\toprule
+\# & Size & Cos. & c-TF-IDF Abstract Topic (Top Terms) & $\Delta$ (pp) \\
+\midrule
+1  & 350 & 0.907 & Image, detection, object, video       & $-1.59$ \\
+2  & 282 & 0.905 & Radar, signal, estimation, target     & $+2.79$ \\
+3  & 239 & 0.908 & Turkish, language, text, social       & $+3.01$ \\
+4  & 221 & 0.914 & Image, segmentation, cancer, MRI      & $+2.39$ \\
+5  & 211 & 0.880 & Prediction, credit, forecasting, risk & $+1.59$ \\
+6  & 200 & 0.923 & Communication, optical, channel       & $-4.84$ \\
+7  & 183 & 0.907 & Node, channel, service, protocol      & $-2.11$ \\
+8  & 150 & 0.906 & Robot, vehicle, RL, control           & $+1.58$ \\
+9  & 150 & 0.903 & Antenna, design, GHz, frequency       & $-1.29$ \\
+10 & 132 & 0.886 & Heart, ECG, disease, patient          & $+1.14$ \\
+11 & 124 & 0.911 & EEG, brain, movement                  & $+0.61$ \\
+12 & 122 & 0.887 & Attack, FPGA, hardware, IoT           & $-2.81$ \\
+13 & 111 & 0.910 & Satellite, remote sensing, plant      & $-0.53$ \\
+14 &  84 & 0.902 & Recommendation, federated, user       & $+0.60$ \\
+15 &  69 & 0.919 & Speech, sign language, voice          & $-0.54$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}
-\begin{axis}[
-    xbar,
-    width=\columnwidth,
-    height=5.0cm,
-    bar width=5.5pt,
-    xmin=-3.2, xmax=5.6,
-    xlabel={Share change, 2024--2026 minus 2020--2022 (percentage points)},
-    xlabel style={font=\scriptsize, color=ink},
-    ytick=data,
-    yticklabels={CNN, 5G, Transfer learning, NOMA, Bit error rate, 6G, XGBoost, Vision transformer, Class imbalance, LLMs},
-    yticklabel style={font=\scriptsize, color=ink},
-    xticklabel style={font=\scriptsize, color=muted},
-    axis line style={color=muted},
-    major grid style={dotted, color=muted!40},
-    xmajorgrids=true,
-    nodes near coords,
-    nodes near coords style={font=\tiny, color=ink},
-    point meta=rawx,
-]
-\addplot[fill=slate!75, draw=none] coordinates {
-    (-2.63,0) (-1.45,1) (-1.38,2) (-1.37,3) (-1.36,4)
-};
-\addplot[fill=accent!85, draw=none] coordinates {
-    (1.51,5) (1.61,6) (1.92,7) (2.04,8) (4.73,9)
-};
-\end{axis}
-\end{tikzpicture}
-\caption{Top declining and emerging SIU keywords (2020--2022 vs.\ 2024--2026).}
-\label{fig:shift}
+\includegraphics[width=\columnwidth]{figures/fig_track_confusion.pdf}
+\caption{Track-to-track overlap between top cleaned $G_{\text{kw}}$ and $G_{\text{sem}}$ communities (paper counts; shading = row share). Generic $G_{\text{kw}}$ method cliques scatter across multiple $G_{\text{sem}}$ application tracks.}
+\label{fig:confusion}
 \end{figure}
 
-\section{Limitations and Conclusion}
-Three constraints bound these findings: OpenAlex keyphrases act as a proxy for IEEE author keywords, 13 papers lack abstracts and rely on titles alone, and dense embeddings were computed on CPU using a 512-token window. Overall, SIU 2020--2026 papers form strongly clustered, modular small-world networks in both keyword and EmbeddingGemma~2 semantic layers ($z > 70$ against degree-preserving nulls), with a clear seven-year transition from CNNs and 5G toward LLMs, vision transformers, explainable AI, and 6G.
+Cross-layer agreement remains modest: 6,244 shared edges (Jaccard $= 0.0824$, overlap coefficient $= 0.3171$), community NMI $= 0.2890$ (ARI $= 0.1752$), and weak-to-moderate centrality correlations (Spearman degree $+0.2807$, PageRank $+0.2483$, betweenness $+0.1100$). Fig.~\ref{fig:confusion} explains why: $G_{\text{kw}}$ groups papers by shared generic methods (SVM, random forest, transfer learning), whereas $G_{\text{sem}}$ cleanly separates application domains such as Radar/EW, ECG, EEG, and Remote Sensing.
+
+\textbf{Centrality, Roles, and Multilayer Structure:} Fig.~\ref{fig:cent_corr} compares all 8 centrality metrics. In $G_{\text{sem}}$, degree, strength, PageRank, Katz, and eigenvector align tightly, while $G_{\text{kw}}$'s eigenvector centrality diverges from PageRank due to clique localization. Freeman degree centralization is $4\times$ higher in $G_{\text{kw}}$ ($0.1038$ vs.\ $0.0255$); $G_{\text{kw}}$ contains 79 articulation points and 79 bridges, whereas $G_{\text{sem}}$ has zero of either. Guimer\`a--Amaral node roles reveal opposite hub topologies: $G_{\text{kw}}$ has **27 connector hubs** vs.\ 8 provincial hubs (generic tags bridge tracks), whereas $G_{\text{sem}}$ has **81 provincial hubs** vs.\ only 2 connector hubs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_centrality_corr.pdf}
+\caption{Pairwise Spearman correlation across 8 centrality measures (CM05) in $G_{\text{kw}}$ and $G_{\text{sem}}$.}
+\label{fig:cent_corr}
+\end{figure}
+
+In the Kivel\"a multilayer view, density-normalized multiplex participation averages $P_{\text{norm}} = 0.734$, with 68.2\% of papers truly multiplex ($P_{\text{norm}} > 0.66$) and 12.3\% single-layer focused ($P_{\text{norm}} < 0.33$). Multiplex PageRank versatility ($\omega = 1.0$) balances both layers ($\rho = 0.731$ with $G_{\text{kw}}$ PageRank; $\rho = 0.790$ with $G_{\text{sem}}$ PageRank), ranking \textit{Comparison of Object Tracking Methods} (0.001244), \textit{Encoded Deep Features for Visual Place Recognition} (0.001041), and \textit{Intent Classification in Turkish} (0.001016) as the top cross-layer anchors (Table~\ref{tab:central}).
+
+\begin{table}[t]
+\centering
+\caption{Top Paper per Centrality and Multilayer Versatility Metric}
+\label{tab:central}
+\scriptsize
+\begin{tabular}{@{}llp{3.35cm}r@{}}
+\toprule
+Layer & Metric & Paper (shortened title) & Score \\
+\midrule
+Keyword   & Degree      & Sentiment Analysis on YouTube (5 Emotions) & 320 \\
+Keyword   & PageRank    & Hand-Gun Detection with Transfer CNNs      & 0.00164 \\
+Keyword   & Betweenness & Handover Method Based on Time Series       & 0.01318 \\
+\midrule
+Semantic  & Deg/PR/Btw  & Comparison of Object Tracking Methods      & 82 / .0018 / .023 \\
+\midrule
+Multiplex & Versatility & Comparison of Object Tracking Methods      & 0.00124 \\
+Multiplex & Balanced Hub& Encoded Deep Features (Visual Place Rec.)  & $P_{\text{norm}}{=}0.987$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ3: Upgraded Temporal Evolution (2020--2026)}
+Fig.~\ref{fig:temporal}(a) shows that per-year semantic $k$-NN ($k=10$) eliminates the induced-subgraph fragmentation artifact (2023 LCC rises from 13.5\% to 100.0\%), revealing steady annual modularity ($Q \in [0.615, 0.672]$; rolling 2-year $Q \in [0.685, 0.713]$). Yearly corpus centroid cosine drift stays near $0.0010\text{--}0.0014$ during 2021--2024 before spiking $2.8\times$ in 2025 ($0.00354$) and remaining elevated in 2026 ($0.00244$), coinciding with the surge of generative AI.
+
+Fig.~\ref{fig:temporal}(b) and Table~\ref{tab:sem_tracks} quantify seven-year track shifts between 2020--2022 ($N=1{,}121$) and 2024--2026 ($N=1{,}248$): Turkish NLP/LLMs ($+3.01$~pp), Radar/EW ($+2.79$~pp), Medical Segmentation ($+2.39$~pp), Time-Series/Tabular ML ($+1.59$~pp), and Robotics/RL ($+1.58$~pp) expand, while Optical/Physical-Layer Comms ($-4.84$~pp), FPGA/Hardware ($-2.81$~pp), and 5G/WSN ($-2.11$~pp) contract. Cleaned keyword shares mirror this shift: \textit{large language models} ($+4.73$~pp), \textit{class imbalance} ($+2.04$~pp), \textit{vision transformer} ($+1.92$~pp), \textit{xgboost} ($+1.61$~pp), and \textit{6g} ($+1.51$~pp) rise as \textit{convolutional neural networks} ($-2.63$~pp), \textit{5g} ($-1.45$~pp), and \textit{transfer learning} ($-1.38$~pp) decline.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig_temporal_upgraded.pdf}
+\caption{Upgraded RQ3 temporal evolution (2020--2026): (a) per-year $k$-NN eliminates the 2023 induced-subgraph LCC collapse while tracking yearly semantic novelty vs.\ prior editions; (b) largest emerging and declining EmbeddingGemma~2 research tracks (2024--2026 minus 2020--2022, in percentage points).}
+\label{fig:temporal}
+\end{figure*}
+
+\section{Conclusion}
+
+\subsection{Summary}
+IEEE SIU 2020--2026 proceedings form strongly clustered, modular small-world networks in both lexical and semantic representations ($z > 88$ against 50 degree-preserving configuration nulls). Combining both layers reveals complementary structure that neither exposes alone: $G_{\text{kw}}$ highlights shared methodological cliques and cross-track connector hubs, while $G_{\text{sem}}$ cleanly resolves 15 coherent application tracks with zero isolates and zero articulation points. Because single-layer PageRank rankings disagree across representations ($\rho = +0.248$), multiplex PageRank ($\omega = 1.0$) resolves that gap ($\rho = 0.731$ with $G_{\text{kw}}$, $\rho = 0.790$ with $G_{\text{sem}}$) by surfacing papers that are both lexically well-tagged and semantically central rather than keyword-clique artifacts. Per-year semantic $k$-NN tracks a clear 2025--2026 topical shift toward LLMs, radar/EW, and medical vision.
+
+\subsection{Limitations and Future Work}
+Four limitations bound this study: (1) OpenAlex keyphrases act as a proxy for IEEE Xplore author keywords; (2) 13 papers lack abstracts and rely on titles alone; (3) symmetric $k$-NN imposes a hard degree floor ($k_i \ge 10$), truncating the low-degree tail and flattening assortativity; and (4) embeddings use a 512-token window on CPU. Future work will merge IEEE Xplore author index terms by DOI (re-evaluating the OpenAlex geographic stopword filter since author keywords are intentionally chosen), evaluate adaptive dynamic CLR ($z$-score) and bipartite configuration nulls (BiCM) as primary baselines, and track individual community merges and splits across rolling windows.
+
+\begin{thebibliography}{9}
+\bibitem{watts1998} D.~J. Watts and S.~H. Strogatz, ``Collective dynamics of `small-world' networks,'' \textit{Nature}, vol.~393, pp.~440--442, 1998.
+\bibitem{barabasi1999} A.-L. Barab\'asi and R.~Albert, ``Emergence of scaling in random networks,'' \textit{Science}, vol.~286, no.~5439, pp.~509--512, 1999.
+\bibitem{newman2003} M.~E.~J. Newman, ``The structure and function of complex networks,'' \textit{SIAM Review}, vol.~45, no.~2, pp.~167--256, 2003.
+\bibitem{clauset2009} A.~Clauset, C.~R. Shalizi, and M.~E.~J. Newman, ``Power-law distributions in empirical data,'' \textit{SIAM Review}, vol.~51, no.~4, pp.~661--703, 2009.
+\bibitem{freeman1978} L.~C. Freeman, ``Centrality in social networks: Conceptual clarification,'' \textit{Social Networks}, vol.~1, no.~3, pp.~215--239, 1978.
+\bibitem{blondel2008} V.~D. Blondel, J.-L. Guillaume, R.~Lambiotte, and E.~Lefebvre, ``Fast unfolding of communities in large networks,'' \textit{J. Stat. Mech.}, P10008, 2008.
+\bibitem{guimera2005} R.~Guimer\`a and L.~A.~N. Amaral, ``Functional cartography of complex metabolic networks,'' \textit{Nature}, vol.~433, pp.~895--900, 2005.
+\bibitem{kivela2014} M.~Kivel\"a et al., ``Multilayer networks,'' \textit{Journal of Complex Networks}, vol.~2, no.~3, pp.~203--271, 2014.
+\end{thebibliography}
 
 \end{document}

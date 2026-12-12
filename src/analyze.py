@@ -14,8 +14,9 @@ from scipy.stats import skew, spearmanr
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 
 RNG_SEED = 42
-NULL_RUNS = 20
+NULL_RUNS = 50
 NULL_PATH_SOURCES = 256
+CONFIG_SWAP_FACTOR = 2
 COMMUNITY_SEEDS = range(10)
 MIN_TAIL = 50
 MIN_TAIL_FALLBACK = 20
@@ -346,8 +347,8 @@ def null_run(graph: nx.Graph, model: str, seed: int) -> dict:
         null_graph.add_edges_from(graph.edges())
         nx.double_edge_swap(
             null_graph,
-            nswap=m,
-            max_tries=20 * m,
+            nswap=CONFIG_SWAP_FACTOR * m,
+            max_tries=40 * m,
             seed=seed,
         )
         return _null_measure(null_graph, with_assortativity=True)
@@ -355,12 +356,14 @@ def null_run(graph: nx.Graph, model: str, seed: int) -> dict:
 
 
 def summarize_null_models(results: dict, observed: dict, n_edges: int) -> dict:
-    """Collect null run dictionaries and compute observed mean, sd, z."""
+    """Collect null run dictionaries and compute observed mean, sd, z, and small-world sigma."""
     summary = {}
     for model, model_results in results.items():
         summary[model] = {"runs": len(model_results), "metrics": {}}
         if model == "configuration":
-            summary[model].update({"nswap": n_edges, "max_tries": 20 * n_edges})
+            summary[model].update(
+                {"nswap": CONFIG_SWAP_FACTOR * n_edges, "max_tries": 40 * n_edges}
+            )
         for metric in model_results[0]:
             array = np.asarray(
                 [result[metric] for result in model_results], dtype=np.float64
@@ -375,6 +378,18 @@ def summarize_null_models(results: dict, observed: dict, n_edges: int) -> dict:
                 "std": _r(std),
                 "z": _r(z_score),
             }
+    er = summary.get("er", {}).get("metrics", {})
+    if "avg_local_clustering" in er and "lcc_avg_path_length" in er:
+        clustering = er["avg_local_clustering"]
+        path = er["lcc_avg_path_length"]
+        gamma = clustering["observed"] / clustering["mean"]
+        lam = path["observed"] / path["mean"]
+        summary["small_world"] = {
+            "reference": "er",
+            "gamma": _r(gamma),
+            "lambda": _r(lam),
+            "sigma": _r(gamma / lam),
+        }
     return summary
 
 

@@ -10,7 +10,22 @@ from collections import Counter
 from pathlib import Path
 
 DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "siu_papers_2020_2026.csv"
-SOURCE_LABEL = "project/data/siu_papers_2020_2026.csv"
+SOURCE_LABEL = "data/siu_papers_2020_2026.csv"
+
+# Verified exact acronym/full-form synonyms present in the SIU OpenAlex vocabulary.
+KEYWORD_SYNONYMS: dict[str, str] = {
+    "lstm": "long short-term memory",
+    "gru": "gated recurrent unit",
+    "ecg": "electrocardiogram",
+    "svm": "support vector machine",
+    "mlp": "multilayer perceptron",
+    "noma": "non-orthogonal multiple access",
+    "multiple-input multiple-output": "mimo",
+}
+
+# Pure venue-country geographic noise auto-extracted by OpenAlex (not author-assigned).
+# Note: re-enable / revisit when replacing OpenAlex keyphrases with IEEE Xplore author keywords.
+KEYWORD_STOPWORDS: frozenset[str] = frozenset({"turkey"})
 
 
 def normalize_title(title: str) -> str:
@@ -20,8 +35,12 @@ def normalize_title(title: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def parse_keywords(raw: str) -> list[str]:
-    """Parse the JSON keyword list, normalize entries, and drop duplicates."""
+def parse_keywords(
+    raw: str,
+    clean: bool = True,
+    stats: dict | None = None,
+) -> list[str]:
+    """Parse the JSON keyword list, normalize entries, optionally clean synonyms/noise."""
     try:
         values = json.loads(raw)
     except json.JSONDecodeError:
@@ -32,7 +51,18 @@ def parse_keywords(raw: str) -> list[str]:
     seen: set[str] = set()
     for value in values:
         keyword = re.sub(r"\s+", " ", str(value).strip().casefold())
-        if keyword and keyword not in seen:
+        if not keyword:
+            continue
+        if clean:
+            if keyword in KEYWORD_STOPWORDS:
+                if stats is not None:
+                    stats["stopwords_dropped"] += 1
+                continue
+            if keyword in KEYWORD_SYNONYMS:
+                keyword = KEYWORD_SYNONYMS[keyword]
+                if stats is not None:
+                    stats["synonyms_mapped"] += 1
+        if keyword not in seen:
             seen.add(keyword)
             keywords.append(keyword)
     return keywords
@@ -70,16 +100,21 @@ def _deduplicate(records: list[dict]) -> tuple[list[dict], list[dict]]:
     return kept, dropped
 
 
-def load_corpus(path: Path = DATA_PATH) -> tuple[list[dict], dict]:
-    """Return normalized papers and a corpus summary."""
+def load_corpus(
+    path: Path = DATA_PATH, clean_keywords: bool = True
+) -> tuple[list[dict], dict]:
+    """Return normalized papers and a corpus summary with keyword diagnostics."""
     with path.open(newline="", encoding="utf-8") as handle:
         records = list(csv.DictReader(handle))
 
+    cleaning_stats = {"synonyms_mapped": 0, "stopwords_dropped": 0}
     normalized = []
     for record in records:
         title = record["title"].strip()
         abstract = record["abstract"].strip()
-        keywords = parse_keywords(record["keywords"])
+        keywords = parse_keywords(
+            record["keywords"], clean=clean_keywords, stats=cleaning_stats
+        )
         normalized.append(
             {
                 "paper_id": record["paper_id"].strip(),
@@ -93,8 +128,16 @@ def load_corpus(path: Path = DATA_PATH) -> tuple[list[dict], dict]:
 
     papers, dropped = _deduplicate(normalized)
     year_counts = Counter(paper["year"] for paper in papers)
-    vocab = {keyword for paper in papers for keyword in paper["keywords"]}
+    kw_freq = Counter(keyword for paper in papers for keyword in paper["keywords"])
     keyword_counts = [len(paper["keywords"]) for paper in papers]
+    top_keywords = [
+        {
+            "keyword": kw,
+            "papers": count,
+            "clique_edges": count * (count - 1) // 2,
+        }
+        for kw, count in sorted(kw_freq.items(), key=lambda x: (-x[1], x[0]))[:20]
+    ]
     summary = {
         "source": SOURCE_LABEL,
         "raw_records": len(records),
@@ -103,9 +146,17 @@ def load_corpus(path: Path = DATA_PATH) -> tuple[list[dict], dict]:
         "duplicates_dropped": dropped,
         "year_counts": {str(year): year_counts[year] for year in sorted(year_counts)},
         "empty_abstracts": sum(not paper["abstract"] for paper in papers),
-        "keyword_vocabulary": len(vocab),
+        "keywords_cleaned": clean_keywords,
+        "synonyms_mapped": cleaning_stats["synonyms_mapped"],
+        "stopwords_dropped": cleaning_stats["stopwords_dropped"],
+        "synonym_map": dict(KEYWORD_SYNONYMS) if clean_keywords else {},
+        "stopword_list": sorted(KEYWORD_STOPWORDS) if clean_keywords else [],
+        "keyword_vocabulary": len(kw_freq),
         "mean_keywords_per_paper": round(sum(keyword_counts) / len(papers), 4),
         "papers_without_keywords": sum(not paper["keywords"] for paper in papers),
+        "single_paper_keywords": sum(1 for c in kw_freq.values() if c == 1),
+        "keywords_ge_10_papers": sum(1 for c in kw_freq.values() if c >= 10),
+        "top_20_keywords": top_keywords,
         "mean_text_chars": round(
             sum(len(paper["text"]) for paper in papers) / len(papers), 1
         ),

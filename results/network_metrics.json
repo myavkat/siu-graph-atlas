@@ -5,39 +5,39 @@
         "betweenness": [
           {
             "paper_id": "W4386212602",
-            "score": 0.013477,
+            "score": 0.013184,
             "title": "Handover Method Based on Time Series Analysis",
             "year": 2023
           },
           {
             "paper_id": "W3183235073",
-            "score": 0.012761,
+            "score": 0.012823,
             "title": "Machine Learning Aided Demodulator in MISO Beamforming Systems",
             "year": 2021
           },
           {
             "paper_id": "W4413468855",
-            "score": 0.012696,
+            "score": 0.0126,
             "title": "Comparison of Sub-Models and Examination of Factors Enhancing Performance in a Deep Learning Model Adaptable to Embedded Systems",
             "year": 2025
           },
           {
             "paper_id": "W4413462467",
-            "score": 0.011331,
+            "score": 0.010473,
             "title": "Sentiment Analysis with Five Emotion Categories on YouTube Using Classification Methods",
             "year": 2025
           },
           {
-            "paper_id": "W7202169202",
-            "score": 0.01041,
-            "title": "A PyCaret-Assisted Comparative Study of AI/ML Models for Anomaly Detection in 5G and 6G Networks",
-            "year": 2026
+            "paper_id": "W4413468291",
+            "score": 0.010349,
+            "title": "Epsilon Greedy-Based K-Armed Bandit Algorithm to Forecast Air Pollution",
+            "year": 2025
           }
         ],
         "degree": [
           {
             "paper_id": "W4413462467",
-            "score": 305.0,
+            "score": 320.0,
             "title": "Sentiment Analysis with Five Emotion Categories on YouTube Using Classification Methods",
             "year": 2025
           },
@@ -54,156 +54,162 @@
             "year": 2020
           },
           {
-            "paper_id": "W3186240613",
-            "score": 259.0,
-            "title": "Performance Analysis of Machine Learning Models for Object Recognition in Underwater Video Images",
-            "year": 2021
+            "paper_id": "W4413469166",
+            "score": 274.0,
+            "title": "Human Stress State Analysis from Foot Movements with Deep Learning",
+            "year": 2025
           },
           {
-            "paper_id": "W4413468556",
-            "score": 250.0,
-            "title": "Classification and Comparison of Diabetic Retinopathy Using Deep Learning Methods",
-            "year": 2025
+            "paper_id": "W3186240613",
+            "score": 262.0,
+            "title": "Performance Analysis of Machine Learning Models for Object Recognition in Underwater Video Images",
+            "year": 2021
           }
         ],
         "pagerank": [
           {
             "paper_id": "W3135818718",
-            "score": 0.001652,
+            "score": 0.001638,
             "title": "Hand-Gun Detection in Images with Transfer Learning-Based Convolutional Neural Networks",
             "year": 2020
           },
           {
             "paper_id": "W3135392554",
-            "score": 0.00149,
+            "score": 0.001478,
             "title": "Classification of Mammography Images by Transfer Learning",
             "year": 2020
           },
           {
             "paper_id": "W7202225813",
-            "score": 0.001412,
+            "score": 0.001413,
             "title": "Performance Analysis of SMOTE and Feature Selection Methods in Traumatic Brain Injury Stage Classification",
             "year": 2026
           },
           {
-            "paper_id": "W3184277912",
-            "score": 0.001367,
-            "title": "Comparative Breast Cancer Detection with Artificial Neural Networks and Machine Learning Methods",
-            "year": 2021
+            "paper_id": "W4413462467",
+            "score": 0.001412,
+            "title": "Sentiment Analysis with Five Emotion Categories on YouTube Using Classification Methods",
+            "year": 2025
           },
           {
-            "paper_id": "W3186850460",
-            "score": 0.001364,
-            "title": "An Evaluation of the Layers of a Deep Network on the Optical Character Recognition Problem",
-            "year": 2021
+            "paper_id": "W4413469166",
+            "score": 0.001381,
+            "title": "Human Stress State Analysis from Foot Movements with Deep Learning",
+            "year": 2025
           }
         ]
       },
       "null_models": {
         "configuration": {
-          "max_tries": 1231500,
+          "max_tries": 2494840,
           "metrics": {
             "avg_local_clustering": {
-              "mean": 0.072587,
-              "observed": 0.514369,
-              "std": 0.000916,
-              "z": 482.040793
+              "mean": 0.07659,
+              "observed": 0.516604,
+              "std": 0.000939,
+              "z": 468.549874
             },
             "degree_assortativity": {
-              "mean": 0.015955,
-              "observed": 0.411253,
-              "std": 0.002684,
-              "z": 147.252339
+              "mean": -0.030105,
+              "observed": 0.400822,
+              "std": 0.004161,
+              "z": 103.569926
             },
             "lcc_avg_path_length": {
-              "mean": 2.518747,
-              "observed": 2.945505,
-              "std": 0.00461,
-              "z": 92.566833
+              "mean": 2.496413,
+              "observed": 2.94127,
+              "std": 0.003885,
+              "z": 114.494291
             },
             "louvain_q": {
-              "mean": 0.10726,
-              "observed": 0.553569,
-              "std": 0.001289,
-              "z": 346.324716
+              "mean": 0.106054,
+              "observed": 0.548061,
+              "std": 0.001666,
+              "z": 265.331876
             },
             "transitivity": {
-              "mean": 0.079626,
-              "observed": 0.518933,
-              "std": 0.000343,
-              "z": 1279.397094
+              "mean": 0.076335,
+              "observed": 0.51769,
+              "std": 0.000364,
+              "z": 1212.030069
             }
           },
-          "nswap": 61575,
-          "runs": 20
+          "nswap": 124742,
+          "runs": 50
         },
         "er": {
           "metrics": {
             "avg_local_clustering": {
-              "mean": 0.017799,
-              "observed": 0.514369,
-              "std": 0.000139,
-              "z": 3581.734852
+              "mean": 0.018069,
+              "observed": 0.516604,
+              "std": 0.000144,
+              "z": 3466.468317
             },
             "lcc_avg_path_length": {
-              "mean": 2.407706,
-              "observed": 2.945505,
-              "std": 0.003734,
-              "z": 144.037184
+              "mean": 2.398381,
+              "observed": 2.94127,
+              "std": 0.003368,
+              "z": 161.171151
             },
             "louvain_q": {
-              "mean": 0.128121,
-              "observed": 0.553569,
-              "std": 0.002333,
-              "z": 182.375317
+              "mean": 0.128067,
+              "observed": 0.548061,
+              "std": 0.002217,
+              "z": 189.440447
             },
             "transitivity": {
-              "mean": 0.017798,
-              "observed": 0.518933,
-              "std": 0.000135,
-              "z": 3712.512186
+              "mean": 0.018063,
+              "observed": 0.51769,
+              "std": 0.000137,
+              "z": 3654.844096
             }
           },
-          "runs": 20
+          "runs": 50
+        },
+        "small_world": {
+          "gamma": 28.590625,
+          "lambda": 1.226356,
+          "reference": "er",
+          "sigma": 23.31347
         }
       },
       "structure": {
-        "avg_local_clustering": 0.514369,
+        "avg_local_clustering": 0.516604,
         "degree": {
-          "max": 305,
-          "mean": 46.860731,
+          "max": 320,
+          "mean": 47.466514,
           "median": 28.0,
           "min": 0,
-          "p90": 117.0,
-          "p99": 217.73,
-          "skewness": 1.594868
+          "p90": 119.0,
+          "p99": 220.0,
+          "skewness": 1.594372
         },
-        "degree_assortativity": 0.411253,
-        "density": 0.017838,
+        "degree_assortativity": 0.400822,
+        "density": 0.018069,
         "isolates": 52,
-        "lcc_avg_path_length": 2.945505,
+        "lcc_avg_path_length": 2.94127,
         "lcc_diameter": 10,
         "lcc_fraction": 0.979452,
         "lcc_size": 2574,
         "n_components": 54,
-        "n_edges": 61575,
+        "n_edges": 62371,
         "n_nodes": 2628,
         "power_law": {
           "continuous": {
-            "alpha": 4.718226,
+            "alpha": 4.669184,
             "k_min": 122.0,
-            "ks_distance": 0.061159,
-            "n_tail": 250
+            "ks_distance": 0.057507,
+            "n_tail": 258
           },
           "discrete": {
-            "alpha": 4.814022,
+            "alpha": 4.779452,
             "k_min": 124.0,
-            "ks_distance": 0.067355,
-            "n_tail": 245
+            "ks_distance": 0.063625,
+            "n_tail": 254
           }
         },
-        "transitivity": 0.518933,
-        "year_assortativity": 0.124152
+        "transitivity": 0.51769,
+        "year_assortativity": 0.122038
       }
     },
     "semantic": {
@@ -307,70 +313,76 @@
       },
       "null_models": {
         "configuration": {
-          "max_tries": 393840,
+          "max_tries": 787680,
           "metrics": {
             "avg_local_clustering": {
-              "mean": 0.007569,
+              "mean": 0.006682,
               "observed": 0.3507,
-              "std": 0.000313,
-              "z": 1097.875596
+              "std": 0.000237,
+              "z": 1453.680733
             },
             "degree_assortativity": {
-              "mean": -0.001573,
+              "mean": -0.004393,
               "observed": 0.011674,
-              "std": 0.006823,
-              "z": 1.941473
+              "std": 0.007903,
+              "z": 2.032943
             },
             "lcc_avg_path_length": {
-              "mean": 3.157172,
+              "mean": 3.155655,
               "observed": 4.535179,
-              "std": 0.002921,
-              "z": 471.782583
+              "std": 0.002566,
+              "z": 537.523766
             },
             "louvain_q": {
-              "mean": 0.218326,
+              "mean": 0.21492,
               "observed": 0.753201,
-              "std": 0.007634,
-              "z": 70.064924
+              "std": 0.006062,
+              "z": 88.803001
             },
             "transitivity": {
-              "mean": 0.007476,
+              "mean": 0.006655,
               "observed": 0.308113,
-              "std": 0.000267,
-              "z": 1125.453332
+              "std": 0.000232,
+              "z": 1296.772215
             }
           },
-          "nswap": 19692,
-          "runs": 20
+          "nswap": 39384,
+          "runs": 50
         },
         "er": {
           "metrics": {
             "avg_local_clustering": {
-              "mean": 0.005596,
+              "mean": 0.005665,
               "observed": 0.3507,
-              "std": 0.000184,
-              "z": 1875.148365
+              "std": 0.000243,
+              "z": 1418.261344
             },
             "lcc_avg_path_length": {
-              "mean": 3.19125,
+              "mean": 3.191631,
               "observed": 4.535179,
-              "std": 0.005542,
-              "z": 242.503697
+              "std": 0.006349,
+              "z": 211.602443
             },
             "louvain_q": {
-              "mean": 0.213375,
+              "mean": 0.21304,
               "observed": 0.753201,
-              "std": 0.002332,
-              "z": 231.452489
+              "std": 0.002422,
+              "z": 223.062536
             },
             "transitivity": {
-              "mean": 0.005583,
+              "mean": 0.005656,
               "observed": 0.308113,
-              "std": 0.000204,
-              "z": 1482.551545
+              "std": 0.000248,
+              "z": 1221.231417
             }
           },
-          "runs": 20
+          "runs": 50
+        },
+        "small_world": {
+          "gamma": 61.906443,
+          "lambda": 1.42096,
+          "reference": "er",
+          "sigma": 43.566643
         }
       },
       "structure": {
@@ -429,9 +441,9 @@
       9
     ],
     "null_path_sources": 256,
-    "null_rewire_max_tries_edges": 20,
-    "null_rewire_nswap_edges": 1,
-    "null_runs": 20,
+    "null_rewire_max_tries_edges": 40,
+    "null_rewire_nswap_edges": 2,
+    "null_runs": 50,
     "seed": 42,
     "semantic_embedding": {
       "batch_size": 32,

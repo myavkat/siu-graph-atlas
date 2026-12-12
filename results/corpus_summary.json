@@ -16,14 +16,133 @@
     }
   ],
   "empty_abstracts": 13,
-  "keyword_vocabulary": 10105,
-  "mean_keywords_per_paper": 7.0552,
+  "keyword_vocabulary": 10097,
+  "keywords_cleaned": true,
+  "keywords_ge_10_papers": 164,
+  "mean_keywords_per_paper": 7.0479,
   "mean_text_chars": 985.9,
   "n_duplicates_dropped": 2,
   "n_papers": 2628,
   "papers_without_keywords": 0,
   "raw_records": 2630,
-  "source": "project/data/siu_papers_2020_2026.csv",
+  "single_paper_keywords": 7456,
+  "source": "data/siu_papers_2020_2026.csv",
+  "stopword_list": [
+    "turkey"
+  ],
+  "stopwords_dropped": 16,
+  "synonym_map": {
+    "ecg": "electrocardiogram",
+    "gru": "gated recurrent unit",
+    "lstm": "long short-term memory",
+    "mlp": "multilayer perceptron",
+    "multiple-input multiple-output": "mimo",
+    "noma": "non-orthogonal multiple access",
+    "svm": "support vector machine"
+  },
+  "synonyms_mapped": 46,
+  "top_20_keywords": [
+    {
+      "clique_edges": 7875,
+      "keyword": "convolutional neural networks",
+      "papers": 126
+    },
+    {
+      "clique_edges": 3160,
+      "keyword": "support vector machine",
+      "papers": 80
+    },
+    {
+      "clique_edges": 2485,
+      "keyword": "turkish language",
+      "papers": 71
+    },
+    {
+      "clique_edges": 2346,
+      "keyword": "bit error rate",
+      "papers": 69
+    },
+    {
+      "clique_edges": 2145,
+      "keyword": "transfer learning",
+      "papers": 66
+    },
+    {
+      "clique_edges": 1953,
+      "keyword": "object detection",
+      "papers": 63
+    },
+    {
+      "clique_edges": 1711,
+      "keyword": "class imbalance",
+      "papers": 59
+    },
+    {
+      "clique_edges": 1711,
+      "keyword": "large language models",
+      "papers": 59
+    },
+    {
+      "clique_edges": 1596,
+      "keyword": "long short-term memory",
+      "papers": 57
+    },
+    {
+      "clique_edges": 1540,
+      "keyword": "random forest",
+      "papers": 56
+    },
+    {
+      "clique_edges": 1431,
+      "keyword": "artificial neural networks",
+      "papers": 54
+    },
+    {
+      "clique_edges": 1225,
+      "keyword": "deep learning",
+      "papers": 50
+    },
+    {
+      "clique_edges": 1225,
+      "keyword": "feature selection",
+      "papers": 50
+    },
+    {
+      "clique_edges": 1081,
+      "keyword": "data augmentation",
+      "papers": 47
+    },
+    {
+      "clique_edges": 1081,
+      "keyword": "feature extraction",
+      "papers": 47
+    },
+    {
+      "clique_edges": 946,
+      "keyword": "5g",
+      "papers": 44
+    },
+    {
+      "clique_edges": 780,
+      "keyword": "bert",
+      "papers": 40
+    },
+    {
+      "clique_edges": 780,
+      "keyword": "k-nearest neighbors",
+      "papers": 40
+    },
+    {
+      "clique_edges": 780,
+      "keyword": "xgboost",
+      "papers": 40
+    },
+    {
+      "clique_edges": 741,
+      "keyword": "u-net",
+      "papers": 39
+    }
+  ],
   "year_counts": {
     "2020": 492,
     "2021": 296,

@@ -606,8 +606,8 @@ def main() -> None:
     parameters = {
         "seed": RNG_SEED,
         "null_runs": NULL_RUNS,
-        "null_rewire_nswap_edges": 1,
-        "null_rewire_max_tries_edges": 20,
+        "null_rewire_nswap_edges": 2,
+        "null_rewire_max_tries_edges": 40,
         "null_path_sources": NULL_PATH_SOURCES,
         "centrality_k": 400,
         "louvain_stability_seeds": list(COMMUNITY_SEEDS),

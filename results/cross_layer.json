@@ -1,12 +1,12 @@
 {
-  "community_ari": 0.189363,
-  "community_nmi": 0.303044,
-  "edge_jaccard": 0.082997,
-  "n_common_edges": 6228,
-  "n_edges_keyword": 61575,
+  "community_ari": 0.175226,
+  "community_nmi": 0.288987,
+  "edge_jaccard": 0.082354,
+  "n_common_edges": 6244,
+  "n_edges_keyword": 62371,
   "n_edges_semantic": 19692,
   "n_shared_nodes": 2628,
-  "overlap_coefficient": 0.316271,
+  "overlap_coefficient": 0.317083,
   "parameters": {
     "labels": "weighted, seed 42",
     "layers": [
@@ -17,15 +17,15 @@
   "spearman": {
     "betweenness": {
       "p_value": 0.0,
-      "rho": 0.111205
+      "rho": 0.110036
     },
     "degree": {
       "p_value": 0.0,
-      "rho": 0.279843
+      "rho": 0.280663
     },
     "pagerank": {
       "p_value": 0.0,
-      "rho": 0.248045
+      "rho": 0.248268
     }
   }
 }
