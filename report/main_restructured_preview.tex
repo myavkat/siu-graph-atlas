@@ -189,47 +189,23 @@ Q = \frac{1}{2W} \sum_{i,j} \left( w_{ij} - \frac{s_i s_j}{2W} \right) \delta(c_
 
 \tq{\textit{Periods.} For the remaining analyses we compare an early period (2020--2023, 1,380 papers) with a late period (2024--2026, 1,248 papers). This split uses every edition and yields two periods of similar size. As a check on the cut point, we repeat the paper centrality and keyword position analyses with 2023 moved to the late period. The two splits differ only in where 2023 falls, so similar results are expected and provide only weak evidence. We therefore rely mainly on the random controls described at the end of this section.}
 
-\tq{\textit{Paper centrality.} Raw centrality scores are not comparable between networks of different size, so we use percentile ranks. For a network $G$ with $|V|$ papers and a metric $m$ among degree, weighted PageRank, and sampled betweenness (computed as in RQ2), the percentile of paper $p$ is}
-{\color{rqthree}
-\begin{equation}
-R_m(p; G) = \frac{\operatorname{rank}_m(p; G)}{|V|} \in (0, 1],
-\label{eq:percentile}
-\end{equation}}%
-\tq{where papers are ranked from least to most central, so that 1 marks the most central paper, and ties share their average rank. We call a paper \textit{central} when it exceeds the 75th percentile in all three metrics at once:}
-{\color{rqthree}
-\begin{equation}
-\mathcal{S}(G) = \left\{ p \,:\, \min_m R_m(p; G) > 0.75 \right\}.
-\label{eq:central}
-\end{equation}}%
-\tq{Requiring all three prevents a peripheral paper from counting as central because of a single chance bridge, which can raise its betweenness rank from the bottom to the top of the network. A paper belongs to one year and does not exist in the late-period network, so its position cannot be compared between two separate periods. We instead compare the early network $G_{\text{early}}$ with the full network $G_{\text{full}}$, which contains all 2,628 papers, and ask how the position of early papers changes once the late papers join. An early paper \textit{stays} central, \textit{enters} the central group, or \textit{leaves} it, and the retention rate is}
-{\color{rqthree}
-\begin{equation}
-\text{Ret} = \frac{|\mathcal{S}(G_{\text{early}}) \cap \mathcal{S}(G_{\text{full}})|}{|\mathcal{S}(G_{\text{early}})|}.
-\label{eq:retention}
-\end{equation}}
+\tq{\textit{Paper centrality.} Raw centrality scores are not comparable between networks of different size, so we use ranks. We rank all papers in a network by degree, weighted PageRank, and sampled betweenness (computed as in RQ2), and express each rank as a percentile between 0 (least central) and 1 (most central). We call a paper \textit{central} if it is in the top 25\% for all three metrics. Requiring all three prevents a peripheral paper from counting as central because of a single chance bridge, which can raise its betweenness rank from the bottom to the top of the network.}
 
-\tq{\textit{Keyword position.} Unlike papers, keywords recur across years, so we can compare the early network $G_{\text{early}}$ with a separate late network $G_{\text{late}}$. Keywords are not nodes in either layer; we therefore define the position of keyword $w$ as the mean position of the set of papers $V_w(G)$ that use it:}
+\tq{A paper belongs to one year and does not exist in the late-period network, so its position cannot be compared between two separate periods. We instead compare the early network $G_{\text{early}}$ with the full network $G_{\text{full}}$, which contains all 2,628 papers, and ask how the position of early papers changes once the late papers join. We count the early papers that stay central, enter the central group, or leave it, and report the percentage of early central papers that remain central in $G_{\text{full}}$.}
+
+\tq{\textit{Keyword position.} Unlike papers, keywords recur across years, so we can compare the early network $G_{\text{early}}$ with a separate late network $G_{\text{late}}$. Keywords are not nodes in either layer. We therefore define the position of a keyword $w$ as the average position of the $n_w$ papers that use it,}
 {\color{rqthree}
 \begin{equation}
-\begin{aligned}
-P(w; G) &= \frac{1}{|V_w(G)|} \sum_{p \in V_w(G)} \frac{1}{3} \sum_m R_m(p; G), \\
-\Delta P(w) &= P(w; G_{\text{late}}) - P(w; G_{\text{early}}).
-\end{aligned}
+P(w) = \frac{1}{n_w} \sum_{p \in w} \text{pos}(p),
 \label{eq:position}
 \end{equation}}%
-\tq{A positive $\Delta P(w)$ means that the papers using $w$ moved toward the center of the network. The measure describes where these papers sit; it does not measure the influence of the keyword. We include the 99 keywords that appear in at least five papers in both periods.}
+\tq{where $\text{pos}(p)$ is the mean of the three percentile ranks of paper $p$. The shift $\Delta P(w)$ is the position in $G_{\text{late}}$ minus the position in $G_{\text{early}}$; a positive value means that the papers using $w$ moved toward the center of the network. The measure describes where these papers sit; it does not measure the influence of the keyword. We include the 99 keywords that appear in at least five papers in both periods.}
 
-\tq{\textit{Community tracking.} We detect weighted Louvain communities in $G_{\text{early}}$ and $G_{\text{full}}$ and follow the early papers from one partition to the other. For an early community $A$ and a full-network community $B$, let}
-{\color{rqthree}
-\begin{equation}
-f(A, B) = \frac{|A \cap B|}{|A|}
-\label{eq:flow}
-\end{equation}}%
-\tq{be the share of $A$ that ends up in $B$. Community $A$ \textit{continues} if one $B$ receives at least half of it, \textit{splits} if at least two communities each receive at least a quarter of it, and \textit{merges} if it continues into the same $B$ as another early community. A community can meet more than one of these conditions. We track only communities with at least 20 papers, a stricter limit than the two papers used for the yearly counts, since the movement of one or two papers would register as a split or a merge in smaller groups. We average the event rates over Louvain seeds 0--9. As a measure that does not depend on these thresholds, we also compute the NMI between the two partitions over all early papers.}
+\tq{\textit{Community tracking.} We detect weighted Louvain communities in $G_{\text{early}}$ and $G_{\text{full}}$ and check where the papers of each early community end up in the full network. An early community \textit{continues} if at least half of its papers are found in one full-network community, and \textit{splits} if at least two full-network communities each hold at least a quarter of them. Two or more early communities \textit{merge} if they continue into the same full-network community. A community can meet more than one of these conditions. We track only communities with at least 20 papers, a stricter limit than the two papers used for the yearly counts, since the movement of one or two papers would register as a split or a merge in smaller groups. We average the event rates over Louvain seeds 0--9. As a measure that does not depend on these thresholds, we also compute the NMI between the two partitions over all early papers.}
 
-\tq{Because early papers remain in $G_{\text{full}}$, a community cannot vanish in this design. We capture disappearance through the arrival of new papers instead. Late papers make up 47.5\% of the corpus, so a community whose late share falls clearly below this value is \textit{shrinking}, one clearly above it is \textit{growing}, and one with at least 75\% late papers would count as \textit{new}. We test each tracked community with a two-sided hypergeometric test and apply the Holm correction within each layer. These tests use the seed-42 partition, the same one as in RQ2, and we check whether the result holds under seeds 0--9.}
+\tq{Because early papers remain in $G_{\text{full}}$, a community cannot vanish in this design. We capture disappearance through the arrival of new papers instead. Late papers make up 47.5\% of the corpus, so a community whose late share falls clearly below this value is \textit{shrinking}, one clearly above it is \textit{growing}, and one with at least 75\% late papers would count as \textit{new}. A hypergeometric test checks whether the number of late papers in a community could arise by chance if papers were assigned to communities regardless of their period. Because we test many communities, some would look significant by chance alone; the Holm correction, applied within each layer, makes the threshold stricter to account for this. These tests use the seed-42 partition, the same one as in RQ2, and we check whether the result holds under seeds 0--9.}
 
-\tq{\textit{Topic shares.} To see which topics are studied more or less often, we compute the fraction of papers that carry each keyword in each period. We include the 326 keywords that appear in at least five papers in at least one period, so that topics absent from the early period are kept, and test each change with Fisher's exact test under the Holm correction. This is a result about frequency, and we keep it separate from the structural results: a topic can be studied more often without its papers becoming more central.}
+\tq{\textit{Topic shares.} To see which topics are studied more or less often, we compute the fraction of papers that carry each keyword in each period. We include the 326 keywords that appear in at least five papers in at least one period, so that topics absent from the early period are kept, and use Fisher's exact test to check whether the difference between the two periods could arise by chance, again with the Holm correction for the number of keywords. This is a result about frequency, and we keep it separate from the structural results: a topic can be studied more often without its papers becoming more central.}
 
 \tq{\textit{Controls for time order.} Adding 1,248 papers to a network changes its central papers and communities even if the topics stay the same. The \textit{random-start control} measures this effect. We replace the early period with 1,380 papers drawn at random from all seven years, build the network, and compare it with the same full network $G_{\text{full}}$. The number of added papers is identical to the real comparison; only the time order is gone. For keyword positions, the \textit{period-shuffle control} assigns papers to the two periods at random while keeping the period sizes. Both controls use 20 runs (seeds 42--61), and we report $z$ as in RQ1. For individual keywords, we compare $|z|$ with the largest $|z|$ that any of the 99 keywords reaches in any shuffled run, which guards against picking out chance extremes. An observed value within the control range means that we cannot attribute the change to time. It does not prove that time has no effect.}
 
@@ -425,7 +401,7 @@ Year & Papers & $\langle k \rangle$ & LCC (\%) & $\langle k \rangle$ & $\bar{C}$
 Measure & Observed & Control & $z$ \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{Keyword layer ($G_{\text{kw}}$)}} \\
-Central papers retained, $\text{Ret}$ (\%) & 84.6 & $86.3 \pm 3.0$ & $-0.58$ \\
+Central papers retained (\%) & 84.6 & $86.3 \pm 3.0$ & $-0.58$ \\
 Keyword shift, mean $|\Delta P|$ & 0.078 & $0.071 \pm 0.007$ & $+1.08$ \\
 Communities continued (\%) & 75.7 & $69.4 \pm 6.7$ & $+0.93$ \\
 Communities split (\%) & 18.2 & $25.3 \pm 6.1$ & $-1.15$ \\
@@ -433,7 +409,7 @@ Communities merged (\%) & 13.8 & $13.4 \pm 6.3$ & $+0.07$ \\
 Partition agreement (NMI) & 0.589 & $0.553 \pm 0.014$ & $+2.48$ \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{Semantic layer ($G_{\text{sem}}$)}} \\
-Central papers retained, $\text{Ret}$ (\%) & 71.1 & $63.1 \pm 4.4$ & $+1.82$ \\
+Central papers retained (\%) & 71.1 & $63.1 \pm 4.4$ & $+1.82$ \\
 Keyword shift, mean $|\Delta P|$ & 0.098 & $0.088 \pm 0.007$ & $+1.40$ \\
 Communities continued (\%) & 89.3 & $91.1 \pm 3.3$ & $-0.53$ \\
 Communities split (\%) & 20.9 & $19.1 \pm 5.4$ & $+0.33$ \\
@@ -519,7 +495,7 @@ Turkish NLP, LLMs & $G_{\text{sem}}$ & 109 & 130 & 54.4 & 1.32 & 0.357 \\
 
 \nw{\textit{RQ2.} The two layers recover largely the same research tracks, with seven of the eight largest communities aligned, but agree only partially on edges (overlap coefficient 0.3163), communities (NMI $= 0.3030$), and central papers, sharing no paper in any top-5 centrality list. Keywords group papers more by shared method and reward generic method terms in centrality, whereas embeddings group papers more by application and spread centrality across topics. The two representations therefore capture complementary views of the same research landscape.}
 
-\tq{\textit{RQ3.} The structure of both layers largely persists from 2020--2023 to 2024--2026. Once edition size is controlled, yearly clustering, modularity, and community counts show no steady trend. Changes in central papers ($\text{Ret} = 84.6\%$ and $71.1\%$), in keyword positions, and in community splits and mergers stay within the range of controls without time order. The weight of topics does change: the wireless communications community shrinks in both layers (to 0.66 and 0.49 times its early share), while large language models, vision transformers, retrieval-augmented generation, and vision-language models rise significantly. New topics mostly entered SIU through existing communities.}
+\tq{\textit{RQ3.} The structure of both layers largely persists from 2020--2023 to 2024--2026. Once edition size is controlled, yearly clustering, modularity, and community counts show no steady trend. Changes in central papers (84.6\% and 71.1\% of them remain central), in keyword positions, and in community splits and mergers stay within the range of controls without time order. The weight of topics does change: the wireless communications community shrinks in both layers (to 0.66 and 0.49 times its early share), while large language models, vision transformers, retrieval-augmented generation, and vision-language models rise significantly. New topics mostly entered SIU through existing communities.}
 
 \subsection{\nw{Limitations and Future Work}}
 \fx{Three constraints bound these findings:}{Several constraints bound these findings.} OpenAlex keyphrases act as a proxy for IEEE author keywords, 13 papers lack abstracts and rely on titles alone, and dense embeddings were computed on CPU using a 512-token window. \nw{The semantic layer depends on the choice of $k = 10$, although clustering and modularity change gradually across $k \in \{5, 10, 15, 20\}$ (Table~\ref{tab:knn}). Betweenness is estimated from 400 sampled sources, and $\sigma$ is computed against Erd\H{o}s--R\'enyi graphs only. Communities were matched across layers manually by their top keywords.}
