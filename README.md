@@ -1,39 +1,67 @@
 # SIU Graph Atlas
 
-Two aligned paper networks for 2,628 papers from the IEEE SIU conference
-(Signal Processing and Communications Applications, 2020-2026). The keyword
-layer links papers that share normalized keywords, weighted by Jaccard index.
-The semantic layer links each paper to its symmetric k-nearest neighbours in
-`google/embeddinggemma-2` embedding space (k = 10, cosine similarity).
+Two aligned, weighted paper networks for 2,628 papers from the IEEE SIU
+conference (Signal Processing and Communications Applications, 2020-2026). The
+keyword layer (`G_kw`) links papers that share synonym-cleaned keywords,
+weighted by Jaccard index. The semantic layer (`G_sem`) links each paper to its
+symmetric k-nearest neighbors in `google/embeddinggemma-2` embedding space
+(`k = 10`, cosine similarity).
 
-The project compares the two layers on topology, null-model deviation,
-community structure, cross-layer agreement, and topical change over time.
+The project compares both layers on global and weighted topology, null-model
+deviation, community and topic structure, centrality and functional roles,
+multiplex versatility, and controlled temporal change across 2020-2026.
 
 Not affiliated with SIU or IEEE.
 
 ## Key results
 
-| Metric | Keyword | Semantic |
+| Metric | Keyword (`G_kw`) | Semantic (`G_sem`) |
 |---|---:|---:|
 | Nodes | 2,628 | 2,628 |
-| Edges | 61,575 | 19,692 |
-| Average degree | 46.86 | 14.99 |
-| Transitivity | 0.5189 | 0.3081 |
-| Average local clustering | 0.5144 | 0.3507 |
+| Edges | 62,371 | 19,692 |
+| Average degree | 47.47 | 14.99 |
+| Transitivity | 0.5177 | 0.3081 |
+| Average local clustering | 0.5166 | 0.3507 |
+| Unweighted LCC path length | 2.94 | 4.54 |
+| Weighted LCC path length (`d = 1/w`) | 34.25 | 5.12 |
 | Largest component | 97.95% | 100.00% |
-| Weighted Louvain Q (mean, 10 seeds) | 0.5766 | 0.7546 |
-| Weighted communities (mean, 10 seeds) | 64.9 ± 0.9 | 15.2 ± 0.8 |
-| Clustering z vs. configuration null | 482.0 | 1,097.9 |
+| Degree assortativity | +0.4008 | +0.0117 |
+| Weighted Louvain Q (mean, 10 seeds) | 0.5754 ± 0.0016 | 0.7546 ± 0.0024 |
+| Weighted communities (mean, 10 seeds) | 64.4 ± 0.8 | 15.2 ± 0.8 |
+| Small-world quotient (`sigma` vs. ER) | 23.3 | 43.6 |
+| Clustering `z` vs. configuration null | 468.5 | 1,453.7 |
 
-- Corpus: 2,630 OpenAlex records; 2 normalized-title duplicates removed; N =
-  2,628 papers. 13 records lack an abstract and use the title text only.
-- Null models: 20 Erdos-Renyi and 20 degree-preserving configuration graphs per
-  layer. Semantic degree assortativity is the one metric close to its null
-  (z = 1.9); all clustering, path-length, and modularity scores are far above it.
-- Cross-layer: edge Jaccard 0.0830, overlap coefficient 0.3163, community NMI
-  0.3030, ARI 0.1894. Keyword and semantic structure are complementary.
-- Topic shift, 2020-2022 to 2024-2026 (paper share): large language models
-  +4.73 pp, vision transformers +1.92 pp, 6G +1.51 pp; CNNs -2.63 pp, 5G -1.45 pp.
+- **Corpus and cleaning**: 2,630 OpenAlex conference-paper records; 2
+  normalized-title duplicates removed (`N = 2,628`). 13 records lack an
+  abstract and use title text only. Keyword cleaning merges 7 exact acronym
+  pairs and drops the geographic tag `turkey`, leaving 10,097 unique keywords
+  (mean 7.05 per paper).
+- **Null models (RQ1)**: 50 Erdos-Renyi and 50 degree-preserving configuration
+  graphs (`2M` swaps) per layer. Both layers show strong small-world clustering
+  and community modularity (`z > 88`) without scale-free power-law degree tails.
+  Semantic degree assortativity is the sole metric near its null (`z = 2.0`),
+  while keyword assortativity is strongly positive (`z = 103.6`).
+- **Cross-layer and multilayer structure (RQ2)**: 6,244 shared edges (Jaccard
+  `0.0824`, overlap coefficient `0.3171`), community NMI `0.2890`, ARI `0.1752`,
+  and zero shared top-5 central papers. `G_kw` has 10 non-trivial communities
+  (`>= 20` papers), 52 isolates, 79 articulation points, and 27 connector hubs
+  vs. 8 provincial hubs. `G_sem` forms 15 coherent c-TF-IDF research tracks
+  (100% coverage), 0 articulation points, and 81 provincial hubs vs. 2 connector
+  hubs. Multiplex PageRank versatility (`omega = 1.0`) bridges single-layer
+  PageRank disagreement (`rho = +0.2483`) with `rho = 0.731` (`G_kw`) and
+  `rho = 0.790` (`G_sem`).
+- **Temporal change, 2020-2023 vs. 2024-2026 (RQ3)**: Controlling for edition
+  size (`N = 259`, 50 subsamples) and testing against 50-run controls without
+  time order shows stable yearly structure, central-paper retention, overall
+  keyword mobility, and community persistence. Topic shares shift clearly: four
+  cleaned keywords rise significantly after Holm correction (large language
+  models `+4.73 pp`, vision transformer `+1.56 pp`, retrieval-augmented
+  generation `+1.44 pp`, vision-language models `+1.12 pp`), while wireless and
+  optical communications contracts significantly across both layers (`-5.18 pp`
+  in semantic Track #6; radar/EW `+3.06 pp`, Turkish NLP/LLMs `+2.52 pp`,
+  medical segmentation `+2.30 pp`). Dense embeddings also show a corpus-wide
+  2025-2026 centroid drift (`2.8x` jump in 2025, aligned across all 12 largest
+  tracks) matching rising academic writing markers.
 
 ## Data
 
@@ -50,34 +78,49 @@ Not affiliated with SIU or IEEE.
 |---|---|
 | `data/siu_papers_2020_2026.csv` | OpenAlex corpus snapshot, 2,630 records |
 | `src/collect_siu.py` | OpenAlex collector that rebuilds the CSV |
-| `src/corpus.py` | Load, normalize, and deduplicate the corpus |
+| `src/corpus.py` | Load, normalize, clean keywords, and deduplicate the corpus |
 | `src/graphs.py` | Keyword Jaccard and semantic k-NN graph builders |
-| `src/analyze.py` | Topology, null models, communities, centrality, temporal |
-| `src/run_all.py` | Full pipeline; writes `results/` |
-| `src/export_viz_data.py` | Atlas layout export for the deck |
-| `src/build_presentation.py` | Deck generator |
-| `results/` | Verified metrics, `summary.md`, and `embedding_info.json` |
-| `report/main.tex`, `report/main.pdf` | IEEE two-column conference report |
+| `src/analyze.py` | Core topology, 50-run null models, communities, centrality |
+| `src/run_all.py` | Core pipeline; writes base `results/` files and `summary.md` |
+| `src/extended_analyze.py`, `src/run_extended.py` | Weighted, spectral, role, multilayer, c-TF-IDF, and drift analyses (`results/extended_metrics.json`) |
+| `src/temporal_yearly.py`, `src/temporal_centrality.py`, `src/temporal_communities.py`, `src/temporal_keywords.py` | Unified 50-run controlled temporal analyses (`results/temporal_*.json`) |
+| `src/make_figures.py` | Generates publication figures in `report/figures/` |
+| `src/build_notebook.py` | Builds the pre-executed walkthrough notebook |
+| `src/export_viz_data.py`, `src/build_presentation.py` | Atlas layout export and interactive deck generator |
+| `results/` | Verified JSON metrics, `summary.md`, `embedding_info.json`, and cached `embeddinggemma2.npy` |
+| `report/main.tex`, `report/main.pdf`, `report/figures/` | 13-page IEEE two-column conference report and figures |
+| `notebooks/siu_network_walkthrough.ipynb` | Pre-executed interactive walkthrough notebook |
 | `presentation/index.html` | Self-contained interactive 16:9 deck |
 
 ## Run the pipeline
 
 ```sh
 python src/run_all.py
+python src/run_extended.py
+python src/temporal_yearly.py
+python src/temporal_centrality.py
+python src/temporal_communities.py
+python src/temporal_keywords.py
+python src/make_figures.py
 ```
 
-The script rebuilds both layers and writes the JSON metrics and `summary.md` to
-`results/`. It needs Python 3 with `networkx`, `numpy`, `scipy`, and
-`scikit-learn`, plus the cached embedding matrix `results/embeddinggemma2.npy`
-(2,628 x 768, float32, L2-normalized). The matrix is git-ignored because of its
-7.8 MB size; `results/embedding_info.json` records the model and encoding
-settings used to build it. The recorded analysis run took 49.0 s; encoding the
-2,628 documents on CPU took 1,143.9 s.
+`src/run_all.py` rebuilds both layers and writes the core JSON metrics and
+`summary.md` to `results/` (recorded runtime: `204.5 s` with 50 null runs). The
+extended and temporal scripts produce `results/extended_metrics.json` and
+`results/temporal_{yearly,centrality,communities,keywords}.json`.
 
-## Report and presentation
+The scripts require Python 3 with `networkx`, `numpy`, `scipy`, `scikit-learn`,
+and `matplotlib` (for `make_figures.py`). The cached embedding matrix
+`results/embeddinggemma2.npy` (`2,628 x 768`, `float32`, L2-normalized) is
+tracked in the repository; `results/embedding_info.json` records the model and
+encoding settings used to build it (CPU encoding took `1,143.9 s`).
 
-- `report/main.pdf` is the two-page IEEE two-column report; the LaTeX source is
-  `report/main.tex`.
+## Report, notebook, and presentation
+
+- `report/main.pdf` is the 13-page IEEE two-column conference report (5 figures,
+  8 tables); the LaTeX source is `report/main.tex`.
+- `notebooks/siu_network_walkthrough.ipynb` walks through the full pipeline with
+  pre-executed outputs.
 - Open `presentation/index.html` in a browser. The file embeds its own 2D
   layouts and a 3,500-edge backbone per layer, so it runs from `file://` with no
   server and no network access.
