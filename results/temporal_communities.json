@@ -1,0 +1,1234 @@
+{
+  "parameters": {
+    "early_years": [
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "early_papers": 1380,
+    "full_papers": 2628,
+    "semantic_k": 10,
+    "min_community_size": 20,
+    "continue_share": 0.5,
+    "split_share": 0.25,
+    "new_share": 0.75,
+    "structure": "shares of tracked early communities, mean over Louvain seeds 0-9; events can overlap",
+    "control": "random starting papers from all years, same size as the early period",
+    "control_runs": 20,
+    "control_seeds": "42-61",
+    "trend_test": "two-sided hypergeometric, Holm-corrected per layer, level 0.05"
+  },
+  "layers": {
+    "keyword": {
+      "coverage_seed42": {
+        "early_communities": 84,
+        "early_tracked": 11,
+        "early_papers_tracked": 1295,
+        "full_communities": 65,
+        "full_tracked": 11,
+        "full_papers_tracked": 2565
+      },
+      "structure": {
+        "tracked": {
+          "observed": 11.4,
+          "observed_seed_std": 0.966092,
+          "random_mean": 11.45,
+          "random_std": 0.629536,
+          "random_min": 9.9,
+          "random_max": 12.4,
+          "z": -0.079424
+        },
+        "continued": {
+          "observed": 0.756772,
+          "observed_seed_std": 0.118082,
+          "random_mean": 0.693995,
+          "random_std": 0.067435,
+          "random_min": 0.595688,
+          "random_max": 0.793998,
+          "z": 0.930926
+        },
+        "split": {
+          "observed": 0.182471,
+          "observed_seed_std": 0.102232,
+          "random_mean": 0.253151,
+          "random_std": 0.061354,
+          "random_min": 0.149138,
+          "random_max": 0.358081,
+          "z": -1.152008
+        },
+        "merged": {
+          "observed": 0.138415,
+          "observed_seed_std": 0.107942,
+          "random_mean": 0.13392,
+          "random_std": 0.063138,
+          "random_min": 0.0,
+          "random_max": 0.27331,
+          "z": 0.07119
+        },
+        "nmi": {
+          "observed": 0.588637,
+          "observed_seed_std": 0.02207,
+          "random_mean": 0.553118,
+          "random_std": 0.014336,
+          "random_min": 0.527383,
+          "random_max": 0.581501,
+          "z": 2.477633
+        }
+      },
+      "transitions_seed42": [
+        {
+          "early_community": 0,
+          "top_keywords": [
+            "bit error rate",
+            "non-orthogonal multiple access",
+            "visible light communication",
+            "energy efficiency",
+            "outage probability"
+          ],
+          "size": 203,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 4,
+              "share": 0.6995
+            },
+            {
+              "community": 3,
+              "share": 0.1281
+            }
+          ]
+        },
+        {
+          "early_community": 1,
+          "top_keywords": [
+            "support vector machine",
+            "artificial neural networks",
+            "k-nearest neighbors",
+            "feature selection",
+            "feature extraction"
+          ],
+          "size": 184,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 0,
+              "share": 0.8804
+            }
+          ]
+        },
+        {
+          "early_community": 2,
+          "top_keywords": [
+            "transfer learning",
+            "generative adversarial networks",
+            "u-net",
+            "semantic segmentation",
+            "deep reinforcement learning"
+          ],
+          "size": 151,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 1,
+              "share": 0.7152
+            },
+            {
+              "community": 5,
+              "share": 0.1457
+            }
+          ]
+        },
+        {
+          "early_community": 3,
+          "top_keywords": [
+            "turkish language",
+            "bert",
+            "word embeddings",
+            "text classification",
+            "twitter"
+          ],
+          "size": 114,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 2,
+              "share": 0.8333
+            }
+          ]
+        },
+        {
+          "early_community": 4,
+          "top_keywords": [
+            "anomaly detection",
+            "autoencoder",
+            "algorithm comparison",
+            "k-means clustering",
+            "electronic warfare"
+          ],
+          "size": 114,
+          "continued": false,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 3,
+              "share": 0.3421
+            },
+            {
+              "community": 10,
+              "share": 0.1842
+            },
+            {
+              "community": 5,
+              "share": 0.114
+            }
+          ]
+        },
+        {
+          "early_community": 5,
+          "top_keywords": [
+            "object detection",
+            "deep learning",
+            "faster r-cnn",
+            "autonomous vehicles",
+            "reinforcement learning"
+          ],
+          "size": 103,
+          "continued": true,
+          "split": true,
+          "merged": false,
+          "targets": [
+            {
+              "community": 7,
+              "share": 0.5243
+            },
+            {
+              "community": 5,
+              "share": 0.3689
+            }
+          ]
+        },
+        {
+          "early_community": 6,
+          "top_keywords": [
+            "convolutional neural networks",
+            "computer-aided diagnosis",
+            "image classification",
+            "support vector machine",
+            "feature extraction"
+          ],
+          "size": 101,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 8,
+              "share": 0.8515
+            }
+          ]
+        },
+        {
+          "early_community": 7,
+          "top_keywords": [
+            "dimensionality reduction",
+            "direction of arrival estimation",
+            "computational efficiency",
+            "frequency estimation",
+            "compressed sensing"
+          ],
+          "size": 95,
+          "continued": false,
+          "split": true,
+          "merged": false,
+          "targets": [
+            {
+              "community": 1,
+              "share": 0.2737
+            },
+            {
+              "community": 10,
+              "share": 0.2526
+            },
+            {
+              "community": 9,
+              "share": 0.2421
+            }
+          ]
+        },
+        {
+          "early_community": 8,
+          "top_keywords": [
+            "5g",
+            "antenna gain",
+            "machine learning",
+            "wideband antenna",
+            "channel estimation"
+          ],
+          "size": 89,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 6,
+              "share": 0.809
+            }
+          ]
+        },
+        {
+          "early_community": 9,
+          "top_keywords": [
+            "fpga implementation",
+            "embedded systems",
+            "clock synchronization",
+            "cloud computing",
+            "fast fourier transform"
+          ],
+          "size": 83,
+          "continued": false,
+          "split": true,
+          "merged": false,
+          "targets": [
+            {
+              "community": 3,
+              "share": 0.4819
+            },
+            {
+              "community": 5,
+              "share": 0.253
+            },
+            {
+              "community": 9,
+              "share": 0.1084
+            }
+          ]
+        },
+        {
+          "early_community": 10,
+          "top_keywords": [
+            "lstm",
+            "recurrent neural networks",
+            "federated learning",
+            "deep neural network",
+            "time series forecasting"
+          ],
+          "size": 58,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 9,
+              "share": 0.6897
+            },
+            {
+              "community": 3,
+              "share": 0.1552
+            }
+          ]
+        }
+      ],
+      "trends_seed42": {
+        "expected_late_share": 0.4749,
+        "communities": [
+          {
+            "community": 0,
+            "top_keywords": [
+              "support vector machine",
+              "random forest",
+              "artificial neural networks",
+              "feature selection",
+              "k-nearest neighbors"
+            ],
+            "size": 383,
+            "papers_early": 191,
+            "papers_late": 192,
+            "late_share": 0.5013,
+            "share_ratio": 1.1116,
+            "p": 0.28695914070173023,
+            "late_share_seeds_min": 0.4891,
+            "late_share_seeds_max": 0.5305,
+            "mean_seed_overlap": 0.8448,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 1,
+            "top_keywords": [
+              "transfer learning",
+              "u-net",
+              "class imbalance",
+              "generative adversarial networks",
+              "data augmentation"
+            ],
+            "size": 363,
+            "papers_early": 165,
+            "papers_late": 198,
+            "late_share": 0.5455,
+            "share_ratio": 1.3269,
+            "p": 0.004481064608610955,
+            "late_share_seeds_min": 0.4365,
+            "late_share_seeds_max": 0.565,
+            "mean_seed_overlap": 0.3823,
+            "p_holm": 0.04032958147749859,
+            "trend": "growing"
+          },
+          {
+            "community": 2,
+            "top_keywords": [
+              "turkish language",
+              "large language models",
+              "bert",
+              "fine-tuning",
+              "transformer models"
+            ],
+            "size": 273,
+            "papers_early": 114,
+            "papers_late": 159,
+            "late_share": 0.5824,
+            "share_ratio": 1.5423,
+            "p": 0.0002196836192664078,
+            "late_share_seeds_min": 0.5858,
+            "late_share_seeds_max": 0.6023,
+            "mean_seed_overlap": 0.8797,
+            "p_holm": 0.0024165198119304857,
+            "trend": "growing"
+          },
+          {
+            "community": 3,
+            "top_keywords": [
+              "anomaly detection",
+              "fpga implementation",
+              "internet of things",
+              "energy efficiency",
+              "federated learning"
+            ],
+            "size": 268,
+            "papers_early": 155,
+            "papers_late": 113,
+            "late_share": 0.4216,
+            "share_ratio": 0.8061,
+            "p": 0.0750374888108424,
+            "late_share_seeds_min": 0.4248,
+            "late_share_seeds_max": 0.4876,
+            "mean_seed_overlap": 0.3194,
+            "p_holm": 0.5252624216758969,
+            "trend": "as expected"
+          },
+          {
+            "community": 4,
+            "top_keywords": [
+              "bit error rate",
+              "visible light communication",
+              "reconfigurable intelligent surface",
+              "non-orthogonal multiple access",
+              "rayleigh fading"
+            ],
+            "size": 256,
+            "papers_early": 160,
+            "papers_late": 96,
+            "late_share": 0.375,
+            "share_ratio": 0.6635,
+            "p": 0.0008979877311726692,
+            "late_share_seeds_min": 0.3617,
+            "late_share_seeds_max": 0.4152,
+            "mean_seed_overlap": 0.6012,
+            "p_holm": 0.008979877311726692,
+            "trend": "fading"
+          },
+          {
+            "community": 5,
+            "top_keywords": [
+              "deep reinforcement learning",
+              "reinforcement learning",
+              "vision-language models",
+              "k-means clustering",
+              "clustering"
+            ],
+            "size": 224,
+            "papers_early": 116,
+            "papers_late": 108,
+            "late_share": 0.4821,
+            "share_ratio": 1.0295,
+            "p": 0.8741715436782485,
+            "late_share_seeds_min": 0.486,
+            "late_share_seeds_max": 0.5285,
+            "mean_seed_overlap": 0.4342,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 6,
+            "top_keywords": [
+              "5g",
+              "microstrip patch antenna",
+              "turkey",
+              "antenna gain",
+              "x-band"
+            ],
+            "size": 201,
+            "papers_early": 108,
+            "papers_late": 93,
+            "late_share": 0.4627,
+            "share_ratio": 0.9522,
+            "p": 0.7749855395875671,
+            "late_share_seeds_min": 0.3929,
+            "late_share_seeds_max": 0.5,
+            "mean_seed_overlap": 0.3406,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 7,
+            "top_keywords": [
+              "object detection",
+              "deep learning",
+              "unmanned aerial vehicles",
+              "kalman filter",
+              "faster r-cnn"
+            ],
+            "size": 191,
+            "papers_early": 100,
+            "papers_late": 91,
+            "late_share": 0.4764,
+            "share_ratio": 1.0063,
+            "p": 1.0,
+            "late_share_seeds_min": 0.4711,
+            "late_share_seeds_max": 0.5252,
+            "mean_seed_overlap": 0.5038,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 8,
+            "top_keywords": [
+              "convolutional neural networks",
+              "computer-aided diagnosis",
+              "transfer learning",
+              "resnet50",
+              "feature extraction"
+            ],
+            "size": 146,
+            "papers_early": 89,
+            "papers_late": 57,
+            "late_share": 0.3904,
+            "share_ratio": 0.7082,
+            "p": 0.04285001827491066,
+            "late_share_seeds_min": 0.3669,
+            "late_share_seeds_max": 0.4457,
+            "mean_seed_overlap": 0.9356,
+            "p_holm": 0.3428001461992853,
+            "trend": "as expected"
+          },
+          {
+            "community": 9,
+            "top_keywords": [
+              "lstm",
+              "recurrent neural networks",
+              "deep neural network",
+              "long short-term memory",
+              "time series forecasting"
+            ],
+            "size": 143,
+            "papers_early": 82,
+            "papers_late": 61,
+            "late_share": 0.4266,
+            "share_ratio": 0.8226,
+            "p": 0.26957339378551093,
+            "late_share_seeds_min": 0.3694,
+            "late_share_seeds_max": 0.4873,
+            "mean_seed_overlap": 0.6965,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 10,
+            "top_keywords": [
+              "software-defined radio",
+              "electronic warfare",
+              "computational complexity",
+              "computational complexity reduction",
+              "direction of arrival estimation"
+            ],
+            "size": 117,
+            "papers_early": 58,
+            "papers_late": 59,
+            "late_share": 0.5043,
+            "share_ratio": 1.1248,
+            "p": 0.5773454751880724,
+            "late_share_seeds_min": 0.4444,
+            "late_share_seeds_max": 0.4834,
+            "mean_seed_overlap": 0.2737,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          }
+        ]
+      }
+    },
+    "semantic": {
+      "coverage_seed42": {
+        "early_communities": 12,
+        "early_tracked": 12,
+        "early_papers_tracked": 1380,
+        "full_communities": 15,
+        "full_tracked": 15,
+        "full_papers_tracked": 2628
+      },
+      "structure": {
+        "tracked": {
+          "observed": 12.5,
+          "observed_seed_std": 0.849837,
+          "random_mean": 12.47,
+          "random_std": 0.51616,
+          "random_min": 11.4,
+          "random_max": 13.2,
+          "z": 0.058122
+        },
+        "continued": {
+          "observed": 0.893382,
+          "observed_seed_std": 0.112009,
+          "random_mean": 0.910877,
+          "random_std": 0.033173,
+          "random_min": 0.845828,
+          "random_max": 0.960897,
+          "z": -0.527394
+        },
+        "split": {
+          "observed": 0.208841,
+          "observed_seed_std": 0.088563,
+          "random_mean": 0.19133,
+          "random_std": 0.053575,
+          "random_min": 0.117674,
+          "random_max": 0.314557,
+          "z": 0.326858
+        },
+        "merged": {
+          "observed": 0.075824,
+          "observed_seed_std": 0.107975,
+          "random_mean": 0.051168,
+          "random_std": 0.042102,
+          "random_min": 0.0,
+          "random_max": 0.120879,
+          "z": 0.585632
+        },
+        "nmi": {
+          "observed": 0.715483,
+          "observed_seed_std": 0.022809,
+          "random_mean": 0.726007,
+          "random_std": 0.011893,
+          "random_min": 0.705455,
+          "random_max": 0.747813,
+          "z": -0.884844
+        }
+      },
+      "transitions_seed42": [
+        {
+          "early_community": 0,
+          "top_keywords": [
+            "convolutional neural networks",
+            "object detection",
+            "semantic segmentation",
+            "transfer learning",
+            "u-net"
+          ],
+          "size": 279,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 0,
+              "share": 0.6165
+            },
+            {
+              "community": 12,
+              "share": 0.2151
+            },
+            {
+              "community": 3,
+              "share": 0.129
+            }
+          ]
+        },
+        {
+          "early_community": 1,
+          "top_keywords": [
+            "bit error rate",
+            "visible light communication",
+            "non-orthogonal multiple access",
+            "rayleigh fading",
+            "outage probability"
+          ],
+          "size": 137,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 5,
+              "share": 0.8759
+            }
+          ]
+        },
+        {
+          "early_community": 2,
+          "top_keywords": [
+            "turkish language",
+            "bert",
+            "word embeddings",
+            "text classification",
+            "twitter"
+          ],
+          "size": 125,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 2,
+              "share": 0.832
+            },
+            {
+              "community": 13,
+              "share": 0.128
+            }
+          ]
+        },
+        {
+          "early_community": 3,
+          "top_keywords": [
+            "wireless sensor networks",
+            "5g",
+            "unmanned aerial vehicles",
+            "energy efficiency",
+            "federated learning"
+          ],
+          "size": 122,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 6,
+              "share": 0.7459
+            },
+            {
+              "community": 5,
+              "share": 0.1066
+            }
+          ]
+        },
+        {
+          "early_community": 4,
+          "top_keywords": [
+            "convolutional neural networks",
+            "support vector machine",
+            "transfer learning",
+            "computer-aided diagnosis",
+            "generative adversarial networks"
+          ],
+          "size": 117,
+          "continued": true,
+          "split": true,
+          "merged": false,
+          "targets": [
+            {
+              "community": 3,
+              "share": 0.5299
+            },
+            {
+              "community": 9,
+              "share": 0.2906
+            },
+            {
+              "community": 13,
+              "share": 0.1624
+            }
+          ]
+        },
+        {
+          "early_community": 5,
+          "top_keywords": [
+            "brain-computer interface",
+            "feature extraction",
+            "eeg",
+            "support vector machine",
+            "eeg classification"
+          ],
+          "size": 102,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 10,
+              "share": 0.6176
+            },
+            {
+              "community": 9,
+              "share": 0.2255
+            }
+          ]
+        },
+        {
+          "early_community": 6,
+          "top_keywords": [
+            "autonomous vehicles",
+            "deep reinforcement learning",
+            "unmanned aerial vehicles",
+            "anomaly detection",
+            "continuous action spaces"
+          ],
+          "size": 101,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 7,
+              "share": 0.6436
+            },
+            {
+              "community": 1,
+              "share": 0.1386
+            }
+          ]
+        },
+        {
+          "early_community": 7,
+          "top_keywords": [
+            "convolutional neural networks",
+            "direction of arrival estimation",
+            "electronic warfare",
+            "frequency estimation",
+            "time-frequency analysis"
+          ],
+          "size": 98,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 1,
+              "share": 0.8571
+            },
+            {
+              "community": 4,
+              "share": 0.1122
+            }
+          ]
+        },
+        {
+          "early_community": 8,
+          "top_keywords": [
+            "antenna gain",
+            "5g",
+            "wideband antenna",
+            "antenna miniaturization",
+            "circular polarization"
+          ],
+          "size": 93,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 8,
+              "share": 0.9032
+            }
+          ]
+        },
+        {
+          "early_community": 9,
+          "top_keywords": [
+            "fpga implementation",
+            "ddos attack detection",
+            "fpga",
+            "internet of things",
+            "intrusion detection"
+          ],
+          "size": 86,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 11,
+              "share": 0.7674
+            }
+          ]
+        },
+        {
+          "early_community": 10,
+          "top_keywords": [
+            "lstm",
+            "time series forecasting",
+            "decision tree",
+            "feature selection",
+            "long short-term memory"
+          ],
+          "size": 78,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 4,
+              "share": 0.8718
+            }
+          ]
+        },
+        {
+          "early_community": 11,
+          "top_keywords": [
+            "convolutional neural networks",
+            "mel-frequency cepstral coefficients",
+            "sign language",
+            "artificial neural networks",
+            "feature selection"
+          ],
+          "size": 42,
+          "continued": true,
+          "split": false,
+          "merged": false,
+          "targets": [
+            {
+              "community": 14,
+              "share": 0.881
+            }
+          ]
+        }
+      ],
+      "trends_seed42": {
+        "expected_late_share": 0.4749,
+        "communities": [
+          {
+            "community": 0,
+            "top_keywords": [
+              "object detection",
+              "convolutional neural networks",
+              "transfer learning",
+              "semantic segmentation",
+              "image classification"
+            ],
+            "size": 350,
+            "papers_early": 194,
+            "papers_late": 156,
+            "late_share": 0.4457,
+            "share_ratio": 0.8892,
+            "p": 0.26417544617554634,
+            "late_share_seeds_min": 0.4275,
+            "late_share_seeds_max": 0.4615,
+            "mean_seed_overlap": 0.7411,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 1,
+            "top_keywords": [
+              "reconfigurable intelligent surface",
+              "electronic warfare",
+              "software-defined radio",
+              "convolutional neural networks",
+              "direction of arrival estimation"
+            ],
+            "size": 282,
+            "papers_early": 128,
+            "papers_late": 154,
+            "late_share": 0.5461,
+            "share_ratio": 1.3304,
+            "p": 0.013501514033703033,
+            "late_share_seeds_min": 0.388,
+            "late_share_seeds_max": 0.5522,
+            "mean_seed_overlap": 0.619,
+            "p_holm": 0.17551968243813942,
+            "trend": "as expected"
+          },
+          {
+            "community": 2,
+            "top_keywords": [
+              "turkish language",
+              "large language models",
+              "bert",
+              "text classification",
+              "sentiment analysis"
+            ],
+            "size": 239,
+            "papers_early": 109,
+            "papers_late": 130,
+            "late_share": 0.5439,
+            "share_ratio": 1.3188,
+            "p": 0.029787652043762953,
+            "late_share_seeds_min": 0.5263,
+            "late_share_seeds_max": 0.5436,
+            "mean_seed_overlap": 0.9422,
+            "p_holm": 0.35745182452515545,
+            "trend": "as expected"
+          },
+          {
+            "community": 3,
+            "top_keywords": [
+              "convolutional neural networks",
+              "u-net",
+              "transfer learning",
+              "vision transformer",
+              "computer-aided diagnosis"
+            ],
+            "size": 221,
+            "papers_early": 101,
+            "papers_late": 120,
+            "late_share": 0.543,
+            "share_ratio": 1.3138,
+            "p": 0.04066542769601636,
+            "late_share_seeds_min": 0.5342,
+            "late_share_seeds_max": 0.5508,
+            "mean_seed_overlap": 0.9586,
+            "p_holm": 0.44731970465618,
+            "trend": "as expected"
+          },
+          {
+            "community": 4,
+            "top_keywords": [
+              "xgboost",
+              "lstm",
+              "random forest",
+              "time series forecasting",
+              "predictive maintenance"
+            ],
+            "size": 211,
+            "papers_early": 101,
+            "papers_late": 110,
+            "late_share": 0.5213,
+            "share_ratio": 1.2043,
+            "p": 0.1814471769381833,
+            "late_share_seeds_min": 0.5192,
+            "late_share_seeds_max": 0.5643,
+            "mean_seed_overlap": 0.8063,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 5,
+            "top_keywords": [
+              "bit error rate",
+              "visible light communication",
+              "non-orthogonal multiple access",
+              "rayleigh fading",
+              "outage probability"
+            ],
+            "size": 200,
+            "papers_early": 139,
+            "papers_late": 61,
+            "late_share": 0.305,
+            "share_ratio": 0.4853,
+            "p": 5.707946811265514e-07,
+            "late_share_seeds_min": 0.3155,
+            "late_share_seeds_max": 0.3945,
+            "mean_seed_overlap": 0.7141,
+            "p_holm": 8.56192021689827e-06,
+            "trend": "fading"
+          },
+          {
+            "community": 6,
+            "top_keywords": [
+              "5g",
+              "wireless sensor networks",
+              "6g",
+              "unmanned aerial vehicles",
+              "energy efficiency"
+            ],
+            "size": 183,
+            "papers_early": 108,
+            "papers_late": 75,
+            "late_share": 0.4098,
+            "share_ratio": 0.7679,
+            "p": 0.07944007310353651,
+            "late_share_seeds_min": 0.3774,
+            "late_share_seeds_max": 0.4337,
+            "mean_seed_overlap": 0.7446,
+            "p_holm": 0.7944007310353651,
+            "trend": "as expected"
+          },
+          {
+            "community": 7,
+            "top_keywords": [
+              "deep reinforcement learning",
+              "autonomous vehicles",
+              "robotic manipulation",
+              "mobile robots",
+              "reinforcement learning"
+            ],
+            "size": 150,
+            "papers_early": 69,
+            "papers_late": 81,
+            "late_share": 0.54,
+            "share_ratio": 1.2981,
+            "p": 0.11882458356841866,
+            "late_share_seeds_min": 0.5154,
+            "late_share_seeds_max": 0.5636,
+            "mean_seed_overlap": 0.7683,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 8,
+            "top_keywords": [
+              "microstrip patch antenna",
+              "antenna gain",
+              "x-band",
+              "5g",
+              "wideband antenna"
+            ],
+            "size": 150,
+            "papers_early": 86,
+            "papers_late": 64,
+            "late_share": 0.4267,
+            "share_ratio": 0.8229,
+            "p": 0.25670713674296136,
+            "late_share_seeds_min": 0.4167,
+            "late_share_seeds_max": 0.4342,
+            "mean_seed_overlap": 0.9311,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 9,
+            "top_keywords": [
+              "support vector machine",
+              "feature selection",
+              "random forest",
+              "class imbalance",
+              "electrocardiogram"
+            ],
+            "size": 132,
+            "papers_early": 61,
+            "papers_late": 71,
+            "late_share": 0.5379,
+            "share_ratio": 1.287,
+            "p": 0.16236113492615586,
+            "late_share_seeds_min": 0.4932,
+            "late_share_seeds_max": 0.5385,
+            "mean_seed_overlap": 0.6348,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 10,
+            "top_keywords": [
+              "brain-computer interface",
+              "eeg",
+              "eeg signals",
+              "support vector machine",
+              "eeg classification"
+            ],
+            "size": 124,
+            "papers_early": 63,
+            "papers_late": 61,
+            "late_share": 0.4919,
+            "share_ratio": 1.0707,
+            "p": 0.7653305625463723,
+            "late_share_seeds_min": 0.479,
+            "late_share_seeds_max": 0.496,
+            "mean_seed_overlap": 0.9632,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 11,
+            "top_keywords": [
+              "fpga implementation",
+              "feature selection",
+              "risc-v",
+              "anomaly detection",
+              "fpga"
+            ],
+            "size": 122,
+            "papers_early": 78,
+            "papers_late": 44,
+            "late_share": 0.3607,
+            "share_ratio": 0.6238,
+            "p": 0.01205834391263637,
+            "late_share_seeds_min": 0.374,
+            "late_share_seeds_max": 0.4121,
+            "mean_seed_overlap": 0.8264,
+            "p_holm": 0.16881681477690919,
+            "trend": "as expected"
+          },
+          {
+            "community": 12,
+            "top_keywords": [
+              "semantic segmentation",
+              "satellite imagery",
+              "support vector machine",
+              "convolutional neural networks",
+              "transfer learning"
+            ],
+            "size": 111,
+            "papers_early": 62,
+            "papers_late": 49,
+            "late_share": 0.4414,
+            "share_ratio": 0.8739,
+            "p": 0.5334779679567564,
+            "late_share_seeds_min": 0.4337,
+            "late_share_seeds_max": 0.4615,
+            "mean_seed_overlap": 0.6879,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 13,
+            "top_keywords": [
+              "click-through rate prediction",
+              "federated learning",
+              "recommender systems",
+              "collaborative filtering",
+              "product recommendation"
+            ],
+            "size": 84,
+            "papers_early": 42,
+            "papers_late": 42,
+            "late_share": 0.5,
+            "share_ratio": 1.1058,
+            "p": 0.7198380715938348,
+            "late_share_seeds_min": 0.4146,
+            "late_share_seeds_max": 0.6286,
+            "mean_seed_overlap": 0.5076,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          },
+          {
+            "community": 14,
+            "top_keywords": [
+              "convolutional neural networks",
+              "mel-frequency cepstral coefficients",
+              "sign language",
+              "sign language recognition",
+              "speech emotion recognition"
+            ],
+            "size": 69,
+            "papers_early": 39,
+            "papers_late": 30,
+            "late_share": 0.4348,
+            "share_ratio": 0.8506,
+            "p": 0.5809093954273017,
+            "late_share_seeds_min": 0.4304,
+            "late_share_seeds_max": 0.4688,
+            "mean_seed_overlap": 0.8996,
+            "p_holm": 1.0,
+            "trend": "as expected"
+          }
+        ]
+      }
+    }
+  }
+}
