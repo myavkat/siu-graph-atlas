@@ -3,17 +3,36 @@ import { useIsSlideActive } from '@slidev/client'
 import Graph from 'graphology'
 import Sigma from 'sigma'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useCounterScale } from '../composables/useCounterScale'
 import { clusterColor, useVizData } from '../composables/useVizData'
 
 const isSlideActive = useIsSlideActive()
 const { data } = useVizData()
 const layer = ref<'semantic' | 'keyword'>('semantic')
 const nullKind = ref<'er' | 'cfg'>('er')
+const hoveredPaper = ref<any | null>(null)
 
+const leftStageEl = ref<HTMLDivElement | null>(null)
 const leftEl = ref<HTMLDivElement | null>(null)
+const rightStageEl = ref<HTMLDivElement | null>(null)
 const rightEl = ref<HTMLDivElement | null>(null)
 let leftSigma: Sigma | null = null
 let rightSigma: Sigma | null = null
+
+const { scale: leftScale, sync: syncLeft } = useCounterScale(leftStageEl, leftEl, (s) => {
+  if (leftSigma) {
+    leftSigma.setSetting('labelSize', Math.round(12 * s))
+    leftSigma.resize()
+    leftSigma.refresh({ skipIndexation: true })
+  }
+})
+const { scale: rightScale, sync: syncRight } = useCounterScale(rightStageEl, rightEl, (s) => {
+  if (rightSigma) {
+    rightSigma.setSetting('labelSize', Math.round(12 * s))
+    rightSigma.resize()
+    rightSigma.refresh({ skipIndexation: true })
+  }
+})
 
 const metricsStrip = computed(() => {
   const m = data.value?.meta
@@ -36,9 +55,10 @@ function destroyRenderers() {
   rightSigma?.kill()
   leftSigma = null
   rightSigma = null
+  hoveredPaper.value = null
 }
 
-function buildRenderer(container: HTMLDivElement, isNull: boolean): Sigma | null {
+function buildRenderer(container: HTMLDivElement, isNull: boolean, s: number): Sigma | null {
   if (!data.value) return null
   const g = new Graph({ multi: false, allowSelfLoops: false })
   const nodes = data.value.nodes
@@ -54,9 +74,9 @@ function buildRenderer(container: HTMLDivElement, isNull: boolean): Sigma | null
     g.addNode(String(i), {
       x: n[xKey],
       y: 1 - n[yKey],
-      size: 1.7 + Math.min(3.4, Math.sqrt(deg) * 0.25),
+      size: 2.0 + Math.min(3.6, Math.sqrt(deg) * 0.28),
       color: isNull ? '#64748B' : clusterColor(n[cKey]),
-      label: n.t,
+      label: isNull ? `Null node #${i + 1}` : (n.t.length > 36 ? `${n.t.slice(0, 33)}...` : n.t),
     })
   }
 
@@ -68,19 +88,37 @@ function buildRenderer(container: HTMLDivElement, isNull: boolean): Sigma | null
     const [a, b] = edges[i]
     if (!g.hasEdge(String(a), String(b))) {
       g.addEdge(String(a), String(b), {
-        color: isNull ? 'rgba(100,116,139,0.14)' : 'rgba(51,78,104,0.14)',
-        size: 0.45,
+        color: isNull ? 'rgba(71,85,105,0.20)' : 'rgba(30,41,59,0.22)',
+        size: 0.6,
       })
     }
   }
 
-  return new Sigma(g, container, {
+  const scaleRef = isNull ? rightScale : leftScale
+  const renderer = new Sigma(g, container, {
     renderLabels: false,
     allowInvalidContainer: true,
-    defaultEdgeColor: 'rgba(100,116,139,0.14)',
-    labelFont: 'Inter, sans-serif',
+    defaultEdgeColor: 'rgba(71,85,105,0.20)',
+    labelFont: 'Inter, Segoe UI, sans-serif',
+    labelSize: Math.round(12 * s),
+    labelWeight: '600',
     labelColor: { color: '#1F2933' },
+    nodeReducer: (_node, attrs) => ({ ...attrs, size: attrs.size * scaleRef.value }),
+    edgeReducer: (_edge, attrs) => ({ ...attrs, size: attrs.size * scaleRef.value }),
   })
+
+  if (!isNull) {
+    renderer.on('enterNode', ({ node }) => {
+      hoveredPaper.value = data.value?.nodes[Number(node)] || null
+      container.style.cursor = 'pointer'
+    })
+    renderer.on('leaveNode', () => {
+      hoveredPaper.value = null
+      container.style.cursor = 'default'
+    })
+  }
+
+  return renderer
 }
 
 async function rebuild() {
@@ -89,8 +127,10 @@ async function rebuild() {
   await nextTick()
   requestAnimationFrame(() => {
     if (!isSlideActive.value || !leftEl.value || !rightEl.value) return
-    leftSigma = buildRenderer(leftEl.value, false)
-    rightSigma = buildRenderer(rightEl.value, true)
+    const sl = syncLeft()
+    const sr = syncRight()
+    leftSigma = buildRenderer(leftEl.value, false, sl)
+    rightSigma = buildRenderer(rightEl.value, true, sr)
   })
 }
 
@@ -123,19 +163,25 @@ onBeforeUnmount(() => destroyRenderers())
 
     <div class="grid grid-cols-2 gap-3 flex-1 min-h-0">
       <div class="flex flex-col min-h-0">
-        <div class="stage-card flex-1 min-h-0 relative overflow-hidden">
-          <div ref="leftEl" class="w-full h-full" />
-          <div v-if="metricsStrip" class="absolute top-2 left-2 bg-white/90 border border-[#E5DFD5] rounded px-2 py-1 text-[10.5px] text-[#1F2933] shadow-sm">
+        <div ref="leftStageEl" class="stage-card flex-1 min-h-0 relative overflow-hidden">
+          <div ref="leftEl" class="absolute top-0 left-0 w-full h-full" />
+          <div v-if="metricsStrip" class="absolute top-2 left-2 bg-white/92 border border-[#E5DFD5] rounded px-2 py-1 text-[10.5px] text-[#1F2933] shadow-sm z-10">
             C = <b>{{ metricsStrip.obsC }}</b> | Q = <b>{{ metricsStrip.obsQ }}</b> | L = <b>{{ metricsStrip.obsL }}</b> | sigma = <b>{{ metricsStrip.sigma }}</b>
+          </div>
+          <div
+            v-if="hoveredPaper"
+            class="absolute left-2 right-2 bottom-2 bg-white/95 border border-[#B45309] rounded px-2 py-1 text-[10px] text-[#1F2933] shadow-sm pointer-events-none z-10 leading-snug"
+          >
+            <b>{{ hoveredPaper.t }}</b> ({{ hoveredPaper.y }})
           </div>
         </div>
         <div class="fig-cap">Observed SIU Layer</div>
       </div>
 
       <div class="flex flex-col min-h-0">
-        <div class="stage-card flex-1 min-h-0 relative overflow-hidden">
-          <div ref="rightEl" class="w-full h-full" />
-          <div v-if="metricsStrip" class="absolute top-2 left-2 bg-white/90 border border-[#E5DFD5] rounded px-2 py-1 text-[10.5px] text-[#1F2933] shadow-sm">
+        <div ref="rightStageEl" class="stage-card flex-1 min-h-0 relative overflow-hidden">
+          <div ref="rightEl" class="absolute top-0 left-0 w-full h-full" />
+          <div v-if="metricsStrip" class="absolute top-2 left-2 bg-white/92 border border-[#E5DFD5] rounded px-2 py-1 text-[10.5px] text-[#1F2933] shadow-sm z-10">
             C = <b>{{ metricsStrip.nullC }}</b> | Q = <b>{{ metricsStrip.nullQ }}</b> | L = <b>{{ metricsStrip.nullL }}</b>
           </div>
         </div>

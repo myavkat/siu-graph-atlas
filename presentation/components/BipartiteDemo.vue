@@ -67,10 +67,10 @@ const option = computed(() => {
         source: e.source,
         target: e.target,
         lineStyle: {
-          color: e.is_stopword ? '#EF4444' : '#94A3B8',
-          width: e.is_stopword ? 2 : 1.3,
+          color: e.is_stopword ? '#DC2626' : '#475569',
+          width: e.is_stopword ? 2.3 : 1.7,
           type: e.is_stopword ? 'dashed' : 'solid',
-          opacity: 0.8,
+          opacity: e.is_stopword ? 0.92 : 0.85,
           curveness: 0.08,
         },
       })
@@ -112,9 +112,9 @@ const option = computed(() => {
         target: e.target,
         lineStyle: {
           color: e.only_turkey ? '#DC2626' : '#B45309',
-          width: e.only_turkey ? 2.2 : Math.max(1.2, Math.min(4.0, e.weight * 13)),
+          width: e.only_turkey ? 2.4 : Math.max(1.6, Math.min(4.2, e.weight * 14)),
           type: e.only_turkey ? 'dashed' : 'solid',
-          opacity: e.only_turkey ? 0.85 : 0.65,
+          opacity: e.only_turkey ? 0.92 : 0.8,
           curveness: 0.14,
         },
         tooltip: { formatter: () => `Shared: <b>${e.shared.join(', ')}</b><br/>Jaccard weight: ${e.weight}` },
@@ -123,7 +123,7 @@ const option = computed(() => {
   }
 
   return {
-    backgroundColor: '#FBF9F5',
+    backgroundColor: '#FFFFFF',
     tooltip: { trigger: 'item', confine: true, textStyle: { fontSize: 11 } },
     animationDurationUpdate: 500,
     series: [

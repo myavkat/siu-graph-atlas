@@ -14,9 +14,24 @@ let ro: ResizeObserver | null = null
 function render() {
   if (!el.value || !props.option) return
   if (!chart) {
-    chart = echarts.init(el.value, undefined, { renderer: 'canvas' })
+    chart = echarts.init(el.value, undefined, { renderer: 'svg' })
   }
-  chart.setOption(props.option, { notMerge: true })
+  const raw = props.option as Record<string, any>
+  const merged =
+    raw.tooltip && typeof raw.tooltip === 'object' && !Array.isArray(raw.tooltip)
+      ? {
+          ...raw,
+          tooltip: {
+            confine: true,
+            padding: [6, 8],
+            textStyle: { fontSize: 10.5, color: '#1F2933', ...(raw.tooltip.textStyle || {}) },
+            extraCssText:
+              'max-width: 240px; white-space: normal; word-break: break-word; line-height: 1.35;',
+            ...raw.tooltip,
+          },
+        }
+      : raw
+  chart.setOption(merged, { notMerge: true })
   chart.resize()
 }
 

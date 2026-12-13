@@ -422,7 +422,7 @@ def build_bipartite_demo(papers_raw: list[dict]) -> dict:
             {
                 "id": f"P{i+1}",
                 "paper_id": p["paper_id"],
-                "title": short_title(p["title"], 46),
+                "title": clean(re.sub(r"\s+", " ", p["title"]).strip()),
                 "year": p["year"],
                 "n_kw_total": len(set(p["keywords"])),
                 "kws": kws,
@@ -553,7 +553,7 @@ def build_multiplex_ego_demos(
             {
                 "id": pid,
                 "label": clean(short_name),
-                "full_title": short_title(by_id[pid]["title"], 72),
+                "full_title": clean(re.sub(r"\s+", " ", by_id[pid]["title"]).strip()),
                 "caption": clean(caption),
                 "year": by_id[pid]["year"],
                 "dk": int(kw_graph.degree(pid)),
@@ -624,7 +624,7 @@ def build_subfields_drilldown(
         nodes_out = [
             {
                 "id": u,
-                "t": short_title(by_id[u]["title"], 58),
+                "t": clean(re.sub(r"\s+", " ", by_id[u]["title"]).strip()),
                 "y": by_id[u]["year"],
                 "sf": int(sub_lbl[i]) if int(sub_lbl[i]) < n_sf else n_sf,
                 "d": int(subg.degree(u)),
@@ -705,7 +705,7 @@ def build_subfields_drilldown(
             "nodes": [
                 {
                     "id": u,
-                    "t": short_title(by_id[u]["title"], 58),
+                    "t": clean(re.sub(r"\s+", " ", by_id[u]["title"]).strip()),
                     "y": by_id[u]["year"],
                     "sf": int(niche_lbl[i]),
                     "d": int(niche_g.degree(u)),
@@ -883,7 +883,7 @@ def main() -> None:
         nodes_payload.append(
             {
                 "id": pid,
-                "t": short_title(p["title"], 64),
+                "t": clean(re.sub(r"\s+", " ", p["title"]).strip()),
                 "y": p["year"],
                 "kw": spec_kws,
                 "ck": int(kw_lbl[i]) if int(kw_lbl[i]) < 10 else 10,

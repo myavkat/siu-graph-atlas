@@ -3,6 +3,7 @@ import { useIsSlideActive } from '@slidev/client'
 import Graph from 'graphology'
 import Sigma from 'sigma'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useCounterScale } from '../composables/useCounterScale'
 import { clusterColor, useVizData } from '../composables/useVizData'
 
 const props = defineProps<{
@@ -11,11 +12,20 @@ const props = defineProps<{
 
 const isSlideActive = useIsSlideActive()
 const { data } = useVizData()
+const stageEl = ref<HTMLDivElement | null>(null)
 const containerEl = ref<HTMLDivElement | null>(null)
 let sigma: Sigma | null = null
 let graph: Graph | null = null
 let animRaf: number | null = null
 let playTimer: ReturnType<typeof setInterval> | null = null
+
+const { scale, sync: syncScale } = useCounterScale(stageEl, containerEl, (s) => {
+  if (sigma) {
+    sigma.setSetting('labelSize', Math.round(12 * s))
+    sigma.resize()
+    sigma.refresh({ skipIndexation: true })
+  }
+})
 
 // Mode-specific controls
 const constructionRegime = ref<'semantic' | 'mutual' | 'clr' | 'cosine85' | 'keyword'>('semantic')
@@ -32,7 +42,7 @@ const yearFilter = ref<number | null>(null)
 const searchQuery = ref('')
 const isPlaying = ref(false)
 
-// Adjacency list for instant 1-6 hop BFS in atlas mode
+// Adjacency list for instant 1-4 hop BFS in atlas mode
 const adjList = computed<number[][]>(() => {
   if (!data.value) return []
   const n = data.value.nodes.length
@@ -56,9 +66,15 @@ const adjList = computed<number[][]>(() => {
   return adj
 })
 
+// Focus node for live hop highlighting: locked selection or live hover
+const focusNode = computed<number | null>(() => {
+  if (props.mode !== 'atlas') return null
+  return selectedNode.value !== null ? selectedNode.value : hoveredNode.value
+})
+
 const hopDistances = computed<Map<number, number> | null>(() => {
-  if (props.mode !== 'atlas' || selectedNode.value === null) return null
-  const start = selectedNode.value
+  const start = focusNode.value
+  if (props.mode !== 'atlas' || start === null) return null
   const adj = adjList.value
   const dist = new Map<number, number>([[start, 0]])
   const queue = [start]
@@ -125,7 +141,6 @@ function activeCoordKeys(): [string, string] {
 }
 
 function heatColor(t: number): string {
-  // Smooth ivory-slate-amber heat ramp legible on #FBF9F5
   const clamped = Math.max(0, Math.min(1, t))
   if (clamped < 0.35) return '#CBD5E1'
   if (clamped < 0.6) return '#64748B'
@@ -134,21 +149,27 @@ function heatColor(t: number): string {
 }
 
 function pnormColor(p: number): string {
-  if (p < 0.33) return '#94A3B8' // single-layer focused
-  if (p < 0.66) return '#334E68' // mixed
-  return '#B45309' // truly multiplex
+  if (p < 0.33) return '#94A3B8'
+  if (p < 0.66) return '#334E68'
+  return '#B45309'
 }
 
-function computeNodeStyle(n: any, idx: number): { color: string; size: number } {
+function shortLabel(text: string, max = 36): string {
+  if (!text) return ''
+  return text.length <= max ? text : `${text.slice(0, max - 3)}...`
+}
+
+function computeBaseNodeStyle(n: any): { color: string; size: number; zOrder: number } {
   if (props.mode === 'construction') {
     const r = constructionRegime.value
     const dKey = r === 'clr' ? 'dclr' : r === 'mutual' ? 'dmut' : r === 'cosine85' ? 'dcos' : r === 'keyword' ? 'dk' : 'ds'
     const cKey = r === 'clr' ? 'cclr' : r === 'mutual' ? 'cmut' : r === 'keyword' ? 'ck' : 'cs'
     const deg = n[dKey] || 0
-    if (deg === 0) return { color: '#DC2626', size: 2.5 }
+    if (deg === 0) return { color: '#DC2626', size: 2.8, zOrder: 10 }
     return {
       color: r === 'cosine85' ? '#334E68' : clusterColor(n[cKey]),
-      size: 1.8 + Math.min(3.6, Math.sqrt(deg) * 0.28),
+      size: 2.1 + Math.min(3.8, Math.sqrt(deg) * 0.3),
+      zOrder: 1,
     }
   }
 
@@ -169,35 +190,24 @@ function computeNodeStyle(n: any, idx: number): { color: string; size: number } 
     const norm = Math.pow(Math.min(1, val / (maxMap[k] || 1)), 0.52)
     return {
       color: heatColor(norm),
-      size: 1.4 + norm * 6.8,
+      size: 1.4 + norm * 7.4,
+      zOrder: Math.round(norm * 100),
     }
   }
 
-  // Atlas mode
-  const q = searchQuery.value.trim().toLowerCase()
-  const matchSearch = !q || n.t.toLowerCase().includes(q) || (n.kw || []).some((w: string) => w.toLowerCase().includes(q))
-  const matchYear = yearFilter.value === null || n.y <= yearFilter.value
-  const cKey = atlasView.value === 'keyword' ? 'ck' : 'cs'
-  const matchCluster = activeCluster.value === null || n[cKey] === activeCluster.value
-  const hops = hopDistances.value
-  const inHop = !hops || hops.has(idx)
-
-  if (!matchSearch || !matchYear || !matchCluster || !inHop) {
-    return { color: '#E5E7EB', size: 1.3 }
-  }
-  if (hops && idx === selectedNode.value) {
-    return { color: '#B45309', size: 6.2 }
-  }
   if (atlasView.value === 'multiplex') {
     return {
       color: pnormColor(n.pnorm),
-      size: 1.6 + Math.min(5.2, Math.sqrt(n.mpr1 || 1) * 1.1),
+      size: 2.0 + Math.min(5.2, Math.sqrt(n.mpr1 || 1) * 1.15),
+      zOrder: Math.round((n.pnorm || 0) * 50),
     }
   }
+  const cKey = atlasView.value === 'keyword' ? 'ck' : 'cs'
   const dKey = atlasView.value === 'keyword' ? 'dk' : 'ds'
   return {
     color: clusterColor(n[cKey]),
-    size: 1.8 + Math.min(3.8, Math.sqrt(n[dKey] || 1) * 0.28),
+    size: 2.1 + Math.min(4.0, Math.sqrt(n[dKey] || 1) * 0.3),
+    zOrder: 1,
   }
 }
 
@@ -218,6 +228,7 @@ function destroySigma() {
 
 function buildGraph(animateMorph = false) {
   if (!isSlideActive.value || !data.value || !containerEl.value) return
+  const s = syncScale()
   const nodes = data.value.nodes
   const [xKey, yKey] = activeCoordKeys()
 
@@ -232,41 +243,103 @@ function buildGraph(animateMorph = false) {
             ? 'shared'
             : 'semantic'
 
+  const baseEdgeColor =
+    props.mode === 'atlas' && atlasView.value === 'overlap'
+      ? 'rgba(180,83,9,0.46)'
+      : props.mode === 'construction' && constructionRegime.value === 'cosine85'
+        ? 'rgba(30,41,59,0.10)'
+        : 'rgba(30,41,59,0.22)'
+  const baseEdgeSize = props.mode === 'atlas' && atlasView.value === 'overlap' ? 0.9 : 0.6
+
   if (!sigma || !graph) {
     graph = new Graph({ multi: false, allowSelfLoops: false })
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i]
-      const st = computeNodeStyle(n, i)
+      const st = computeBaseNodeStyle(n)
       graph.addNode(String(i), {
         x: n[xKey],
         y: 1 - n[yKey],
         size: st.size,
         color: st.color,
-        label: n.t,
+        zOrder: st.zOrder,
+        label: shortLabel(n.t),
       })
     }
     const edges = data.value.edges[eKey] || []
-    const edgeColor =
-      atlasView.value === 'overlap' ? 'rgba(180,83,9,0.36)' : 'rgba(51,78,104,0.14)'
     for (let i = 0; i < edges.length; i++) {
       const [a, b] = edges[i]
       if (!graph.hasEdge(String(a), String(b))) {
-        graph.addEdge(String(a), String(b), { color: edgeColor, size: atlasView.value === 'overlap' ? 0.75 : 0.45 })
+        graph.addEdge(String(a), String(b), { color: baseEdgeColor, size: baseEdgeSize })
       }
     }
 
     sigma = new Sigma(graph, containerEl.value, {
       renderLabels: false,
+      zIndex: true,
       allowInvalidContainer: true,
-      labelFont: 'Inter, sans-serif',
+      labelFont: 'Inter, Segoe UI, sans-serif',
+      labelSize: Math.round(12 * s),
+      labelWeight: '600',
       labelColor: { color: '#1F2933' },
+      nodeReducer: (node, attrs) => {
+        const idx = Number(node)
+        const n = data.value?.nodes[idx]
+        const curScale = scale.value
+        const baseZ = typeof attrs.zOrder === 'number' ? attrs.zOrder : 1
+        if (!n) return { ...attrs, size: attrs.size * curScale, zIndex: baseZ }
+
+        if (props.mode === 'atlas') {
+          const q = searchQuery.value.trim().toLowerCase()
+          const matchSearch = !q || n.t.toLowerCase().includes(q) || (n.kw || []).some((w: string) => w.toLowerCase().includes(q))
+          const matchYear = yearFilter.value === null || n.y <= yearFilter.value
+          const cKey = atlasView.value === 'keyword' ? 'ck' : 'cs'
+          const matchCluster = activeCluster.value === null || n[cKey] === activeCluster.value
+          const hops = hopDistances.value
+          const inHop = !hops || hops.has(idx)
+
+          if (!matchSearch || !matchYear || !matchCluster || !inHop) {
+            return { ...attrs, color: '#E2E8F0', size: 1.35 * curScale, zIndex: 0 }
+          }
+          if (hops && idx === focusNode.value) {
+            return { ...attrs, color: '#B45309', size: 6.4 * curScale, zIndex: 200, highlighted: true }
+          }
+          if (hops) {
+            const d = hops.get(idx) ?? 1
+            return {
+              ...attrs,
+              size: (d === 1 ? attrs.size * 1.25 : attrs.size) * curScale,
+              zIndex: 120 - d * 10,
+            }
+          }
+        } else if (idx === hoveredNode.value) {
+          return { ...attrs, size: Math.max(attrs.size * 1.35, 5.2) * curScale, zIndex: 200, highlighted: true }
+        }
+
+        return { ...attrs, size: attrs.size * curScale, zIndex: baseZ }
+      },
+      edgeReducer: (edge, attrs) => {
+        const curScale = scale.value
+        if (!graph) return { ...attrs, size: attrs.size * curScale }
+        const hops = hopDistances.value
+        if (props.mode === 'atlas' && hops) {
+          const a = Number(graph.source(edge))
+          const b = Number(graph.target(edge))
+          if (hops.has(a) && hops.has(b)) {
+            return { ...attrs, color: 'rgba(180,83,9,0.68)', size: 1.25 * curScale, zIndex: 1 }
+          }
+          return { ...attrs, hidden: true }
+        }
+        return { ...attrs, size: attrs.size * curScale }
+      },
     })
 
     sigma.on('enterNode', ({ node }) => {
       hoveredNode.value = Number(node)
+      if (containerEl.value) containerEl.value.style.cursor = 'pointer'
     })
     sigma.on('leaveNode', () => {
       hoveredNode.value = null
+      if (containerEl.value) containerEl.value.style.cursor = 'default'
     })
     sigma.on('clickNode', ({ node }) => {
       const idx = Number(node)
@@ -278,25 +351,13 @@ function buildGraph(animateMorph = false) {
     return
   }
 
-  // Update edges and smoothly morph positions
+  // Update edges and smoothly morph positions on layer/regime change
   graph.clearEdges()
   const edges = data.value.edges[eKey] || []
-  const hops = hopDistances.value
-  const baseEdgeColor =
-    props.mode === 'atlas' && atlasView.value === 'overlap'
-      ? 'rgba(180,83,9,0.40)'
-      : props.mode === 'construction' && constructionRegime.value === 'cosine85'
-        ? 'rgba(51,78,104,0.08)'
-        : 'rgba(51,78,104,0.14)'
-
   for (let i = 0; i < edges.length; i++) {
     const [a, b] = edges[i]
     if (!graph.hasEdge(String(a), String(b))) {
-      const hi = hops && hops.has(a) && hops.has(b)
-      graph.addEdge(String(a), String(b), {
-        color: hops ? (hi ? 'rgba(180,83,9,0.55)' : 'rgba(203,213,225,0.06)') : baseEdgeColor,
-        size: hi ? 0.95 : props.mode === 'atlas' && atlasView.value === 'overlap' ? 0.75 : 0.45,
-      })
+      graph.addEdge(String(a), String(b), { color: baseEdgeColor, size: baseEdgeSize })
     }
   }
 
@@ -307,9 +368,10 @@ function buildGraph(animateMorph = false) {
     const attrs = graph.getNodeAttributes(id)
     startPos.push([attrs.x, attrs.y])
     endPos.push([nodes[i][xKey], 1 - nodes[i][yKey]])
-    const st = computeNodeStyle(nodes[i], i)
+    const st = computeBaseNodeStyle(nodes[i])
     graph.setNodeAttribute(id, 'color', st.color)
     graph.setNodeAttribute(id, 'size', st.size)
+    graph.setNodeAttribute(id, 'zOrder', st.zOrder)
   }
 
   if (animRaf !== null) cancelAnimationFrame(animRaf)
@@ -340,6 +402,18 @@ function buildGraph(animateMorph = false) {
   animRaf = requestAnimationFrame(step)
 }
 
+function updateBaseStylesOnly() {
+  if (!graph || !sigma || !data.value) return
+  const nodes = data.value.nodes
+  for (let i = 0; i < nodes.length; i++) {
+    const st = computeBaseNodeStyle(nodes[i])
+    graph.setNodeAttribute(String(i), 'color', st.color)
+    graph.setNodeAttribute(String(i), 'size', st.size)
+    graph.setNodeAttribute(String(i), 'zOrder', st.zOrder)
+  }
+  sigma.refresh({ skipIndexation: true })
+}
+
 function togglePlay() {
   if (isPlaying.value) {
     isPlaying.value = false
@@ -360,6 +434,7 @@ function togglePlay() {
 
 function resetAtlas() {
   selectedNode.value = null
+  hoveredNode.value = null
   activeCluster.value = null
   yearFilter.value = null
   searchQuery.value = ''
@@ -381,10 +456,12 @@ watch([isSlideActive, data], async ([active]) => {
 watch([constructionRegime, atlasView, centralityLayer], () => {
   activeCluster.value = null
   selectedNode.value = null
+  hoveredNode.value = null
   buildGraph(true)
 })
-watch([centralityMetric, maxHops, selectedNode, activeCluster, yearFilter, searchQuery], () => {
-  buildGraph(false)
+watch(centralityMetric, () => updateBaseStylesOnly())
+watch([hoveredNode, selectedNode, maxHops, activeCluster, yearFilter, searchQuery], () => {
+  sigma?.refresh({ skipIndexation: true })
 })
 
 onMounted(async () => {
@@ -467,14 +544,14 @@ onBeforeUnmount(() => destroySigma())
       </div>
     </div>
 
-    <!-- WebGL Stage -->
-    <div class="stage-card flex-1 min-h-0 relative overflow-hidden">
-      <div ref="containerEl" class="w-full h-full" />
+    <!-- WebGL Stage (counter-scaled for native DPI & 1:1 mouse coords) -->
+    <div ref="stageEl" class="stage-card flex-1 min-h-0 relative overflow-hidden">
+      <div ref="containerEl" class="absolute top-0 left-0 w-full h-full" />
 
       <!-- Compact Atlas Legend (left overlay) -->
       <div
         v-if="mode === 'atlas' && atlasView !== 'multiplex'"
-        class="absolute left-2.5 top-2.5 bg-white/92 backdrop-blur-sm border border-[#E5DFD5] rounded-lg px-2 py-1.5 flex flex-col gap-0.5 max-w-[200px] shadow-sm"
+        class="absolute left-2.5 top-2.5 bg-white/92 backdrop-blur-sm border border-[#E5DFD5] rounded-lg px-2 py-1.5 flex flex-col gap-0.5 max-w-[200px] shadow-sm z-10"
       >
         <div
           v-for="item in legendClusters"
@@ -490,7 +567,7 @@ onBeforeUnmount(() => destroySigma())
 
       <div
         v-else-if="mode === 'atlas' && atlasView === 'multiplex'"
-        class="absolute left-2.5 top-2.5 bg-white/92 border border-[#E5DFD5] rounded-lg px-2.5 py-1.5 text-[10px] text-[#1F2933] shadow-sm space-y-1"
+        class="absolute left-2.5 top-2.5 bg-white/92 border border-[#E5DFD5] rounded-lg px-2.5 py-1.5 text-[10px] text-[#1F2933] shadow-sm space-y-1 z-10"
       >
         <div class="font-bold">Kivela P_norm Roles</div>
         <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B45309]" /> Truly multiplex (&gt;0.66): 68.2%</div>
@@ -498,19 +575,31 @@ onBeforeUnmount(() => destroySigma())
         <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#94A3B8]" /> Single-layer (&lt;0.33): 12.3%</div>
       </div>
 
+      <!-- Centrality color legend (descending, top hubs drawn on top) -->
+      <div
+        v-if="mode === 'centrality'"
+        class="absolute left-2.5 top-2.5 bg-white/94 border border-[#E5DFD5] rounded-lg px-2 py-1.5 text-[9.5px] text-[#1F2933] shadow-sm space-y-0.5 z-10"
+      >
+        <div class="font-bold text-[10px] mb-0.5">Centrality Score</div>
+        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#9A3412]" /> Top hub (top 20%)</div>
+        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#D97706]" /> High (60-80%)</div>
+        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#64748B]" /> Mid (35-60%)</div>
+        <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" /> Low (bottom 35%)</div>
+      </div>
+
       <!-- Red isolate badge for construction mode -->
       <div
         v-if="mode === 'construction' && constructionStats.iso !== '0'"
-        class="absolute left-2.5 top-2.5 bg-white/92 border border-[#E5DFD5] rounded-md px-2 py-1 text-[10px] text-[#1F2933] shadow-sm flex items-center gap-1.5"
+        class="absolute left-2.5 top-2.5 bg-white/92 border border-[#E5DFD5] rounded-md px-2 py-1 text-[10px] text-[#1F2933] shadow-sm flex items-center gap-1.5 z-10"
       >
         <span class="w-2.5 h-2.5 rounded-full bg-[#DC2626]" />
         Red perimeter dots: {{ constructionStats.iso }} isolated papers
       </div>
 
-      <!-- Hover / Click Paper Card -->
+      <!-- Hover / Click Paper Card (full title) -->
       <div
         v-if="inspectedPaper"
-        class="absolute right-2.5 bottom-2.5 max-w-[330px] bg-white/96 border border-[#B45309] rounded-lg px-2.5 py-1.5 text-[10.5px] text-[#1F2933] shadow-md pointer-events-none"
+        class="absolute right-2.5 bottom-2.5 max-w-[380px] bg-white/96 border border-[#B45309] rounded-lg px-2.5 py-1.5 text-[10.5px] text-[#1F2933] shadow-md pointer-events-none z-10"
       >
         <div class="font-bold leading-snug">{{ inspectedPaper.t }}</div>
         <div class="text-[#6B7280] text-[9.8px] mt-0.5 tabular-nums">
@@ -518,6 +607,7 @@ onBeforeUnmount(() => destroySigma())
         </div>
         <div v-if="hopDistances" class="text-[#B45309] text-[9.8px] font-semibold mt-0.5">
           {{ hopDistances.size - 1 }} papers reachable within {{ maxHops }} hop(s)
+          <span class="text-[#6B7280] font-normal">{{ selectedNode !== null ? '(locked, click stage to clear)' : '(click to lock)' }}</span>
         </div>
       </div>
     </div>
