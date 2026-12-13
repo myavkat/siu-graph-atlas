@@ -1,0 +1,19 @@
+{
+  "name": "siu-graph-atlas-presentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build --base ./",
+    "preview": "vite preview --outDir dist",
+    "export": "slidev export"
+  },
+  "dependencies": {
+    "@slidev/cli": "^51.0.0",
+    "@slidev/theme-default": "^0.25.0",
+    "echarts": "^5.6.0",
+    "graphology": "^0.26.0",
+    "sigma": "^3.0.0",
+    "vue": "^3.5.13"
+  }
+}

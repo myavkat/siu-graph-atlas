@@ -17,6 +17,10 @@ results/*.npy
 !results/embeddinggemma2.npy
 results/viz_data.json
 
+# Presentation build caches
+presentation/node_modules/
+presentation/dist/
+
 # LaTeX build intermediates
 *.aux
 *.log

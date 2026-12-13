@@ -1,0 +1,143 @@
+:root {
+  --bg: #FFFFFF;
+  --stage: #FBF9F5;
+  --ink: #1F2933;
+  --muted: #6B7280;
+  --accent: #B45309;
+  --soft: #F3EEE5;
+  --slate: #334E68;
+  --teal: #0F766E;
+  --border: #E5DFD5;
+}
+
+.slidev-layout {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  padding: 1.55rem 2.35rem 2.35rem 2.35rem !important;
+}
+
+.slidev-layout h1 {
+  font-size: 1.48rem !important;
+  line-height: 1.18 !important;
+  font-weight: 750 !important;
+  color: var(--ink) !important;
+  display: inline-block;
+  padding-bottom: 0.28rem;
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: 0.72rem !important;
+  letter-spacing: -0.015em;
+}
+
+.slidev-layout.cover-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 3.4rem !important;
+}
+
+.slidev-layout.cover-slide h1 {
+  font-size: 2.45rem !important;
+  line-height: 1.12 !important;
+  border-bottom-width: 4px;
+  max-width: 85%;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem !important;
+}
+
+.soft-card {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.78rem 0.95rem;
+}
+
+.stage-card {
+  background: var(--stage);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.kpi-val {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-lbl {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.18rem;
+}
+
+.pill-btn {
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pill-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.fig-cap {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 0.26rem;
+  text-align: center;
+}
+
+.src-note {
+  font-size: 0.65rem;
+  color: var(--muted);
+  margin-top: 0.16rem;
+  line-height: 1.3;
+}
+
+.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+}
+
+.clean-table th,
+.clean-table td {
+  padding: 0.28rem 0.48rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.clean-table th {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.clean-table td.num,
+.clean-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fix Slidev v51 Goto dialog hanging autocomplete list when closed */
+#slidev-goto-dialog.-top-20 {
+  display: none !important;
+}
