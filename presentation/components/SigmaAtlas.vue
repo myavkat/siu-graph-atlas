@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { useIsSlideActive } from '@slidev/client'
+import { useIsSlideActive, useNav } from '@slidev/client'
 import Graph from 'graphology'
 import Sigma from 'sigma'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { renderStaticGraph2D } from '../composables/renderStaticGraph2D'
 import { useCounterScale } from '../composables/useCounterScale'
 import { clusterColor, useVizData } from '../composables/useVizData'
 
@@ -11,9 +12,11 @@ const props = defineProps<{
 }>()
 
 const isSlideActive = useIsSlideActive()
+const { isPrintMode } = useNav()
 const { data } = useVizData()
 const stageEl = ref<HTMLDivElement | null>(null)
 const containerEl = ref<HTMLDivElement | null>(null)
+const staticCanvasEl = ref<HTMLCanvasElement | null>(null)
 let sigma: Sigma | null = null
 let graph: Graph | null = null
 let animRaf: number | null = null
@@ -226,7 +229,47 @@ function destroySigma() {
   graph = null
 }
 
+function renderStaticPrint() {
+  if (!isPrintMode.value || !data.value || !staticCanvasEl.value) return
+  const nodes = data.value.nodes
+  const [xKey, yKey] = activeCoordKeys()
+  const eKey =
+    props.mode === 'construction'
+      ? constructionRegime.value
+      : props.mode === 'centrality'
+        ? centralityLayer.value
+        : atlasView.value === 'keyword'
+          ? 'keyword'
+          : atlasView.value === 'overlap'
+            ? 'shared'
+            : 'semantic'
+  const baseEdgeColor =
+    props.mode === 'atlas' && atlasView.value === 'overlap'
+      ? 'rgba(180,83,9,0.46)'
+      : props.mode === 'construction' && constructionRegime.value === 'cosine85'
+        ? 'rgba(30,41,59,0.10)'
+        : 'rgba(30,41,59,0.22)'
+  const baseEdgeSize = props.mode === 'atlas' && atlasView.value === 'overlap' ? 0.9 : 0.6
+
+  const staticNodes = nodes.map((n: any) => {
+    const st = computeBaseNodeStyle(n)
+    return { x: n[xKey], y: 1 - n[yKey], size: st.size, color: st.color, zOrder: st.zOrder }
+  })
+  const rawEdges = data.value.edges[eKey] || []
+  const staticEdges = rawEdges.map(([a, b]: [number, number]) => ({
+    a,
+    b,
+    color: baseEdgeColor,
+    size: baseEdgeSize,
+  }))
+  renderStaticGraph2D(staticCanvasEl.value, staticNodes, staticEdges)
+}
+
 function buildGraph(animateMorph = false) {
+  if (isPrintMode.value) {
+    renderStaticPrint()
+    return
+  }
   if (!isSlideActive.value || !data.value || !containerEl.value) return
   const s = syncScale()
   const nodes = data.value.nodes
@@ -443,7 +486,15 @@ function resetAtlas() {
   sigma?.getCamera().animatedReset({ duration: 300 })
 }
 
-watch([isSlideActive, data], async ([active]) => {
+watch([isSlideActive, isPrintMode, data], async ([active, printing]) => {
+  if (printing) {
+    destroySigma()
+    if (data.value) {
+      await nextTick()
+      requestAnimationFrame(() => renderStaticPrint())
+    }
+    return
+  }
   if (!active) {
     destroySigma()
     return
@@ -465,7 +516,7 @@ watch([hoveredNode, selectedNode, maxHops, activeCluster, yearFilter, searchQuer
 })
 
 onMounted(async () => {
-  if (isSlideActive.value && data.value) {
+  if (data.value && (isPrintMode.value || isSlideActive.value)) {
     await nextTick()
     requestAnimationFrame(() => buildGraph(false))
   }
@@ -544,9 +595,10 @@ onBeforeUnmount(() => destroySigma())
       </div>
     </div>
 
-    <!-- WebGL Stage (counter-scaled for native DPI & 1:1 mouse coords) -->
+    <!-- WebGL Stage (or 3x 2D Canvas in PDF/PPTX export mode) -->
     <div ref="stageEl" class="stage-card flex-1 min-h-0 relative overflow-hidden">
-      <div ref="containerEl" class="absolute top-0 left-0 w-full h-full" />
+      <canvas v-if="isPrintMode" ref="staticCanvasEl" class="w-full h-full block" />
+      <div v-else ref="containerEl" class="absolute top-0 left-0 w-full h-full" />
 
       <!-- Compact Atlas Legend (left overlay) -->
       <div

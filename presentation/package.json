@@ -6,7 +6,8 @@
     "dev": "slidev --open",
     "build": "slidev build --base ./",
     "preview": "vite preview --outDir dist",
-    "export": "slidev export"
+    "export": "slidev export --wait 1000",
+    "export:pptx": "slidev export --format pptx --wait 1000"
   },
   "dependencies": {
     "@slidev/cli": "^51.0.0",
@@ -15,5 +16,8 @@
     "graphology": "^0.26.0",
     "sigma": "^3.0.0",
     "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.66.0"
   }
 }

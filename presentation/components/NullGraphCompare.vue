@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { useIsSlideActive } from '@slidev/client'
+import { useIsSlideActive, useNav } from '@slidev/client'
 import Graph from 'graphology'
 import Sigma from 'sigma'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { renderStaticGraph2D } from '../composables/renderStaticGraph2D'
 import { useCounterScale } from '../composables/useCounterScale'
 import { clusterColor, useVizData } from '../composables/useVizData'
 
 const isSlideActive = useIsSlideActive()
+const { isPrintMode } = useNav()
 const { data } = useVizData()
 const layer = ref<'semantic' | 'keyword'>('semantic')
 const nullKind = ref<'er' | 'cfg'>('er')
@@ -16,6 +18,8 @@ const leftStageEl = ref<HTMLDivElement | null>(null)
 const leftEl = ref<HTMLDivElement | null>(null)
 const rightStageEl = ref<HTMLDivElement | null>(null)
 const rightEl = ref<HTMLDivElement | null>(null)
+const leftStaticEl = ref<HTMLCanvasElement | null>(null)
+const rightStaticEl = ref<HTMLCanvasElement | null>(null)
 let leftSigma: Sigma | null = null
 let rightSigma: Sigma | null = null
 
@@ -121,9 +125,43 @@ function buildRenderer(container: HTMLDivElement, isNull: boolean, s: number): S
   return renderer
 }
 
+function renderStaticSide(canvas: HTMLCanvasElement, isNull: boolean) {
+  if (!data.value) return
+  const nodes = data.value.nodes
+  const isSem = layer.value === 'semantic'
+  const xKey = isNull ? (nullKind.value === 'er' ? 'xer' : 'xcfg') : (isSem ? 'xs' : 'xk')
+  const yKey = isNull ? (nullKind.value === 'er' ? 'yer' : 'ycfg') : (isSem ? 'ys' : 'yk')
+  const dKey = isSem ? 'ds' : 'dk'
+  const cKey = isSem ? 'cs' : 'ck'
+
+  const staticNodes = nodes.map((n: any) => ({
+    x: n[xKey],
+    y: 1 - n[yKey],
+    size: 2.0 + Math.min(3.6, Math.sqrt(n[dKey] || 1) * 0.28),
+    color: isNull ? '#64748B' : clusterColor(n[cKey]),
+    zOrder: 1,
+  }))
+  const edgeKey = isNull
+    ? (nullKind.value === 'er' ? (isSem ? 'er_sem' : 'er_kw') : (isSem ? 'cfg_sem' : 'cfg_kw'))
+    : (isSem ? 'semantic' : 'keyword')
+  const rawEdges = data.value.edges[edgeKey] || []
+  const color = isNull ? 'rgba(71,85,105,0.20)' : 'rgba(30,41,59,0.22)'
+  const staticEdges = rawEdges.map(([a, b]: [number, number]) => ({ a, b, color, size: 0.6 }))
+  renderStaticGraph2D(canvas, staticNodes, staticEdges)
+}
+
 async function rebuild() {
   destroyRenderers()
-  if (!isSlideActive.value || !data.value) return
+  if (!data.value) return
+  if (isPrintMode.value) {
+    await nextTick()
+    requestAnimationFrame(() => {
+      if (leftStaticEl.value) renderStaticSide(leftStaticEl.value, false)
+      if (rightStaticEl.value) renderStaticSide(rightStaticEl.value, true)
+    })
+    return
+  }
+  if (!isSlideActive.value) return
   await nextTick()
   requestAnimationFrame(() => {
     if (!isSlideActive.value || !leftEl.value || !rightEl.value) return
@@ -135,11 +173,11 @@ async function rebuild() {
 }
 
 onMounted(() => {
-  if (isSlideActive.value && data.value) rebuild()
+  if (data.value && (isPrintMode.value || isSlideActive.value)) rebuild()
 })
 
-watch([isSlideActive, data, layer, nullKind], ([active]) => {
-  if (active) rebuild()
+watch([isSlideActive, isPrintMode, data, layer, nullKind], ([active, printing]) => {
+  if (printing || active) rebuild()
   else destroyRenderers()
 })
 
@@ -164,7 +202,8 @@ onBeforeUnmount(() => destroyRenderers())
     <div class="grid grid-cols-2 gap-3 flex-1 min-h-0">
       <div class="flex flex-col min-h-0">
         <div ref="leftStageEl" class="stage-card flex-1 min-h-0 relative overflow-hidden">
-          <div ref="leftEl" class="absolute top-0 left-0 w-full h-full" />
+          <canvas v-if="isPrintMode" ref="leftStaticEl" class="w-full h-full block" />
+          <div v-else ref="leftEl" class="absolute top-0 left-0 w-full h-full" />
           <div v-if="metricsStrip" class="absolute top-2 left-2 bg-white/92 border border-[#E5DFD5] rounded px-2 py-1 text-[10.5px] text-[#1F2933] shadow-sm z-10">
             C = <b>{{ metricsStrip.obsC }}</b> | Q = <b>{{ metricsStrip.obsQ }}</b> | L = <b>{{ metricsStrip.obsL }}</b> | &sigma; = <b>{{ metricsStrip.sigma }}</b>
           </div>
@@ -180,7 +219,8 @@ onBeforeUnmount(() => destroyRenderers())
 
       <div class="flex flex-col min-h-0">
         <div ref="rightStageEl" class="stage-card flex-1 min-h-0 relative overflow-hidden">
-          <div ref="rightEl" class="absolute top-0 left-0 w-full h-full" />
+          <canvas v-if="isPrintMode" ref="rightStaticEl" class="w-full h-full block" />
+          <div v-else ref="rightEl" class="absolute top-0 left-0 w-full h-full" />
           <div v-if="metricsStrip" class="absolute top-2 left-2 bg-white/92 border border-[#E5DFD5] rounded px-2 py-1 text-[10.5px] text-[#1F2933] shadow-sm z-10">
             C = <b>{{ metricsStrip.nullC }}</b> | Q = <b>{{ metricsStrip.nullQ }}</b> | L = <b>{{ metricsStrip.nullL }}</b>
           </div>

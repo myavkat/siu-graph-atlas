@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { useIsSlideActive } from '@slidev/client'
+import { useIsSlideActive, useNav } from '@slidev/client'
 import Graph from 'graphology'
 import Sigma from 'sigma'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { renderStaticGraph2D } from '../composables/renderStaticGraph2D'
 import { useCounterScale } from '../composables/useCounterScale'
 import { clusterColor, useVizData } from '../composables/useVizData'
 
 const isSlideActive = useIsSlideActive()
+const { isPrintMode } = useNav()
 const { data } = useVizData()
 const selectedKey = ref('S1')
 const hoveredNode = ref<any | null>(null)
@@ -15,6 +17,7 @@ const activeSubfield = ref<number | null>(null)
 
 const stageEl = ref<HTMLDivElement | null>(null)
 const containerEl = ref<HTMLDivElement | null>(null)
+const staticCanvasEl = ref<HTMLCanvasElement | null>(null)
 let sigma: Sigma | null = null
 
 const { scale, sync: syncScale } = useCounterScale(stageEl, containerEl, (s) => {
@@ -52,7 +55,29 @@ function destroyGraph() {
 async function buildGraph() {
   destroyGraph()
   const track = currentTrack.value
-  if (!isSlideActive.value || !track) return
+  if (!track) return
+  if (isPrintMode.value) {
+    await nextTick()
+    requestAnimationFrame(() => {
+      if (!staticCanvasEl.value) return
+      const staticNodes = track.nodes.map((n: any) => ({
+        x: n.x,
+        y: 1 - n.y_pos,
+        size: 3.2 + Math.min(4.2, Math.sqrt(n.d) * 0.48),
+        color: clusterColor(n.sf),
+        zOrder: 1,
+      }))
+      const staticEdges = track.edges.map(([a, b]: [number, number]) => ({
+        a,
+        b,
+        color: 'rgba(30,41,59,0.28)',
+        size: 0.8,
+      }))
+      renderStaticGraph2D(staticCanvasEl.value, staticNodes, staticEdges)
+    })
+    return
+  }
+  if (!isSlideActive.value) return
   await nextTick()
   requestAnimationFrame(() => {
     if (!isSlideActive.value || !containerEl.value) return
@@ -134,15 +159,15 @@ watch(selectedKey, () => {
   activeSubfield.value = null
   buildGraph()
 })
-watch([isSlideActive, data], ([active]) => {
-  if (active) buildGraph()
+watch([isSlideActive, isPrintMode, data], ([active, printing]) => {
+  if (printing || active) buildGraph()
   else destroyGraph()
 })
 watch([activeSubfield, hoveredIdx], () => {
   sigma?.refresh({ skipIndexation: true })
 })
 onMounted(() => {
-  if (isSlideActive.value && data.value) buildGraph()
+  if (data.value && (isPrintMode.value || isSlideActive.value)) buildGraph()
 })
 onBeforeUnmount(() => destroyGraph())
 </script>
@@ -169,7 +194,8 @@ onBeforeUnmount(() => destroyGraph())
     <div class="grid grid-cols-12 gap-3 flex-1 min-h-0">
       <div class="col-span-7 flex flex-col min-h-0">
         <div ref="stageEl" class="stage-card flex-1 min-h-0 relative overflow-hidden">
-          <div ref="containerEl" class="absolute top-0 left-0 w-full h-full" />
+          <canvas v-if="isPrintMode" ref="staticCanvasEl" class="w-full h-full block" />
+          <div v-else ref="containerEl" class="absolute top-0 left-0 w-full h-full" />
           <div
             v-if="hoveredNode"
             class="absolute left-2.5 bottom-2.5 right-2.5 bg-white/95 border border-[#B45309] rounded-md px-2.5 py-1.5 text-[10.5px] text-[#1F2933] shadow-sm pointer-events-none z-10"
