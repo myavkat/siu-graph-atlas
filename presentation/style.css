@@ -137,6 +137,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Symbols keep their case inside uppercase labels */
+sub,
+.sym {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
 /* Fix Slidev v51 Goto dialog hanging autocomplete list when closed */
 #slidev-goto-dialog.-top-20 {
   display: none !important;

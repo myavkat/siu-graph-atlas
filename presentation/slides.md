@@ -126,7 +126,7 @@ Our talk follows four parts aligned with our three research questions. I will co
   </div>
   <div class="soft-card py-2">
     <div class="kpi-val">62,371</div>
-    <div class="kpi-lbl">Cleaned G_kw edges (+796 vs. raw)</div>
+    <div class="kpi-lbl">Cleaned <i>G</i><sub>kw</sub> edges (+796 vs. raw)</div>
   </div>
 </div>
 
@@ -206,7 +206,7 @@ Explain that 73.8% of all keywords appear on just one paper, while broad method 
     <SigmaAtlas mode="construction" />
   </div>
   <div class="flex items-center justify-between">
-    <div class="src-note">768-d L2-normalized EmbeddingGemma 2 vectors (title + abstract, N = 2,628). Static cosine &ge;0.75 collapses into a 1.51M-edge hairball (&lt;k&gt; = 1,151).</div>
+    <div class="src-note">768-d L2-normalized EmbeddingGemma 2 vectors (title + abstract, N = 2,628). Static cosine &ge;0.75 collapses into a 1.51M-edge hairball (&lang;<i>k</i>&rang; = 1,151).</div>
     <div class="fig-cap !mt-0.5">Construction Regime Comparison</div>
   </div>
 </div>
@@ -215,9 +215,9 @@ Explain that 73.8% of all keywords appear on just one paper, while broad method 
 [Presenter 1 | 3:30-4:45]
 LIVE DEMO CUE:
 Click through the 5 construction pills live on all 2,628 papers!
-1. "Static Cosine >= 0.85": point out the dense central hairball (123,493 edges) that still leaves 51 red isolated papers on the rim due to embedding anisotropy.
+1. "Static Cosine &ge; 0.85": point out the dense central hairball (123,493 edges) that still leaves 51 red isolated papers on the rim due to embedding anisotropy.
 2. "Mutual k-NN": sharp communities (Q = 0.880), but 141 isolated papers on the rim.
-3. "Dynamic CLR (z >= 2.5)": removes the k >= 10 floor and recovers strong assortativity (r = +0.659), yet leaves 30 isolates and shatters yearly 2023 (N=259) to 27.4% LCC.
+3. "Dynamic CLR (z &ge; 2.5)": removes the k &ge; 10 floor and recovers strong assortativity (r = +0.659), yet leaves 30 isolates and shatters yearly 2023 (N=259) to 27.4% LCC.
 4. "Sym k-NN (k=10)": our primary semantic layer: 0 isolates, 100% LCC, balanced modularity Q = 0.755, stable across all 7 editions.
 -->
 
@@ -230,7 +230,7 @@ Click through the 5 construction pills live on all 2,628 papers!
     <SigmaAtlas mode="atlas" />
   </div>
   <div class="flex items-center justify-between">
-    <div class="src-note">Click any paper to inspect 1-4 hop neighborhoods; toggle Keyword, Semantic, Shared Edges (6,244), or Kivela P_norm. Scroll to zoom, drag to pan.</div>
+    <div class="src-note">Click any paper to inspect 1-4 hop neighborhoods; toggle Keyword, Semantic, Shared Edges (6,244), or Kivela <i>P</i><sub>norm</sub>. Scroll to zoom, drag to pan.</div>
     <div class="fig-cap !mt-0.5">SIU Paper Atlas</div>
   </div>
 </div>
@@ -242,7 +242,7 @@ This is the full 2,628-paper WebGL atlas.
 1. Start on "Semantic": 15 clean application tracks arranged around the canvas.
 2. Click "Keyword": watch the nodes smoothly morph into 10 broader method clusters plus 52 isolates on the rim.
 3. Click "Shared Edges (6,244)": highlight the exact intersection (only 8.2% Jaccard, 31.7% of semantic edges).
-4. Click "Multiplex P_norm": show that 68.2% of papers are truly multiplex (amber).
+4. Click "Multiplex <i>P</i><sub>norm</sub>": show that 68.2% of papers are truly multiplex (amber).
 5. Optionally type "turkish" or click a paper and raise Hops 1 -> 3 to show small-world reachability live, or hit Play on the Year slider.
 -->
 
@@ -254,38 +254,35 @@ This is the full 2,628-paper WebGL atlas.
   <div class="col-span-6 flex flex-col justify-between">
     <table class="clean-table">
       <thead>
-        <tr><th>Metric (N = 2,628)</th><th class="num">Keyword G_kw</th><th class="num">Semantic G_sem</th></tr>
+        <tr><th>Metric (N = 2,628)</th><th class="num">Keyword <i>G</i><sub>kw</sub></th><th class="num">Semantic <i>G</i><sub>sem</sub></th></tr>
       </thead>
       <tbody>
         <tr><td>Edges M / Avg. degree</td><td class="num">62,371 / 47.47</td><td class="num">19,692 / 14.99</td></tr>
         <tr><td>Isolates / LCC (%)</td><td class="num">52 / 97.95%</td><td class="num">0 / 100.00%</td></tr>
         <tr><td>Transitivity T / Avg. C</td><td class="num">0.518 / 0.517</td><td class="num">0.308 / 0.351</td></tr>
         <tr><td>Unweighted path L / Dia.</td><td class="num">2.94 / 10</td><td class="num">4.54 / 9</td></tr>
-        <tr><td><b>Weighted path L_w (1/w)</b></td><td class="num"><b>34.25</b></td><td class="num"><b>5.12</b></td></tr>
+        <tr><td><b>Weighted path <i>L</i><sub>w</sub> (1/w)</b></td><td class="num"><b>34.25</b></td><td class="num"><b>5.12</b></td></tr>
         <tr><td>Median edge weight w</td><td class="num">0.071</td><td class="num">0.892</td></tr>
-        <tr><td>Degree assortativity r_deg</td><td class="num">+0.4008</td><td class="num">+0.0117</td></tr>
-        <tr><td>Norm. Fiedler lambda_2</td><td class="num">0.0881</td><td class="num">0.0313</td></tr>
+        <tr><td>Degree assortativity <i>r</i><sub>deg</sub></td><td class="num">+0.4008</td><td class="num">+0.0117</td></tr>
+        <tr><td>Norm. Fiedler &lambda;<sub>2</sub></td><td class="num">0.0881</td><td class="num">0.0313</td></tr>
         <tr><td>Weighted Louvain Q (10 seeds)</td><td class="num">0.575</td><td class="num">0.755</td></tr>
       </tbody>
     </table>
-    <div class="soft-card py-2 text-[11px] leading-snug">
-      Unweighted paths look shorter in G_kw (2.94 vs. 4.54), but accounting for tie strength flips reachability: G_kw inflates 11.6x to L_w = 34.25 because shortcuts cross weak single-tag ties.
-    </div>
   </div>
   <div class="col-span-6 flex flex-col min-h-0">
     <div class="flex-1 min-h-0">
       <ChartSlidePanel kind="weight-vs-degree" />
     </div>
     <div class="fig-cap">Weight Versus Degree</div>
-    <div class="src-note">18 equal-count degree bins over non-isolated papers (G_kw: 2,576; G_sem: 2,628). Hubs weaken in G_kw (rho = -0.299) and strengthen in G_sem (rho = +0.450).</div>
+    <div class="src-note">18 equal-count degree bins over non-isolated papers (<i>G</i><sub>kw</sub>: 2,576; <i>G</i><sub>sem</sub>: 2,628). Hubs weaken in <i>G</i><sub>kw</sub> (&rho; = -0.299) and strengthen in <i>G</i><sub>sem</sub> (&rho; = +0.450).</div>
   </div>
 </div>
 
 <!--
 [Presenter 1 | 6:15-7:10]
 Even on the exact same 2,628 nodes, the two layers sit in opposite weighted regimes.
-In G_kw, higher-degree hubs have weaker average edges (rho = -0.299) because they accumulate weak single-tag overlaps, inflating inverse-weight shortest paths 11.6x to 34.25.
-In G_sem, higher-degree hubs sit in dense, high-cosine topical cores (rho = +0.450), keeping weighted paths tight at 5.12.
+In <i>G</i><sub>kw</sub>, higher-degree hubs have weaker average edges (&rho; = -0.299) because they accumulate weak single-tag overlaps, inflating inverse-weight shortest paths 11.6x to 34.25.
+In <i>G</i><sub>sem</sub>, higher-degree hubs sit in dense, high-cosine topical cores (&rho; = +0.450), keeping weighted paths tight at 5.12.
 -->
 
 ---
@@ -303,14 +300,14 @@ In G_sem, higher-degree hubs sit in dense, high-cosine topical cores (rho = +0.4
   <div class="col-span-4 flex flex-col gap-2.5 justify-between">
     <div class="soft-card text-[11.5px] space-y-1.5">
       <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#B45309]">Not Scale-Free (BA)</div>
-      <p class="leading-snug">Neither layer sits in the classic Barabasi-Albert range (2 &lt; alpha &lt; 3). Discrete tail exponents are steep: <b>alpha = 4.78</b> (G_kw) and <b>4.85</b> (G_sem).</p>
-      <p class="leading-snug text-[#6B7280] text-[10.5px]">Likelihood-ratio tests favor an exponential tail in G_kw (R = -7.63, p = 0.0006) and show a hard k &ge; 10 truncation in G_sem.</p>
+      <p class="leading-snug">Neither layer sits in the classic Barabasi-Albert range (2 &lt; &alpha; &lt; 3). Discrete tail exponents are steep: <b>&alpha; = 4.78</b> (<i>G</i><sub>kw</sub>) and <b>4.85</b> (<i>G</i><sub>sem</sub>).</p>
+      <p class="leading-snug text-[#6B7280] text-[10.5px]">Likelihood-ratio tests favor an exponential tail in <i>G</i><sub>kw</sub> (R = -7.63, p = 0.0006) and show a hard k &ge; 10 truncation in <i>G</i><sub>sem</sub>.</p>
     </div>
     <div class="soft-card text-[11.5px] space-y-1.5">
       <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#334E68]">Core-Periphery Contrast</div>
       <ul class="pl-4 list-disc space-y-1">
-        <li><b>G_kw max k-core: 125</b> (exactly the 126 CNN papers).</li>
-        <li><b>G_sem max k-core: 10</b> (all 2,628 papers, flat k_nn).</li>
+        <li><b><i>G</i><sub>kw</sub> max k-core: 125</b> (exactly the 126 CNN papers).</li>
+        <li><b><i>G</i><sub>sem</sub> max k-core: 10</b> (all 2,628 papers, flat <i>k</i><sub>nn</sub>).</li>
         <li>Qualitatively: Watts-Strogatz small worlds with mesoscale community bottlenecks.</li>
       </ul>
     </div>
@@ -321,10 +318,10 @@ In G_sem, higher-degree hubs sit in dense, high-cosine topical cores (rho = +0.4
 [Presenter 1 | 7:10-8:05]
 LIVE DEMO CUE:
 Click through the 4 ECharts tabs:
-1. CCDF: show the steep cutoffs (alpha ~ 4.8) and the vertical dashed k >= 10 floor on G_sem.
-2. k_nn(k): rising steeply in G_kw (hubs connect to hubs) vs. completely flat in G_sem.
-3. C(k): high across degrees in G_kw; declining gently with degree in G_sem.
-4. Rich-Club: both exceed 1.0 in the top percentiles (2.18 in G_kw, 1.90 in G_sem).
+1. CCDF: show the steep cutoffs (&alpha; ~ 4.8) and the vertical dashed k &ge; 10 floor on <i>G</i><sub>sem</sub>.
+2. <i>k</i><sub>nn</sub>(k): rising steeply in <i>G</i><sub>kw</sub> (hubs connect to hubs) vs. completely flat in <i>G</i><sub>sem</sub>.
+3. C(k): high across degrees in <i>G</i><sub>kw</sub>; declining gently with degree in <i>G</i><sub>sem</sub>.
+4. Rich-Club: both exceed 1.0 in the top percentiles (2.18 in <i>G</i><sub>kw</sub>, 1.90 in <i>G</i><sub>sem</sub>).
 -->
 
 ---
@@ -343,7 +340,7 @@ Click through the 4 ECharts tabs:
 LIVE DEMO CUE:
 Before showing z-score bars, let's visually see what a null model does to the graph!
 On the left is our real Semantic layer with 15 crisp modular tracks (Q = 0.753, C = 0.351). On the right is an ER random graph with the exact same 2,628 nodes and 19,692 edges: all topical structure vanishes into a uniform ball (C = 0.006, Q = 0.213).
-Toggle to "Configuration (2M swaps)" and "Keyword (G_kw)" to show that preserving every paper's exact degree creates a hub-centered core, yet still destroys modular community structure.
+Toggle to "Configuration (2M swaps)" and "Keyword (<i>G</i><sub>kw</sub>)" to show that preserving every paper's exact degree creates a hub-centered core, yet still destroys modular community structure.
 -->
 
 ---
@@ -360,21 +357,21 @@ Toggle to "Configuration (2M swaps)" and "Keyword (G_kw)" to show that preservin
   </div>
   <div class="col-span-4 flex flex-col gap-2.5 justify-between">
     <div class="soft-card text-[11.5px] space-y-2">
-      <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#B45309]">Small-World Quotient (sigma)</div>
+      <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#B45309]">Small-World Quotient (<span class="sym">&sigma;</span>)</div>
       <div class="space-y-1.5 text-[11px] tabular-nums">
         <div>
-          <div class="flex justify-between"><span>Semantic G_sem</span><b>sigma = 43.6</b></div>
-          <div class="text-[10px] text-[#6B7280]">gamma = 61.91, lambda = 1.42</div>
+          <div class="flex justify-between"><span>Semantic <i>G</i><sub>sem</sub></span><b>&sigma; = 43.6</b></div>
+          <div class="text-[10px] text-[#6B7280]">&gamma; = 61.91, &lambda; = 1.42</div>
         </div>
         <div>
-          <div class="flex justify-between"><span>Keyword G_kw</span><b>sigma = 23.3</b></div>
-          <div class="text-[10px] text-[#6B7280]">gamma = 28.59, lambda = 1.23</div>
+          <div class="flex justify-between"><span>Keyword <i>G</i><sub>kw</sub></span><b>&sigma; = 23.3</b></div>
+          <div class="text-[10px] text-[#6B7280]">&gamma; = 28.59, &lambda; = 1.23</div>
         </div>
       </div>
     </div>
     <div class="soft-card text-[11.5px] space-y-1.5">
       <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#334E68]">Answer to RQ1</div>
-      <p class="leading-snug">Clustering, path length, and unweighted modularity all exceed 50 configuration nulls by <b>z &gt; 88</b>. Only G_kw is assortative beyond its degree sequence (<b>z = 103.6</b> vs. <b>z = 2.0</b> in G_sem).</p>
+      <p class="leading-snug">Clustering, path length, and unweighted modularity all exceed 50 configuration nulls by <b>z &gt; 88</b>. Only <i>G</i><sub>kw</sub> is assortative beyond its degree sequence (<b>z = 103.6</b> vs. <b>z = 2.0</b> in <i>G</i><sub>sem</sub>).</p>
     </div>
   </div>
 </div>
@@ -401,19 +398,19 @@ HANDOFF: That completes RQ1. I now hand over to Samil for communities, subfields
   <div class="col-span-5 flex flex-col gap-2 justify-between text-[11.2px]">
     <div class="soft-card space-y-1">
       <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#B45309]">Why 64 vs. 15 Communities?</div>
-      <p class="leading-snug">G_kw's 64.4 communities include 52 singleton isolates, leaving <b>10 non-trivial tracks</b> (&ge;20 papers). All <b>15 G_sem communities</b> are non-trivial (69-350 papers, centroid cosine &ge; 0.880).</p>
+      <p class="leading-snug"><i>G</i><sub>kw</sub>'s 64.4 communities include 52 singleton isolates, leaving <b>10 non-trivial tracks</b> (&ge;20 papers). All <b>15 <i>G</i><sub>sem</sub> communities</b> are non-trivial (69-350 papers, centroid cosine &ge; 0.880).</p>
     </div>
     <div class="soft-card space-y-1">
       <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#334E68]">Algorithmic Cross-Checks</div>
       <ul class="pl-4 list-disc space-y-0.5">
-        <li><b>Leiden refinement:</b> 0 disconnected G_sem clusters (NMI = 1.000); 1 split in G_kw (0.997).</li>
-        <li><b>Label Propagation (LPA):</b> corroborates G_sem (NMI = 0.712) but degrades on G_kw cliques (0.514).</li>
-        <li><b>Resolution sweep (gamma 0.5-2.0):</b> G_sem splits smoothly 9 to 24 tracks (Q &ge; 0.738).</li>
+        <li><b>Leiden refinement:</b> 0 disconnected <i>G</i><sub>sem</sub> clusters (NMI = 1.000); 1 split in <i>G</i><sub>kw</sub> (0.997).</li>
+        <li><b>Label Propagation (LPA):</b> corroborates <i>G</i><sub>sem</sub> (NMI = 0.712) but degrades on <i>G</i><sub>kw</sub> cliques (0.514).</li>
+        <li><b>Resolution sweep (&gamma; 0.5-2.0):</b> <i>G</i><sub>sem</sub> splits smoothly 9 to 24 tracks (Q &ge; 0.738).</li>
       </ul>
     </div>
     <div class="soft-card space-y-1">
       <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#0F766E]">Interdisciplinary Overlap</div>
-      <p class="leading-snug">~18-20% of papers have &ge;25% neighbors in two or more tracks (517 in G_kw; 467 in G_sem; 431 overlapping nodes via k=4 clique percolation).</p>
+      <p class="leading-snug">~18-20% of papers have &ge;25% neighbors in two or more tracks (517 in <i>G</i><sub>kw</sub>; 467 in <i>G</i><sub>sem</sub>; 431 overlapping nodes via k=4 clique percolation).</p>
     </div>
   </div>
 </div>
@@ -433,7 +430,7 @@ Notice that the 7 amber bars at the bottom (Tracks #9-15, 792 papers) are not a 
     <ChartSlidePanel kind="cross-alignment" />
   </div>
   <div class="flex items-center justify-between">
-    <div class="src-note">Kuhn-Munkres diagonal matching of top 10 cleaned G_kw tracks vs. top 12 G_sem tracks (N = 2,628). Dashed line separates extra semantic tracks S#7 and S#10.</div>
+    <div class="src-note">Kuhn-Munkres diagonal matching of top 10 cleaned <i>G</i><sub>kw</sub> tracks vs. top 12 <i>G</i><sub>sem</sub> tracks (N = 2,628). Dashed line separates extra semantic tracks S#7 and S#10.</div>
     <div class="fig-cap !mt-0.5">Cross-Layer Track Mapping</div>
   </div>
 </div>
@@ -454,7 +451,7 @@ Because cross-layer NMI (0.289) sits far below within-layer seed stability (0.73
   <div class="flex-1 min-h-0">
     <SubfieldExplorer />
   </div>
-  <div class="src-note">Hierarchical weighted Louvain inside the 5 largest G_sem communities (internal Q = 0.467-0.671) and spectral cut of Tracks #9-15 (Q = 0.815, norm. Fiedler 0.0092).</div>
+  <div class="src-note">Hierarchical weighted Louvain inside the 5 largest <i>G</i><sub>sem</sub> communities (internal Q = 0.467-0.671) and spectral cut of Tracks #9-15 (Q = 0.815, norm. Fiedler 0.0092).</div>
 </div>
 
 <!--
@@ -489,9 +486,9 @@ Click through the buttons to inspect real sub-communities inside our macro track
 <!--
 [Presenter 2 | 12:45-13:45]
 LIVE DEMO CUE:
-1. On the left WebGL graph (G_sem), click "PageRank" -> "Betweenness" -> "Eigenvector": watch Eigenvector collapse onto one single dense cluster!
-2. Point to the right 8x8 heatmap for G_sem: Deg/Str/PR/Katz align tightly (rho >= 0.85), while Eigenvector decouples (rho <= 0.17) due to community localization.
-3. Toggle the heatmap to G_kw: all spectral and reachability metrics align tightly (rho >= 0.78) because CNN/method cliques dominate every score at once.
+1. On the left WebGL graph (<i>G</i><sub>sem</sub>), click "PageRank" -> "Betweenness" -> "Eigenvector": watch Eigenvector collapse onto one single dense cluster!
+2. Point to the right 8x8 heatmap for <i>G</i><sub>sem</sub>: Deg/Str/PR/Katz align tightly (&rho; &ge; 0.85), while Eigenvector decouples (&rho; &le; 0.17) due to community localization.
+3. Toggle the heatmap to <i>G</i><sub>kw</sub>: all spectral and reachability metrics align tightly (&rho; &ge; 0.78) because CNN/method cliques dominate every score at once.
 -->
 
 ---
@@ -504,11 +501,11 @@ LIVE DEMO CUE:
       <ChartSlidePanel kind="ga-roles" />
     </div>
     <div class="fig-cap">Guimera-Amaral Role Cartography</div>
-    <div class="src-note">Within-module degree z_i vs. participation P_i (N = 2,628). Hubs (z_i &ge; 2.5): provincial (P &le; 0.30) vs. connector (0.30 &lt; P &le; 0.75).</div>
+    <div class="src-note">Within-module degree <i>z</i><sub>i</sub> vs. participation <i>P</i><sub>i</sub> (N = 2,628). Hubs (<i>z</i><sub>i</sub> &ge; 2.5): provincial (P &le; 0.30) vs. connector (0.30 &lt; P &le; 0.75).</div>
   </div>
   <div class="col-span-4 flex flex-col gap-2 justify-between text-[11.2px]">
     <div class="soft-card space-y-1.5">
-      <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#334E68]">Keyword Layer G_kw</div>
+      <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#334E68]">Keyword Layer <i>G</i><sub>kw</sub></div>
       <ul class="pl-4 list-disc space-y-1">
         <li><b>27 connector hubs</b> vs. 8 provincial hubs (generic tags bridge tracks).</li>
         <li>Freeman degree centralization: <b>0.1038</b> (4x higher).</li>
@@ -516,7 +513,7 @@ LIVE DEMO CUE:
       </ul>
     </div>
     <div class="soft-card space-y-1.5">
-      <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#B45309]">Semantic Layer G_sem</div>
+      <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#B45309]">Semantic Layer <i>G</i><sub>sem</sub></div>
       <ul class="pl-4 list-disc space-y-1">
         <li><b>81 provincial hubs</b> vs. only 2 connector hubs (deep subfield anchors).</li>
         <li>Freeman degree centralization: <b>0.0255</b>.</li>
@@ -529,7 +526,7 @@ LIVE DEMO CUE:
 <!--
 [Presenter 2 | 13:45-14:35]
 LIVE DEMO CUE:
-Toggle between "Keyword G_kw (27 Connector Hubs)" and "Semantic G_sem (81 Provincial Hubs)"!
+Toggle between "Keyword <i>G</i><sub>kw</sub> (27 Connector Hubs)" and "Semantic <i>G</i><sub>sem</sub> (81 Provincial Hubs)"!
 Notice the exact opposite hub architecture: keyword hubs sit to the right of P = 0.30 (e.g., an FPGA-based CNN paper bridging hardware and vision), whereas semantic hubs stack to the left of P = 0.30 (led by Comparison of Object Tracking Methods at z = 9.25, P = 0.14).
 -->
 
@@ -541,16 +538,16 @@ Notice the exact opposite hub architecture: keyword hubs sit to the right of P =
   <div class="flex-1 min-h-0">
     <MultiplexStack />
   </div>
-  <div class="src-note">Kivela et al. density-normalized participation P_norm (mean 0.734; 68.2% truly multiplex) and 2N x 2N supra-adjacency multiplex PageRank across coupling omega.</div>
+  <div class="src-note">Kivela et al. density-normalized participation <i>P</i><sub>norm</sub> (mean 0.734; 68.2% truly multiplex) and 2N x 2N supra-adjacency multiplex PageRank across coupling &omega;.</div>
 </div>
 
 <!--
 [Presenter 2 | 14:35-15:40]
 LIVE DEMO CUE:
-Here we inspect the real two-layer multiplex structure directly: upper plane is G_kw, lower plane is G_sem, dashed vertical lines connect the exact same paper across both layers.
-1. Click "Object Tracking" and "Visual Place Rec." (P_norm = 0.987): well anchored in both planes.
+Here we inspect the real two-layer multiplex structure directly: upper plane is <i>G</i><sub>kw</sub>, lower plane is <i>G</i><sub>sem</sub>, dashed vertical lines connect the exact same paper across both layers.
+1. Click "Object Tracking" and "Visual Place Rec." (<i>P</i><sub>norm</sub> = 0.987): well anchored in both planes.
 2. Click "YouTube Sentiment (#1 KW Degree)": massive keyword clique upstairs, sparse overlap downstairs.
-3. Click coupling omega = 0.1 -> 1.0 -> 10.0 on the top-right to watch Multiplex PageRank shift from keyword-weighted (0.864 / 0.648) to balanced (0.731 / 0.790) to semantic-weighted (0.620 / 0.859), solving the low single-layer agreement (rho = +0.248).
+3. Click coupling &omega; = 0.1 -> 1.0 -> 10.0 on the top-right to watch Multiplex PageRank shift from keyword-weighted (0.864 / 0.648) to balanced (0.731 / 0.790) to semantic-weighted (0.620 / 0.859), solving the low single-layer agreement (&rho; = +0.248).
 -->
 
 ---
@@ -563,16 +560,12 @@ Here we inspect the real two-layer multiplex structure directly: upper plane is 
       <ChartSlidePanel kind="rq3-yearly" />
     </div>
     <div class="fig-cap">Yearly Structure Versus Size Control</div>
-    <div class="src-note">50 random subsamples of N = 259 papers per edition (seeds 42-91) and 50 ER graphs for Q/Q_ER. Per-year semantic k-NN eliminates the 2023 induced 13.5% LCC collapse.</div>
+    <div class="src-note">50 random subsamples of N = 259 papers per edition (seeds 42-91) and 50 ER graphs for Q/<i>Q</i><sub>ER</sub>. Per-year semantic k-NN eliminates the 2023 induced 13.5% LCC collapse.</div>
   </div>
-  <div class="col-span-4 flex flex-col gap-2.5 justify-between text-[11.2px]">
+  <div class="col-span-4 flex flex-col justify-center text-[11.2px]">
     <div class="soft-card space-y-1.5">
       <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#334E68]">Edition-Size Illusion</div>
-      <p class="leading-snug">At full size, G_kw average degree swings from 9.11 (2020) down to 5.20 (2023) and up to 10.74 (2026), tracking paper count (259 to 540).</p>
-    </div>
-    <div class="soft-card space-y-1.5">
-      <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#B45309]">True Annual Stability</div>
-      <p class="leading-snug">Subsampled to 259 papers, the monotonic trend disappears: G_sem holds clustering 0.41-0.44, modularity 0.60-0.64, and Q/Q_ER 2.71-2.88 every single year.</p>
+      <p class="leading-snug">At full size, <i>G</i><sub>kw</sub> average degree swings from 9.11 (2020) down to 5.20 (2023) and up to 10.74 (2026), tracking paper count (259 to 540).</p>
     </div>
   </div>
 </div>
@@ -580,8 +573,8 @@ Here we inspect the real two-layer multiplex structure directly: upper plane is 
 <!--
 [Presenter 2 | 15:40-16:25]
 LIVE DEMO CUE:
-Toggle "Full Edition Illusion" first to show how G_kw degree mimics the grey edition-size bars.
-Then click "Size-Matched (N = 259, 50 draws)" to show that once edition size is controlled, yearly modularity and Q/Q_ER stay remarkably flat across all seven editions.
+Toggle "Full Edition Illusion" first to show how <i>G</i><sub>kw</sub> degree mimics the grey edition-size bars.
+Then click "Size-Matched (N = 259, 50 draws)" to show that once edition size is controlled, yearly modularity and Q/<i>Q</i><sub>ER</sub> stay remarkably flat across all seven editions.
 -->
 
 ---
@@ -596,26 +589,44 @@ Then click "Size-Matched (N = 259, 50 draws)" to show that once edition size is 
     <div class="fig-cap">Observed vs. 50-Run Time Controls</div>
     <div class="src-note">Early (2020-2023, N = 1,380) vs. Late (2024-2026, N = 1,248) against 50 random-start and period-shuffle controls (shaded band: |z| &le; 2).</div>
   </div>
-  <div class="col-span-5 flex flex-col gap-2 justify-between text-[11.2px]">
-    <div class="soft-card space-y-1">
-      <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#334E68]">No Structural Reorganization</div>
-      <p class="leading-snug">Central-paper retention (81.9% in G_kw, 71.1% in G_sem) and community continuation (73.2% / 89.3%), splits, mergers, and NMI all stay inside 50-run controls without time order.</p>
-    </div>
-    <div class="soft-card space-y-1">
-      <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#B45309]">One Breakout Keyword</div>
-      <p class="leading-snug">In G_sem, <b>class imbalance</b> (18 to 41 papers) rises from 0.28 to 0.58 (<b>z = +4.74</b>, exceeding the 50-shuffle maximum of 4.36). <b>FPGA implementation</b> slides outward in both layers.</p>
-    </div>
-    <div class="soft-card space-y-1">
-      <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#0F766E]">Popularity Coupling Contrast</div>
-      <p class="leading-snug">Keyword position gain tracks paper-share growth in G_kw (<b>rho = +0.53</b>), but nearly vanishes in G_sem (<b>rho = +0.12</b>).</p>
-    </div>
+  <div class="col-span-5 flex flex-col min-h-0">
+    <table class="clean-table ctrl-table">
+      <thead>
+        <tr><th>Measure</th><th class="num">Observed</th><th class="num">Control</th><th class="num">z</th></tr>
+      </thead>
+      <tbody>
+          <tr class="grp"><td colspan="4"><i>G</i><sub>kw</sub></td></tr>
+          <tr><td>Central retained (%)</td><td class="num">81.9</td><td class="num">85.9 &plusmn; 2.7</td><td class="num">&minus;1.50</td></tr>
+          <tr><td>Keyword |&Delta;P|</td><td class="num">0.080</td><td class="num">0.072 &plusmn; 0.006</td><td class="num">+1.38</td></tr>
+          <tr><td>Comm. continued (%)</td><td class="num">73.2</td><td class="num">72.5 &plusmn; 5.9</td><td class="num">+0.12</td></tr>
+          <tr><td>Comm. split (%)</td><td class="num">21.1</td><td class="num">23.4 &plusmn; 5.9</td><td class="num">&minus;0.40</td></tr>
+          <tr><td>Comm. merged (%)</td><td class="num">16.0</td><td class="num">11.6 &plusmn; 5.3</td><td class="num">+0.84</td></tr>
+          <tr><td>Partition NMI</td><td class="num">0.582</td><td class="num">0.559 &plusmn; 0.019</td><td class="num">+1.18</td></tr>
+          <tr class="grp"><td colspan="4"><i>G</i><sub>sem</sub></td></tr>
+          <tr><td>Central retained (%)</td><td class="num">71.1</td><td class="num">62.5 &plusmn; 4.1</td><td class="num"><b>+2.07</b></td></tr>
+          <tr><td>Keyword |&Delta;P|</td><td class="num">0.098</td><td class="num">0.087 &plusmn; 0.007</td><td class="num">+1.73</td></tr>
+          <tr><td>Comm. continued (%)</td><td class="num">89.3</td><td class="num">91.3 &plusmn; 3.0</td><td class="num">&minus;0.65</td></tr>
+          <tr><td>Comm. split (%)</td><td class="num">20.9</td><td class="num">18.1 &plusmn; 4.7</td><td class="num">+0.58</td></tr>
+          <tr><td>Comm. merged (%)</td><td class="num">7.6</td><td class="num">4.4 &plusmn; 3.9</td><td class="num">+0.83</td></tr>
+          <tr><td>Partition NMI</td><td class="num">0.715</td><td class="num">0.727 &plusmn; 0.013</td><td class="num">&minus;0.94</td></tr>
+      </tbody>
+    </table>
+    <div class="src-note mt-1.5">Control: mean &plusmn; SD over 50 runs without time order (random start; period shuffle for &Delta;P).</div>
   </div>
 </div>
+
+<style>
+.ctrl-table { font-size: 10.6px; }
+.ctrl-table th, .ctrl-table td { padding: 0.17rem 0.4rem; }
+.ctrl-table tr.grp td { font-weight: 700; color: #334E68; background: #F3EEE5; padding-top: 0.22rem; }
+</style>
 
 <!--
 [Presenter 2 | 16:25-17:15]
 Adding 1,248 late papers shifts ranks even in a stationary corpus. Our 50-run controls remove time order to isolate real temporal change.
-Every aggregate structural metric sits within the shaded control band: the 81.9% vs. 71.1% retention gap between layers is a construction effect (new papers displace top-10 semantic neighbors), not faster semantic turnover.
+All metrics except <i>G</i><sub>sem</sub> retention (z = +2.07, slightly more persistent than the control) sit within the shaded band: the 81.9% vs. 71.1% retention gap between layers is a construction effect (new papers displace top-10 semantic neighbors), not faster semantic turnover.
+One breakout keyword: in <i>G</i><sub>sem</sub>, class imbalance (18 to 41 papers) rises from 0.28 to 0.58 (z = +4.74, exceeding the 50-shuffle maximum of 4.36); FPGA implementation slides outward in both layers.
+Popularity coupling: keyword position gain tracks paper-share growth in <i>G</i><sub>kw</sub> (&rho; = +0.53) but nearly vanishes in <i>G</i><sub>sem</sub> (&rho; = +0.12).
 -->
 
 ---
@@ -628,26 +639,26 @@ Every aggregate structural metric sits within the shaded control band: the 81.9%
       <ChartSlidePanel kind="rq3-shifts" />
     </div>
     <div class="fig-cap">Keyword and Track Share Shifts</div>
-    <div class="src-note">Asterisks (*) mark Fisher exact p_Holm &lt; 0.05 across 326 tested keywords. Vision-language models (0 to 14, +1.12 pp, p = 0.009) is the 4th significant riser.</div>
+    <div class="src-note">Asterisks (*) mark Fisher exact <i>p</i><sub>Holm</sub> &lt; 0.05 across 326 tested keywords. Vision-language models (0 to 14, +1.12 pp, p = 0.009) is the 4th significant riser.</div>
   </div>
   <div class="col-span-5 flex flex-col justify-between gap-2 text-[11px]">
     <div>
       <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#B45309] mb-1">Holm Community Trends (Exp. 47.5% Late)</div>
       <table class="clean-table">
         <thead>
-          <tr><th>Community</th><th>Layer</th><th class="num">Late %</th><th class="num">Ratio</th><th class="num">p_Holm</th></tr>
+          <tr><th>Community</th><th>Layer</th><th class="num">Late %</th><th class="num">Ratio</th><th class="num"><i>p</i><sub>Holm</sub></th></tr>
         </thead>
         <tbody>
-          <tr><td>Wireless/Optical</td><td>G_kw</td><td class="num">38.5</td><td class="num">0.69</td><td class="num">0.012</td></tr>
-          <tr><td><b>Wireless/Optical</b></td><td><b>G_sem</b></td><td class="num"><b>30.5</b></td><td class="num"><b>0.49</b></td><td class="num"><b>8.6e-6</b></td></tr>
-          <tr><td><b>Turkish NLP/LLMs</b></td><td><b>G_kw</b></td><td class="num"><b>60.2</b></td><td class="num"><b>1.68</b></td><td class="num"><b>2.5e-4</b></td></tr>
-          <tr><td>Turkish NLP/LLMs</td><td>G_sem</td><td class="num">54.4</td><td class="num">1.32</td><td class="num">0.357</td></tr>
+          <tr><td>Wireless/Optical</td><td><i>G</i><sub>kw</sub></td><td class="num">38.5</td><td class="num">0.69</td><td class="num">0.012</td></tr>
+          <tr><td><b>Wireless/Optical</b></td><td><b><i>G</i><sub>sem</sub></b></td><td class="num"><b>30.5</b></td><td class="num"><b>0.49</b></td><td class="num"><b>8.6e-6</b></td></tr>
+          <tr><td><b>Turkish NLP/LLMs</b></td><td><b><i>G</i><sub>kw</sub></b></td><td class="num"><b>60.2</b></td><td class="num"><b>1.68</b></td><td class="num"><b>2.5e-4</b></td></tr>
+          <tr><td>Turkish NLP/LLMs</td><td><i>G</i><sub>sem</sub></td><td class="num">54.4</td><td class="num">1.32</td><td class="num">0.357</td></tr>
         </tbody>
       </table>
     </div>
     <div class="soft-card space-y-1.5 leading-snug">
       <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#334E68]">Integration Into Existing Tracks</div>
-      <p>No community crosses 75% late share to form an isolated new island: <b>58 of 59 LLM papers</b> attach to the existing Turkish NLP track in G_kw (45 of 59 in G_sem).</p>
+      <p>No community crosses 75% late share to form an isolated new island: <b>58 of 59 LLM papers</b> attach to the existing Turkish NLP track in <i>G</i><sub>kw</sub> (45 of 59 in <i>G</i><sub>sem</sub>).</p>
     </div>
   </div>
 </div>
@@ -698,11 +709,11 @@ Cross-checking SIU abstracts against the McCreery and Naser (2026) engineering m
 <div class="grid grid-cols-3 gap-3 mb-3">
   <div class="soft-card text-[11.2px] space-y-1">
     <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#B45309]">RQ1: Topology and Nulls</div>
-    <p class="leading-snug">Both layers are modular small worlds (sigma = 23.3 and 43.6; z &gt; 88 vs. 50 config nulls) with steep non-BA degree tails. Only G_kw is strongly assortative (+0.401).</p>
+    <p class="leading-snug">Both layers are modular small worlds (&sigma; = 23.3 and 43.6; z &gt; 88 vs. 50 config nulls) with steep non-BA degree tails. Only <i>G</i><sub>kw</sub> is strongly assortative (+0.401).</p>
   </div>
   <div class="soft-card text-[11.2px] space-y-1">
     <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#334E68]">RQ2: Complementary Layers</div>
-    <p class="leading-snug">G_kw forms method cliques with 27 connector hubs; G_sem forms 15 resilient tracks with 81 provincial hubs. Multiplex PageRank bridges both (rho = 0.731 / 0.790).</p>
+    <p class="leading-snug"><i>G</i><sub>kw</sub> forms method cliques with 27 connector hubs; <i>G</i><sub>sem</sub> forms 15 resilient tracks with 81 provincial hubs. Multiplex PageRank bridges both (&rho; = 0.731 / 0.790).</p>
   </div>
   <div class="soft-card text-[11.2px] space-y-1">
     <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#0F766E]">RQ3: Stable Structure, Shifting Content</div>
@@ -719,7 +730,7 @@ Cross-checking SIU abstracts against the McCreery and Naser (2026) engineering m
     </ul>
     <ul class="pl-4 list-disc space-y-1">
       <li>Symmetric k-NN imposes a k &ge; 10 degree floor (flattening assortativity), whereas fixed CLR breaks yearly N = 259 connectivity.</li>
-      <li>Period comparisons retain early papers in G_full and test recurring keywords under fixed percentile cutoffs.</li>
+      <li>Period comparisons retain early papers in <i>G</i><sub>full</sub> and test recurring keywords under fixed percentile cutoffs.</li>
     </ul>
   </div>
 </div>

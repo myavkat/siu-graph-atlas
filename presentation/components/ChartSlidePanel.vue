@@ -429,16 +429,19 @@ const option = computed<any>(() => {
       backgroundColor: '#FBF9F5',
       textStyle: baseFont,
       tooltip: { trigger: 'axis' },
-      legend: { top: 4, textStyle: { fontSize: 10.5 } },
-      grid: { left: 58, right: 56, top: 38, bottom: 28 },
+      legend: { top: 2, itemGap: 8, itemWidth: 18, textStyle: { fontSize: 9.5 } },
+      grid: { left: 58, right: 56, top: 52, bottom: 28 },
       xAxis: { type: 'category', data: yrs },
       yAxis: [
-        { type: 'value', name: 'Size-Matched Q (N=259)', nameLocation: 'middle', nameGap: 40, min: 0.45, max: 0.80, axisLabel: { color: ACCENT }, nameTextStyle: { fontSize: 10, color: ACCENT }, splitLine: { lineStyle: { color: '#E5DFD5', type: 'dashed' } } },
+        { type: 'value', name: 'Size-Matched Q and C (N=259)', nameLocation: 'middle', nameGap: 40, min: 0.3, max: 0.8, axisLabel: { color: ACCENT }, nameTextStyle: { fontSize: 10, color: ACCENT }, splitLine: { lineStyle: { color: '#E5DFD5', type: 'dashed' } } },
         { type: 'value', name: 'Q / Q_ER Ratio', nameLocation: 'middle', nameGap: 36, min: 1.0, max: 3.2, axisLabel: { color: TEAL }, nameTextStyle: { fontSize: 10, color: TEAL }, splitLine: { show: false } },
       ],
       series: [
         { name: 'G_kw Size-Matched Q', type: 'line', yAxisIndex: 0, symbolSize: 7, itemStyle: { color: SLATE }, lineStyle: { width: 2.3 }, data: yrs.map((y) => Number(m.rq3.yearly_size_matched[y].keyword.louvain_q.toFixed(3))) },
         { name: 'G_sem Size-Matched Q', type: 'line', yAxisIndex: 0, symbolSize: 7, itemStyle: { color: ACCENT }, lineStyle: { width: 2.5 }, data: yrs.map((y) => Number(m.rq3.yearly_size_matched[y].semantic.louvain_q.toFixed(3))) },
+        { name: 'G_kw Size-Matched C', type: 'line', yAxisIndex: 0, symbol: 'rect', symbolSize: 6, itemStyle: { color: SLATE }, lineStyle: { width: 2, type: 'dotted' }, data: yrs.map((y) => Number(m.rq3.yearly_size_matched[y].keyword.avg_local_clustering.toFixed(3))) },
+        { name: 'G_sem Size-Matched C', type: 'line', yAxisIndex: 0, symbol: 'rect', symbolSize: 6, itemStyle: { color: ACCENT }, lineStyle: { width: 2, type: 'dotted' }, data: yrs.map((y) => Number(m.rq3.yearly_size_matched[y].semantic.avg_local_clustering.toFixed(3))) },
+        { name: 'G_kw Q / Q_ER', type: 'line', yAxisIndex: 1, symbol: 'triangle', symbolSize: 7, itemStyle: { color: MUTED }, lineStyle: { width: 2, type: 'dashed' }, data: yrs.map((y) => Number(m.rq3.yearly_er_ratios[y].keyword.louvain_q.ratio.toFixed(2))) },
         { name: 'G_sem Q / Q_ER (stable 2.71-2.88)', type: 'line', yAxisIndex: 1, symbolSize: 6, itemStyle: { color: TEAL }, lineStyle: { width: 2, type: 'dashed' }, data: yrs.map((y) => Number(m.rq3.yearly_er_ratios[y].semantic.louvain_q.ratio.toFixed(2))) },
       ],
     }
@@ -605,10 +608,10 @@ const option = computed<any>(() => {
   <div class="flex flex-col h-full gap-1.5">
     <!-- Optional interactive controls per chart kind -->
     <div v-if="kind === 'degree-diagnostics'" class="flex items-center gap-1.5 flex-wrap">
-      <button class="pill-btn" :class="{ active: degTab === 'ccdf' }" @click="degTab = 'ccdf'">CCDF P(K >= k)</button>
-      <button class="pill-btn" :class="{ active: degTab === 'knn' }" @click="degTab = 'knn'">Neighbor Degree k_nn(k)</button>
+      <button class="pill-btn" :class="{ active: degTab === 'ccdf' }" @click="degTab = 'ccdf'">CCDF P(K &ge; k)</button>
+      <button class="pill-btn" :class="{ active: degTab === 'knn' }" @click="degTab = 'knn'">Neighbor Degree <i>k</i><sub>nn</sub>(<i>k</i>)</button>
       <button class="pill-btn" :class="{ active: degTab === 'ck' }" @click="degTab = 'ck'">Clustering C(k)</button>
-      <button class="pill-btn" :class="{ active: degTab === 'rich' }" @click="degTab = 'rich'">Rich-Club phi_norm(k)</button>
+      <button class="pill-btn" :class="{ active: degTab === 'rich' }" @click="degTab = 'rich'">Rich-Club &phi;<sub>norm</sub>(<i>k</i>)</button>
     </div>
 
     <div v-else-if="kind === 'null-validation'" class="flex items-center justify-between flex-wrap gap-1.5">
@@ -635,15 +638,15 @@ const option = computed<any>(() => {
     <div v-else-if="kind === 'centrality-heatmap'" class="flex items-center justify-between gap-1">
       <span class="text-[10.5px] font-bold text-[#6B7280] uppercase">8x8 Spearman Matrix</span>
       <div class="flex items-center gap-1">
-        <button class="pill-btn" :class="{ active: centLayer === 'semantic' }" @click="centLayer = 'semantic'">G_sem</button>
-        <button class="pill-btn" :class="{ active: centLayer === 'keyword' }" @click="centLayer = 'keyword'">G_kw</button>
+        <button class="pill-btn" :class="{ active: centLayer === 'semantic' }" @click="centLayer = 'semantic'"><i>G</i><sub>sem</sub></button>
+        <button class="pill-btn" :class="{ active: centLayer === 'keyword' }" @click="centLayer = 'keyword'"><i>G</i><sub>kw</sub></button>
       </div>
     </div>
 
     <div v-else-if="kind === 'ga-roles'" class="flex items-center justify-between flex-wrap gap-1.5">
       <div class="flex items-center gap-1.5">
-        <button class="pill-btn" :class="{ active: gaLayer === 'keyword' }" @click="gaLayer = 'keyword'">Keyword G_kw (27 Connector Hubs)</button>
-        <button class="pill-btn" :class="{ active: gaLayer === 'semantic' }" @click="gaLayer = 'semantic'">Semantic G_sem (81 Provincial Hubs)</button>
+        <button class="pill-btn" :class="{ active: gaLayer === 'keyword' }" @click="gaLayer = 'keyword'">Keyword <i>G</i><sub>kw</sub> (27 Connector Hubs)</button>
+        <button class="pill-btn" :class="{ active: gaLayer === 'semantic' }" @click="gaLayer = 'semantic'">Semantic <i>G</i><sub>sem</sub> (81 Provincial Hubs)</button>
       </div>
       <span class="text-[10.5px] text-[#6B7280]">Hover any dot to inspect paper title</span>
     </div>
@@ -653,7 +656,7 @@ const option = computed<any>(() => {
         <button class="pill-btn" :class="{ active: yearlyMode === 'size_matched' }" @click="yearlyMode = 'size_matched'">Size-Matched (N = 259, 50 draws)</button>
         <button class="pill-btn" :class="{ active: yearlyMode === 'full' }" @click="yearlyMode = 'full'">Full Edition Illusion</button>
       </div>
-      <span class="text-[10.5px] text-[#6B7280]">Rolling 2-yr G_sem Q: 0.685-0.713 (100% LCC)</span>
+      <span class="text-[10.5px] text-[#6B7280]">Rolling 2-yr <i>G</i><sub>sem</sub> Q: 0.685-0.713 (100% LCC)</span>
     </div>
 
     <div v-else-if="kind === 'rq3-shifts'" class="flex items-center justify-between flex-wrap gap-1.5">

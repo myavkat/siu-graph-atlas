@@ -95,7 +95,7 @@ const hoveredPaper = computed(() => {
         </button>
       </div>
       <div class="flex items-center gap-1 bg-[#F3EEE5] border border-[#E5DFD5] rounded-full px-2 py-0.5 text-[10px] shrink-0">
-        <span class="font-bold text-[#6B7280] uppercase mr-0.5">omega</span>
+        <span class="font-bold text-[#6B7280] uppercase mr-0.5"><span class="sym">&omega;</span></span>
         <button v-for="w in (['0.1', '1.0', '10.0'] as const)" :key="w" class="pill-btn !px-1.5 !py-0 !text-[10px]" :class="{ active: omega === w }" @click="omega = w">{{ w }}</button>
       </div>
     </div>
@@ -113,7 +113,7 @@ const hoveredPaper = computed(() => {
               stroke="#D6CFC2"
               stroke-width="1.3"
             />
-            <text x="60" y="145" style="font-size: 11px; font-weight: 700; fill: #334E68; font-family: Inter, sans-serif;">Upper: Keyword Overlap (G_kw)</text>
+            <text x="60" y="145" style="font-size: 11px; font-weight: 700; fill: #334E68; font-family: Inter, sans-serif;">Upper: Keyword Overlap (<tspan font-style="italic">G</tspan><tspan dy="3" style="font-size: 8px">kw</tspan><tspan dy="-3">)</tspan></text>
 
             <!-- Lower Plane Parallelogram (Semantic Layer) -->
             <polygon
@@ -123,7 +123,7 @@ const hoveredPaper = computed(() => {
               stroke="#CBD5E1"
               stroke-width="1.3"
             />
-            <text x="60" y="289" style="font-size: 11px; font-weight: 700; fill: #B45309; font-family: Inter, sans-serif;">Lower: Semantic k-NN (G_sem)</text>
+            <text x="60" y="289" style="font-size: 11px; font-weight: 700; fill: #B45309; font-family: Inter, sans-serif;">Lower: Semantic k-NN (<tspan font-style="italic">G</tspan><tspan dy="3" style="font-size: 8px">sem</tspan><tspan dy="-3">)</tspan></text>
 
             <!-- Vertical Inter-Layer Identity Links -->
             <line
@@ -196,15 +196,15 @@ const hoveredPaper = computed(() => {
             />
 
             <!-- Compact Ego Labels -->
-            <text x="303" y="88" style="font-size: 10px; font-weight: 700; fill: #1F2933; font-family: Inter, sans-serif;">Focal (G_kw)</text>
-            <text x="303" y="232" style="font-size: 10px; font-weight: 700; fill: #1F2933; font-family: Inter, sans-serif;">Focal (G_sem)</text>
+            <text x="303" y="88" style="font-size: 10px; font-weight: 700; fill: #1F2933; font-family: Inter, sans-serif;">Focal (<tspan font-style="italic">G</tspan><tspan dy="3" style="font-size: 7.5px">kw</tspan><tspan dy="-3">)</tspan></text>
+            <text x="303" y="232" style="font-size: 10px; font-weight: 700; fill: #1F2933; font-family: Inter, sans-serif;">Focal (<tspan font-style="italic">G</tspan><tspan dy="3" style="font-size: 7.5px">sem</tspan><tspan dy="-3">)</tspan></text>
           </svg>
 
           <div
             v-if="hoveredPaper"
             class="absolute left-2 top-2 bg-white/95 border border-[#B45309] rounded px-2 py-0.5 text-[9.5px] text-[#1F2933] shadow-sm pointer-events-none"
           >
-            <b>{{ hoveredPaper.title }}</b> ({{ hoveredPaper.year }}) | k_kw={{ hoveredPaper.dk }}, k_sem={{ hoveredPaper.ds }}, P_norm={{ hoveredPaper.pnorm }}
+            <b>{{ hoveredPaper.title }}</b> ({{ hoveredPaper.year }}) | <i>k</i><sub>kw</sub>={{ hoveredPaper.dk }}, <i>k</i><sub>sem</sub>={{ hoveredPaper.ds }}, <i>P</i><sub>norm</sub>={{ hoveredPaper.pnorm }}
           </div>
         </div>
         <div class="fig-cap">Stacked Multiplex Ego</div>
@@ -218,11 +218,11 @@ const hoveredPaper = computed(() => {
           <div class="text-[9.8px] text-[#6B7280]">{{ ego.caption }} ({{ ego.year }})</div>
           <div class="grid grid-cols-2 gap-1 pt-0.5 text-[10px] tabular-nums">
             <div class="bg-white rounded px-1.5 py-0.5 border border-[#E5DFD5]">
-              <div class="text-[8.8px] text-[#6B7280]">k_kw / k_sem</div>
+              <div class="text-[8.8px] text-[#6B7280]"><i>k</i><sub>kw</sub> / <i>k</i><sub>sem</sub></div>
               <div class="font-bold text-[#1F2933]">{{ ego.dk }} / {{ ego.ds }}</div>
             </div>
             <div class="bg-white rounded px-1.5 py-0.5 border border-[#E5DFD5]">
-              <div class="text-[8.8px] text-[#6B7280]">Kivela P_norm</div>
+              <div class="text-[8.8px] text-[#6B7280]">Kivela <i>P</i><sub>norm</sub></div>
               <div class="font-bold text-[#B45309]">{{ ego.pnorm }}</div>
             </div>
             <div class="bg-white rounded px-1.5 py-0.5 border border-[#E5DFD5]">
@@ -230,26 +230,26 @@ const hoveredPaper = computed(() => {
               <div class="font-bold text-[#1F2933]">{{ ego.shared_neighbors }} of 10</div>
             </div>
             <div class="bg-white rounded px-1.5 py-0.5 border border-[#E5DFD5]">
-              <div class="text-[8.8px] text-[#6B7280]">MPR (omega={{ omega }})</div>
+              <div class="text-[8.8px] text-[#6B7280]">MPR (&omega; = {{ omega }})</div>
               <div class="font-bold text-[#334E68]">{{ ego.mpr[omega] }}e-4</div>
             </div>
           </div>
         </div>
 
         <div v-if="omegaStats" class="soft-card !py-1.5 !px-2.5 flex-1 flex flex-col justify-between min-h-0 overflow-hidden">
-          <div class="text-[9.5px] font-bold uppercase tracking-wider text-[#6B7280]">Global Coupling (omega = {{ omega }})</div>
+          <div class="text-[9.5px] font-bold uppercase tracking-wider text-[#6B7280]">Global Coupling (<span class="sym">&omega;</span> = {{ omega }})</div>
           <div class="text-[9.8px] text-[#1F2933] leading-tight">
-            Single-layer PageRank rho = +0.248; supra-adjacency resolves the gap:
+            Single-layer PageRank &rho; = +0.248; supra-adjacency resolves the gap:
           </div>
           <div class="space-y-1 text-[10px] tabular-nums">
             <div>
-              <div class="flex justify-between"><span>vs. Keyword PageRank</span><b>rho = {{ omegaStats.spearman_vs_kw_pr.toFixed(3) }}</b></div>
+              <div class="flex justify-between"><span>vs. Keyword PageRank</span><b>&rho; = {{ omegaStats.spearman_vs_kw_pr.toFixed(3) }}</b></div>
               <div class="h-1.5 bg-white rounded overflow-hidden border border-[#E5DFD5]">
                 <div class="h-full bg-[#334E68] transition-all duration-300" :style="{ width: `${omegaStats.spearman_vs_kw_pr * 100}%` }" />
               </div>
             </div>
             <div>
-              <div class="flex justify-between"><span>vs. Semantic PageRank</span><b>rho = {{ omegaStats.spearman_vs_sem_pr.toFixed(3) }}</b></div>
+              <div class="flex justify-between"><span>vs. Semantic PageRank</span><b>&rho; = {{ omegaStats.spearman_vs_sem_pr.toFixed(3) }}</b></div>
               <div class="h-1.5 bg-white rounded overflow-hidden border border-[#E5DFD5]">
                 <div class="h-full bg-[#B45309] transition-all duration-300" :style="{ width: `${omegaStats.spearman_vs_sem_pr * 100}%` }" />
               </div>

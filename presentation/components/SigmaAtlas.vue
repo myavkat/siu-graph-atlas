@@ -481,16 +481,16 @@ onBeforeUnmount(() => destroySigma())
       <div class="flex items-center gap-1 flex-wrap">
         <button class="pill-btn" :class="{ active: constructionRegime === 'semantic' }" @click="constructionRegime = 'semantic'">Sym k-NN (k=10)</button>
         <button class="pill-btn" :class="{ active: constructionRegime === 'mutual' }" @click="constructionRegime = 'mutual'">Mutual k-NN</button>
-        <button class="pill-btn" :class="{ active: constructionRegime === 'clr' }" @click="constructionRegime = 'clr'">Dynamic CLR (z>=2.5)</button>
-        <button class="pill-btn" :class="{ active: constructionRegime === 'cosine85' }" @click="constructionRegime = 'cosine85'">Static Cosine >=0.85</button>
-        <button class="pill-btn" :class="{ active: constructionRegime === 'keyword' }" @click="constructionRegime = 'keyword'">Keyword (G_kw)</button>
+        <button class="pill-btn" :class="{ active: constructionRegime === 'clr' }" @click="constructionRegime = 'clr'">Dynamic CLR (<i>z</i> &ge; 2.5)</button>
+        <button class="pill-btn" :class="{ active: constructionRegime === 'cosine85' }" @click="constructionRegime = 'cosine85'">Static Cosine &ge; 0.85</button>
+        <button class="pill-btn" :class="{ active: constructionRegime === 'keyword' }" @click="constructionRegime = 'keyword'">Keyword (<i>G</i><sub>kw</sub>)</button>
       </div>
       <div class="flex items-center gap-2.5 text-[11px] text-[#1F2933] bg-[#F3EEE5] border border-[#E5DFD5] rounded-full px-3 py-0.5 tabular-nums">
         <span>M = <b>{{ constructionStats.m }}</b></span>
-        <span>&lt;k&gt; = <b>{{ constructionStats.k }}</b></span>
+        <span>&lang;<i>k</i>&rang; = <b>{{ constructionStats.k }}</b></span>
         <span>Iso = <b :class="constructionStats.iso === '0' ? 'text-[#15803D]' : 'text-[#B91C1C]'">{{ constructionStats.iso }}</b></span>
         <span>LCC = <b>{{ constructionStats.lcc }}</b></span>
-        <span>r_deg = <b>{{ constructionStats.r }}</b></span>
+        <span><i>r</i><sub>deg</sub> = <b>{{ constructionStats.r }}</b></span>
         <span>Q = <b>{{ constructionStats.q }}</b></span>
       </div>
     </div>
@@ -501,7 +501,7 @@ onBeforeUnmount(() => destroySigma())
         <button class="pill-btn" :class="{ active: atlasView === 'keyword' }" @click="atlasView = 'keyword'">Keyword</button>
         <button class="pill-btn" :class="{ active: atlasView === 'semantic' }" @click="atlasView = 'semantic'">Semantic</button>
         <button class="pill-btn" :class="{ active: atlasView === 'overlap' }" @click="atlasView = 'overlap'">Shared Edges (6,244)</button>
-        <button class="pill-btn" :class="{ active: atlasView === 'multiplex' }" @click="atlasView = 'multiplex'">Multiplex P_norm</button>
+        <button class="pill-btn" :class="{ active: atlasView === 'multiplex' }" @click="atlasView = 'multiplex'">Multiplex <i>P</i><sub>norm</sub></button>
       </div>
       <div class="flex items-center gap-1 bg-[#F3EEE5] border border-[#E5DFD5] rounded-full px-2 py-0.5 text-[10.5px]">
         <span class="font-bold text-[#6B7280] uppercase">Hops</span>
@@ -532,8 +532,8 @@ onBeforeUnmount(() => destroySigma())
     <!-- Toolbar: Centrality Switcher -->
     <div v-else class="flex items-center justify-between flex-wrap gap-1.5">
       <div class="flex items-center gap-1">
-        <button class="pill-btn" :class="{ active: centralityLayer === 'semantic' }" @click="centralityLayer = 'semantic'">G_sem</button>
-        <button class="pill-btn" :class="{ active: centralityLayer === 'keyword' }" @click="centralityLayer = 'keyword'">G_kw</button>
+        <button class="pill-btn" :class="{ active: centralityLayer === 'semantic' }" @click="centralityLayer = 'semantic'"><i>G</i><sub>sem</sub></button>
+        <button class="pill-btn" :class="{ active: centralityLayer === 'keyword' }" @click="centralityLayer = 'keyword'"><i>G</i><sub>kw</sub></button>
       </div>
       <div class="flex items-center gap-1 flex-wrap">
         <button class="pill-btn" :class="{ active: centralityMetric === 'deg' }" @click="centralityMetric = 'deg'">Degree</button>
@@ -569,7 +569,7 @@ onBeforeUnmount(() => destroySigma())
         v-else-if="mode === 'atlas' && atlasView === 'multiplex'"
         class="absolute left-2.5 top-2.5 bg-white/92 border border-[#E5DFD5] rounded-lg px-2.5 py-1.5 text-[10px] text-[#1F2933] shadow-sm space-y-1 z-10"
       >
-        <div class="font-bold">Kivela P_norm Roles</div>
+        <div class="font-bold">Kivela <i>P</i><sub>norm</sub> Roles</div>
         <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B45309]" /> Truly multiplex (&gt;0.66): 68.2%</div>
         <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#334E68]" /> Mixed (0.33-0.66): 19.5%</div>
         <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#94A3B8]" /> Single-layer (&lt;0.33): 12.3%</div>
@@ -603,7 +603,7 @@ onBeforeUnmount(() => destroySigma())
       >
         <div class="font-bold leading-snug">{{ inspectedPaper.t }}</div>
         <div class="text-[#6B7280] text-[9.8px] mt-0.5 tabular-nums">
-          {{ inspectedPaper.y }} | k_kw = {{ inspectedPaper.dk }} | k_sem = {{ inspectedPaper.ds }} | P_norm = {{ inspectedPaper.pnorm }}
+          {{ inspectedPaper.y }} | <i>k</i><sub>kw</sub> = {{ inspectedPaper.dk }} | <i>k</i><sub>sem</sub> = {{ inspectedPaper.ds }} | <i>P</i><sub>norm</sub> = {{ inspectedPaper.pnorm }}
         </div>
         <div v-if="hopDistances" class="text-[#B45309] text-[9.8px] font-semibold mt-0.5">
           {{ hopDistances.size - 1 }} papers reachable within {{ maxHops }} hop(s)

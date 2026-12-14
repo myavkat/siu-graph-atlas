@@ -151,8 +151,8 @@ onBeforeUnmount(() => destroyRenderers())
     <div class="flex items-center justify-between flex-wrap gap-2">
       <div class="flex items-center gap-1.5">
         <span class="text-[11px] font-bold uppercase text-[#6B7280] mr-1">Observed Layer</span>
-        <button class="pill-btn" :class="{ active: layer === 'semantic' }" @click="layer = 'semantic'">Semantic (G_sem)</button>
-        <button class="pill-btn" :class="{ active: layer === 'keyword' }" @click="layer = 'keyword'">Keyword (G_kw)</button>
+        <button class="pill-btn" :class="{ active: layer === 'semantic' }" @click="layer = 'semantic'">Semantic (<i>G</i><sub>sem</sub>)</button>
+        <button class="pill-btn" :class="{ active: layer === 'keyword' }" @click="layer = 'keyword'">Keyword (<i>G</i><sub>kw</sub>)</button>
       </div>
       <div class="flex items-center gap-1.5">
         <span class="text-[11px] font-bold uppercase text-[#6B7280] mr-1">Null Baseline</span>
@@ -166,7 +166,7 @@ onBeforeUnmount(() => destroyRenderers())
         <div ref="leftStageEl" class="stage-card flex-1 min-h-0 relative overflow-hidden">
           <div ref="leftEl" class="absolute top-0 left-0 w-full h-full" />
           <div v-if="metricsStrip" class="absolute top-2 left-2 bg-white/92 border border-[#E5DFD5] rounded px-2 py-1 text-[10.5px] text-[#1F2933] shadow-sm z-10">
-            C = <b>{{ metricsStrip.obsC }}</b> | Q = <b>{{ metricsStrip.obsQ }}</b> | L = <b>{{ metricsStrip.obsL }}</b> | sigma = <b>{{ metricsStrip.sigma }}</b>
+            C = <b>{{ metricsStrip.obsC }}</b> | Q = <b>{{ metricsStrip.obsQ }}</b> | L = <b>{{ metricsStrip.obsL }}</b> | &sigma; = <b>{{ metricsStrip.sigma }}</b>
           </div>
           <div
             v-if="hoveredPaper"
